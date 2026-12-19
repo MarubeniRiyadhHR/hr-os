@@ -139,11 +139,11 @@
     HR.toast((e && (e.message || e.error_description)) || t('err_generic'), 'err');
   };
 
-  HR.modal = ({ title, body, foot, size, onClose }) => {
+  HR.modal = ({ title, body, foot, size, onClose, locked }) => {
     const o = document.createElement('div');
     o.className = 'overlay';
     o.innerHTML = `<div class="modal ${size || ''}" role="dialog" aria-modal="true">
-      <div class="modal-h"><h3>${title || ''}</h3><button class="icon-btn" data-x>${ic('x')}</button></div>
+      <div class="modal-h"><h3>${title || ''}</h3>${locked ? '' : `<button class="icon-btn" data-x>${ic('x')}</button>`}</div>
       <div class="modal-b">${body || ''}</div>
       ${foot ? `<div class="modal-f">${foot}</div>` : ''}
     </div>`;
@@ -152,10 +152,12 @@
       document.removeEventListener('keydown', onKey);
       onClose && onClose();
     };
-    const onKey = (e) => e.key === 'Escape' && close();
+    const onKey = (e) => !locked && e.key === 'Escape' && close();
     document.addEventListener('keydown', onKey);
-    o.addEventListener('mousedown', (e) => e.target === o && close());
-    $('[data-x]', o).onclick = close;
+    if (!locked) {
+      o.addEventListener('mousedown', (e) => e.target === o && close());
+      $('[data-x]', o).onclick = close;
+    }
     document.body.appendChild(o);
     const first = $('input,select,textarea', o);
     first && setTimeout(() => first.focus(), 50);
@@ -558,20 +560,21 @@
     };
   }
 
-  HR.setPassword = async () => {
+  HR.setPassword = async (force) => {
     const m = HR.modal({
       title: t('set_password'),
       size: 'narrow',
-      body: `<div class="field mb"><label>${t('new_password')}</label><input class="input" type="password" id="np1" autocomplete="new-password"></div>
+      locked: !!force,
+      body: `${force ? `<div class="alert info mb"><div>${t('pw_first_login')}</div></div>` : ''}<div class="field mb"><label>${t('new_password')}</label><input class="input" type="password" id="np1" autocomplete="new-password"></div>
              <div class="field"><label>${t('confirm_password')}</label><input class="input" type="password" id="np2" autocomplete="new-password"></div>`,
-      foot: `<button class="btn" data-n>${t('cancel')}</button><button class="btn primary" data-y>${t('save')}</button>`
+      foot: `${force ? '' : `<button class="btn" data-n>${t('cancel')}</button>`}<button class="btn primary" data-y>${t('save')}</button>`
     });
-    $('[data-n]', m.el).onclick = m.close;
+    if (!force) $('[data-n]', m.el).onclick = m.close;
     $('[data-y]', m.el).onclick = async () => {
       const a = $('#np1', m.el).value, b = $('#np2', m.el).value;
       if (a.length < 8) return HR.toast(t('pw_short'), 'err');
       if (a !== b) return HR.toast(t('pw_mismatch'), 'err');
-      const { error } = await sb.auth.updateUser({ password: a });
+      const { error } = await sb.auth.updateUser({ password: a, data: { must_change_password: false } });
       if (error) return HR.fail(error);
       HR.toast(t('saved'), 'ok');
       m.close();
@@ -674,6 +677,18 @@
   };
   HR.renderShell = () => renderShell();
   let notifTimer = null;
+  // Super Admin account management (edge function admin-users)
+  HR.adminUsers = async (body) => {
+    const { data, error } = await sb.functions.invoke('admin-users', { body });
+    if (error) {
+      let code = error.message;
+      try { const j = await error.context.json(); code = j.error || code; } catch (e) { /* ignore */ }
+      throw new Error(t('au_' + code) !== 'au_' + code ? t('au_' + code) : code);
+    }
+    if (data && data.error) throw new Error(t('au_' + data.error) !== 'au_' + data.error ? t('au_' + data.error) : data.error);
+    return data;
+  };
+
   HR.kickEmails = () => { try { sb.functions.invoke('send-emails').catch(() => {}); } catch (e) { /* ignore */ } };
   HR.notifText = (n) => {
     const d = n.data || {};
@@ -773,6 +788,8 @@
     if (S.pendingPasswordSet) {
       S.pendingPasswordSet = false;
       HR.setPassword();
+    } else if (S.user && S.user.user_metadata && S.user.user_metadata.must_change_password) {
+      HR.setPassword(true);
     }
   }
 

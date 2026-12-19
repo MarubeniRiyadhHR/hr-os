@@ -917,15 +917,79 @@
       },
       users: () => {
         body.innerHTML = `<div class="alert info">${ic('info')}<div>${t('users_hint')}<br>${t('backup_hint')}</div></div>
+          ${HR.can.admin() ? `<div class="flex mb"><button class="btn primary" id="uadd">${ic('plus')}${t('au_add')}</button></div>` : ''}
           <div class="card"><div class="table-wrap"><table class="t"><thead><tr><th>${t('user')}</th><th>${t('role')}</th><th>${t('backup_of')}</th><th>${t('backup_on')}</th><th>${t('linked_employee')}</th><th></th></tr></thead><tbody>
           ${S.data.profiles.map((p) => `<tr><td><b style="font-weight:600">${esc(p.full_name || '')}</b><div class="small muted">${esc(p.email)}</div></td>
             <td><select class="select input" data-role="${p.id}" ${HR.can.admin() && p.id !== S.user.id ? '' : 'disabled'}>${['admin', 'hr', 'reviewer', 'gm', 'manager', 'employee'].map((r) => `<option value="${r}" ${p.role === r ? 'selected' : ''}>${t('role_' + r)}</option>`).join('')}</select></td>
             <td><select class="select input" data-bk="${p.id}" ${HR.can.admin() ? '' : 'disabled'}><option value="">${t('none')}</option>${S.data.profiles.filter((x) => x.id !== p.id && !x.is_backup).map((x) => `<option value="${x.id}" ${p.backup_of === x.id ? 'selected' : ''}>${esc(x.full_name || x.email)}</option>`).join('')}</select></td>
             <td>${p.is_backup ? `<span class="small muted">${t('controlled_by_main')}</span>` : S.data.profiles.some((x) => x.backup_of === p.id) ? `<label class="check"><input type="checkbox" data-aw="${p.id}" ${p.delegate_active ? 'checked' : ''} ${HR.can.admin() ? '' : 'disabled'}> ${p.delegate_active ? HR.badge(t('active'), 'green') : HR.badge(t('inactive'), 'grey')}</label>` : '-'}</td>
             <td><select class="select input" data-link="${p.id}">${HR.empOptions(p.employee_id, { blank: t('none'), all: true })}</select></td>
-            <td class="right"><button class="btn sm" data-save="${p.id}">${t('save')}</button></td></tr>`).join('')}
+            <td class="right" style="white-space:nowrap"><button class="btn sm" data-save="${p.id}">${t('save')}</button>${HR.can.admin() && p.id !== S.user.id ? ` <button class="icon-btn" title="${t('au_reset')}" data-upw="${p.id}">${ic('lock')}</button> <button class="icon-btn" title="${t('au_delete')}" data-udel="${p.id}">${ic('trash')}</button>` : ''}</td></tr>`).join('')}
           </tbody></table></div></div>
           <div class="card mt"><div class="card-h"><h3>${t('roles_explained')}</h3></div><div class="card-b">${['admin', 'hr', 'reviewer', 'gm', 'manager', 'employee'].map((r) => `<div class="reg"><div class="no" style="min-width:110px">${t('role_' + r)}</div><div class="tx"><span>${t('roledesc_' + r)}</span></div></div>`).join('')}</div></div>`;
+        const genPw = () => {
+          const A = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+          const r = crypto.getRandomValues(new Uint32Array(10));
+          return Array.from(r, (x) => A[x % A.length]).join('') + '@' + (r[0] % 90 + 10);
+        };
+        const pwField = (v) => `<div class="field full"><label>${t('au_temp_pw')}</label><div class="flex" style="gap:8px"><input class="input" name="password" value="${v}" dir="ltr" minlength="8" required style="flex:1"><button type="button" class="btn sm" data-gen>${ic('refresh')}</button><button type="button" class="btn sm" data-cp>${t('copy')}</button></div><span class="hint">${t('au_temp_hint')}</span></div>`;
+        const wirePw = (m) => {
+          const f = $('input[name=password]', m.el);
+          $('[data-gen]', m.el).onclick = () => (f.value = genPw());
+          $('[data-cp]', m.el).onclick = async () => { try { await navigator.clipboard.writeText(f.value); HR.toast(t('copied'), 'ok'); } catch (e) { f.select(); } };
+        };
+        const reload = async () => { HR.invalidate('profiles'); await HR.need('profiles'); views.users(); };
+        if ($('#uadd', body)) $('#uadd', body).onclick = () => {
+          const m = HR.modal({
+            title: t('au_add'),
+            body: `<form class="form" id="uaf">
+              <div class="field"><label>${t('name')}</label><input class="input" name="full_name" required></div>
+              <div class="field"><label>${t('email')}</label><input class="input" type="email" name="email" dir="ltr" required></div>
+              <div class="field"><label>${t('role')}</label><select class="select input" name="role">${['employee', 'manager', 'hr', 'reviewer', 'gm', 'admin'].map((r) => `<option value="${r}">${t('role_' + r)}</option>`).join('')}</select></div>
+              <div class="field"><label>${t('linked_employee')}</label><select class="select input" name="employee_id">${HR.empOptions(null, { blank: t('none'), all: true })}</select></div>
+              <div class="field full"><label>${t('backup_of')}</label><select class="select input" name="backup_of"><option value="">${t('none')}</option>${S.data.profiles.filter((x) => !x.is_backup).map((x) => `<option value="${x.id}">${esc(x.full_name || x.email)}</option>`).join('')}</select></div>
+              ${pwField(genPw())}
+            </form>`,
+            foot: `<button class="btn" data-n>${t('cancel')}</button><button class="btn primary" data-y>${t('au_create')}</button>`
+          });
+          wirePw(m);
+          const f = $('#uaf', m.el);
+          f.email.oninput = () => {
+            const e = (S.emps || []).find((x) => (x.email || '').toLowerCase() === f.email.value.trim().toLowerCase());
+            if (e) { f.employee_id.value = e.id; if (!f.full_name.value) f.full_name.value = e.full_name_en || e.full_name_ar || ''; }
+          };
+          $('[data-n]', m.el).onclick = m.close;
+          $('[data-y]', m.el).onclick = async (ev) => {
+            if (!f.reportValidity()) return;
+            const btn = ev.currentTarget; btn.disabled = true;
+            try {
+              await HR.adminUsers({ action: 'create', full_name: f.full_name.value.trim(), email: f.email.value.trim(), role: f.role.value, employee_id: f.employee_id.value || null, backup_of: f.backup_of.value || null, password: f.password.value });
+              m.close();
+              HR.toast(t('au_created'), 'ok');
+              await reload();
+            } catch (e) { btn.disabled = false; HR.fail(e); }
+          };
+        };
+        $$('[data-upw]', body).forEach((b) => (b.onclick = () => {
+          const p = S.data.profiles.find((x) => x.id === b.dataset.upw);
+          const m = HR.modal({
+            title: `${t('au_reset')}: ${esc(p.full_name || p.email)}`,
+            body: `<form class="form" id="upf">${pwField(genPw())}</form>`,
+            foot: `<button class="btn" data-n>${t('cancel')}</button><button class="btn primary" data-y>${t('save')}</button>`
+          });
+          wirePw(m);
+          $('[data-n]', m.el).onclick = m.close;
+          $('[data-y]', m.el).onclick = async () => {
+            const f = $('#upf', m.el);
+            if (!f.reportValidity()) return;
+            try { await HR.adminUsers({ action: 'set_password', user_id: p.id, password: f.password.value }); m.close(); HR.toast(t('au_pw_done'), 'ok'); } catch (e) { HR.fail(e); }
+          };
+        }));
+        $$('[data-udel]', body).forEach((b) => (b.onclick = async () => {
+          const p = S.data.profiles.find((x) => x.id === b.dataset.udel);
+          if (!(await HR.confirm(t('au_delete_q', { name: p.full_name || p.email }), t('au_delete')))) return;
+          try { await HR.adminUsers({ action: 'delete', user_id: p.id }); HR.toast(t('au_deleted'), 'ok'); await reload(); } catch (e) { HR.fail(e); }
+        }));
         $$('[data-save]', body).forEach((b) => (b.onclick = async () => {
           const id = b.dataset.save;
           const row = { employee_id: $(`[data-link="${id}"]`, body).value || null };

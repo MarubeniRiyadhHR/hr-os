@@ -31,8 +31,8 @@
 3. افتحوا **SQL Editor**، والصقوا محتوى `database/schema.sql` كامل، واضغطوا **Run**. الملف آمن لو تشغلونه أكثر من مرة.
 4. من **Authentication > Sign In / Providers**، أطفوا **Allow new users to sign up**.
 5. من **Authentication > URL Configuration**، حطوا في **Site URL** رابط GitHub Pages، وهو في الخطوة 2.
-6. من **Authentication > Users > Add user**، سوّوا حساب خديجة **أول حساب**. أول حساب يصير Super Admin تلقائيًا.
-7. بعدها ضيفوا حساب كيتا والمدير العام، وحددوا أدوارهم من داخل النظام: **Settings > Users & roles** (كيتا = Reviewer، والمدير = General Manager).
+6. من **Authentication > Users > Add user**، سوّوا حساب خديجة **بس**، مرة وحدة. هذا الحساب الوحيد اللي ينسوى من Supabase، ويصير Super Admin تلقائيًا.
+7. باقي الحسابات كلها تنسوى من داخل النظام: **Settings > Users & roles > إضافة مستخدم**. تختار الاسم والبريد والدور، والنظام يولّد كلمة مرور مؤقتة، وأول ما يدخل الشخص يختار كلمة مرور خاصة فيه. ومن نفس الشاشة تقدر تعيد تعيين كلمة المرور أو تحذف الحساب. هذي الميزة تعتمد على الدالة **admin-users** (الملف admin-users.ts)، وتنشر في Edge Functions بنفس الاسم مع إطفاء Verify JWT، لأنها تتحقق بنفسها إن اللي يطلب هو السوبر أدمن.
 8. من **Project Settings > API**، انسخوا **Project URL** و**anon public key** وحطوهم في `assets/js/config.js`.
 
 ### 2. GitHub Pages
