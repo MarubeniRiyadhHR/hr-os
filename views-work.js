@@ -27,7 +27,11 @@
     if (!approve) {
       note = await HR.prompt(t('reject_title'), t('reject_reason_label'), { textarea: true, required: true });
       if (note === null) return false;
-    } else if (!(await HR.confirm(t('approve_confirm', { name: HR.empName(r.employee_id) }), t('approve')))) return false;
+    } else {
+      note = await HR.prompt(t('approve_confirm', { name: HR.empName(r.employee_id) }), t('approve_comment_label'), { textarea: true });
+      if (note === null) return false;
+      note = note.trim() || null;
+    }
     try {
       await q(HR.sb().rpc('leave_decide', { req: r.id, approve, reason: note }));
       HR.kickEmails();

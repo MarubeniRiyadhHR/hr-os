@@ -75,6 +75,7 @@ window.HR_I18N.ja = {
   au_add: 'ユーザーを追加', au_create: 'アカウント作成', au_reset: 'パスワード再設定', au_delete: 'アカウント削除', au_delete_q: '{name} のアカウントを削除しますか？ログインできなくなりますが、申請と記録は残ります。', au_temp_pw: '仮パスワード', au_temp_hint: 'コピーして本人に渡してください。初回ログイン時に本人がパスワードを設定します。', au_created: 'アカウントを作成しました', au_pw_done: '再設定しました。次回ログイン時に新しいパスワードを設定します。', au_deleted: 'アカウントを削除しました', pw_first_login: 'ようこそ。続けるにはご自身のパスワードを設定してください。',
   au_exists: 'このメールのアカウントは既に存在します', au_bad_email: 'メールアドレスが正しくありません', au_pw_short: 'パスワードは8文字以上にしてください', au_only_admin: 'アカウント管理はスーパー管理者のみ可能です', au_not_signed_in: '再度ログインしてください', au_self: '自分のアカウントは削除できません', au_bad_role: '役割が正しくありません', au_bad_request: '不正なリクエストです',
   ms_select_all: 'すべて選択', ms_clear: 'クリア', ms_n_selected: '{n}件選択', ms_all_emps: '全従業員', ms_all_types: 'すべての種類', ms_from: '開始', ms_to: '終了', ms_reset: 'フィルターをリセット', ms_showing: '{total}件中{n}件を表示',
+  approve_comment_label: 'コメント（任意、メールに記載されます）',
   users_hint: '「ユーザーを追加」からアカウントを作成します。仮パスワードを渡し、本人が初回ログイン時に自分のパスワードを設定します。メールが一致すれば従業員と自動で紐付きます。', linked_employee: '紐付く従業員', roles_explained: '役割ごとの権限',
   schedule_hint: '未確認の項目は初期値です。金額を使う前に承認済みの表と照合してください。', add_item: '項目を追加', penalty_steps: '処分の段階', steps_hint: 'カンマ区切りで1回目から4回目まで：warning, 5%, 2d, deny_raise, terminate', verified_check: '承認済みの表と照合済み', bad_steps: '不明な段階',
   cat_lateness: '遅刻', cat_absence: '欠勤', cat_conduct: '行動', cat_other: 'その他',
