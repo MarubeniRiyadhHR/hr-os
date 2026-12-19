@@ -609,8 +609,8 @@
   HR.inboxCount = () => {
     let n = 0;
     (S.data.leaves || []).forEach((r) => HR.canActLeave(r) && n++);
-    (S.data.violations || []).forEach((v) => ((S.role === 'reviewer' && v.status === 'review') || (S.role === 'gm' && v.status === 'gm')) && n++);
-    (S.data.letters || []).forEach((l) => ((S.role === 'reviewer' && l.status === 'review') || (S.role === 'gm' && l.status === 'gm')) && n++);
+    (HR.modOn('violations') ? S.data.violations || [] : []).forEach((v) => ((S.role === 'reviewer' && v.status === 'review') || (S.role === 'gm' && v.status === 'gm')) && n++);
+    (HR.modOn('letters') ? S.data.letters || [] : []).forEach((l) => ((S.role === 'reviewer' && l.status === 'review') || (S.role === 'gm' && l.status === 'gm')) && n++);
     return n;
   };
 

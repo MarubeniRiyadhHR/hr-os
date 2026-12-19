@@ -731,8 +731,8 @@
     const r = S.role;
     const items = [];
     S.data.leaves.filter(HR.canActLeave).forEach((x) => items.push({ type: 'leave', x, date: x.start_date }));
-    S.data.violations.filter((x) => (r === 'reviewer' && x.status === 'review') || (r === 'gm' && x.status === 'gm') || (r === 'admin' && ['review', 'gm'].includes(x.status))).forEach((x) => items.push({ type: 'vio', x, date: x.date_from }));
-    S.data.letters.filter((x) => (r === 'reviewer' && x.status === 'review') || (r === 'gm' && x.status === 'gm') || (r === 'admin' && ['review', 'gm'].includes(x.status))).forEach((x) => items.push({ type: 'letter', x, date: x.created_at.slice(0, 10) }));
+    (HR.modOn('violations') ? S.data.violations : []).filter((x) => (r === 'reviewer' && x.status === 'review') || (r === 'gm' && x.status === 'gm') || (r === 'admin' && ['review', 'gm'].includes(x.status))).forEach((x) => items.push({ type: 'vio', x, date: x.date_from }));
+    (HR.modOn('letters') ? S.data.letters : []).filter((x) => (r === 'reviewer' && x.status === 'review') || (r === 'gm' && x.status === 'gm') || (r === 'admin' && ['review', 'gm'].includes(x.status))).forEach((x) => items.push({ type: 'letter', x, date: x.created_at.slice(0, 10) }));
 
     const team = r === 'gm' || HR.can.hr() ? S.emps.filter((e) => e.status !== 'terminated') : S.emps.filter((e) => S.myEmp && e.manager_id === S.myEmp);
     const todayRecs = team.length ? await HR.attendance(HR.today(), HR.today()) : [];

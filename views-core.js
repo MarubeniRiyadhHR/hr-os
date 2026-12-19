@@ -96,7 +96,7 @@
     const L = S.data.leaves;
     const pendingLeave = L.filter((r) => r.status.startsWith('pending'));
     const pendingAll = pendingLeave.length + vios.filter((x) => ['review', 'gm'].includes(x.status)).length + (HR.modOn('letters') ? S.data.letters.filter((l) => ['review', 'gm'].includes(l.status)).length : 0);
-    const waitingGM = L.filter((r) => r.status === 'pending_gm').length + vios.filter((x) => x.status === 'gm').length + S.data.letters.filter((l) => l.status === 'gm').length;
+    const waitingGM = L.filter((r) => r.status === 'pending_gm').length + vios.filter((x) => x.status === 'gm').length + (HR.modOn('letters') ? S.data.letters.filter((l) => l.status === 'gm').length : 0);
     const contracts90 = active.filter((e) => e.contract_end && HR.contractLeft(e) <= 90);
     const away = L.filter((r) => r.status === 'approved' && r.start_date <= td && r.end_date >= td);
     const awayLeave = away.filter((r) => r.kind !== 'business_trip');
