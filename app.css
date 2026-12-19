@@ -412,3 +412,29 @@ html[dir="rtl"] .drawer{animation:slide-r .2s}
 .att-banner div{flex:1;min-width:0;line-height:1.4}
 .att-banner b{display:block}
 .att-banner span{font-size:12px;color:var(--muted);word-break:break-all}
+
+/* filters + multi-select */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.filters .grow{flex:1}
+.fdate{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.fdate .input{width:auto;padding:8px 10px;min-height:40px}
+.msel{position:relative}
+.msel-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;max-width:260px;line-height:1.5}
+.msel-btn svg{width:16px;height:16px;flex:none;color:var(--muted)}
+.msel-btn svg:last-child{transform:rotate(90deg);width:14px;height:14px}
+.msel-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-block:1px}
+.msel.on .msel-btn{border-color:var(--red);background:var(--red-soft);color:var(--red-d)}
+.msel.on .msel-btn svg{color:var(--red)}
+.msel-pop{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:60;width:300px;max-width:86vw;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(16,24,40,.14);padding:8px}
+.msel-s{display:flex;align-items:center;gap:6px;padding:4px 6px 8px;border-bottom:1px solid var(--line)}
+.msel-s svg{width:16px;height:16px;color:var(--muted);flex:none}
+.msel-s .input{border:0;box-shadow:none;padding:6px 4px;min-height:34px}
+.msel-acts{display:flex;justify-content:space-between;padding:6px 6px 4px}
+.msel-acts button{border:0;background:none;color:var(--red);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:4px 2px}
+.msel-list{max-height:280px;overflow:auto}
+.msel-opt{display:flex;align-items:flex-start;gap:10px;padding:8px 8px;border-radius:10px;cursor:pointer;line-height:1.5}
+.msel-opt:hover{background:var(--side-2)}
+.msel-opt input{margin-top:3px;accent-color:var(--red);flex:none}
+.msel-opt b{display:block;font-weight:600;font-size:13.5px}
+.msel-opt small{display:block;color:var(--muted);font-size:12px}
+@media(max-width:700px){.filters{padding:10px}.msel-pop{width:100%}.msel,.msel-btn{width:100%;max-width:none}.fdate{width:calc(50% - 5px)}.fdate .input{width:100%}.filters .grow{display:none}}

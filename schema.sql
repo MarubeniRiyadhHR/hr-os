@@ -663,7 +663,7 @@ insert into public.settings (key, value) values
   ('branch_name', '"Riyadh Branch"'),
   ('leave_count', '"workdays"'),
   ('leave_manager_step', 'false'),
-  ('modules', '{"exec":true,"dash":true,"manager":true,"attendance":true,"violations":true,"letters":true,"documents":true,"automation":true,"portal":true,"regs":true,"assistant":true}')
+  ('modules', '{"exec":true,"dash":false,"manager":true,"attendance":false,"violations":false,"letters":false,"documents":false,"automation":false,"portal":false,"regs":false,"assistant":false}')
 on conflict (key) do nothing;
 
 -- Steps format: {"k":"warning"} | {"k":"pct","v":5} (percent of daily wage) | {"k":"days","v":2} | {"k":"deny_raise"} | {"k":"terminate"}

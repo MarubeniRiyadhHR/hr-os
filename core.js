@@ -690,6 +690,39 @@
     return data;
   };
 
+  // Multi-select dropdown with search. Empty selection means "all".
+  HR.multiSelect = (host, { allLabel, options, search, onChange, icon }) => {
+    const sel = new Set();
+    host.classList.add('msel');
+    host.innerHTML = `<button type="button" class="msel-btn">${icon ? ic(icon) : ''}<span class="msel-txt"></span>${ic('right')}</button>
+      <div class="msel-pop hidden">
+        ${search ? `<div class="msel-s">${ic('search')}<input class="input" placeholder="${esc(t('search'))}"></div>` : ''}
+        <div class="msel-acts"><button type="button" data-all>${esc(t('ms_select_all'))}</button><button type="button" data-clr>${esc(t('ms_clear'))}</button></div>
+        <div class="msel-list">${options.map((o) => `<label class="msel-opt" data-q="${esc((o.label + ' ' + (o.sub || '') + ' ' + (o.alt || '')).toLowerCase())}"><input type="checkbox" value="${esc(o.value)}"><span><b>${esc(o.label)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</span></label>`).join('')}</div>
+      </div>`;
+    const btn = $('.msel-btn', host), pop = $('.msel-pop', host), txt = $('.msel-txt', host);
+    const paint = () => {
+      if (!sel.size) { txt.textContent = allLabel; host.classList.remove('on'); }
+      else if (sel.size === 1) { const o = options.find((x) => x.value === [...sel][0]); txt.textContent = o ? o.label : ''; host.classList.add('on'); }
+      else { txt.textContent = t('ms_n_selected', { n: sel.size }); host.classList.add('on'); }
+      $$('input[type=checkbox]', pop).forEach((c) => (c.checked = sel.has(c.value)));
+    };
+    const fire = () => { paint(); onChange && onChange(new Set(sel)); };
+    const close = (e) => { if (!host.contains(e.target)) { pop.classList.add('hidden'); document.removeEventListener('mousedown', close); } };
+    btn.onclick = () => {
+      const open = pop.classList.toggle('hidden') === false;
+      if (open) { document.addEventListener('mousedown', close); const si = $('.msel-s input', pop); if (si) setTimeout(() => si.focus(), 30); }
+    };
+    $$('input[type=checkbox]', pop).forEach((c) => (c.onchange = () => { c.checked ? sel.add(c.value) : sel.delete(c.value); fire(); }));
+    $('[data-all]', pop).onclick = () => { $$('.msel-opt', pop).forEach((l) => { if (l.style.display !== 'none') sel.add($('input', l).value); }); fire(); };
+    $('[data-clr]', pop).onclick = () => { sel.clear(); fire(); };
+    const si = $('.msel-s input', pop);
+    const norm = (x) => String(x || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
+    if (si) si.oninput = () => { const q = norm(si.value); $$('.msel-opt', pop).forEach((l) => (l.style.display = !q || norm(l.dataset.q).includes(q) ? '' : 'none')); };
+    paint();
+    return { get: () => new Set(sel), clear: () => { sel.clear(); fire(); } };
+  };
+
   HR.kickEmails = () => { try { sb.functions.invoke('send-emails').catch(() => {}); } catch (e) { /* ignore */ } };
   HR.notifText = (n) => {
     const d = n.data || {};

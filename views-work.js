@@ -55,9 +55,17 @@
 
   HR.views.leave = async (v) => {
     await HR.need('leaves');
-    let st = 'all', kind = 'all';
+    let kind = 'all', emps = new Set(), sts = new Set(), types = new Set(), dFrom = '', dTo = '';
+    const filtered = () => S.data.leaves.filter((r) =>
+      (kind === 'all' || (kind === 'trip' ? r.kind === 'business_trip' : r.kind !== 'business_trip')) &&
+      (!emps.size || emps.has(r.employee_id)) &&
+      (!sts.size || sts.has(r.status)) &&
+      (!types.size || types.has(r.kind)) &&
+      (!dFrom || r.end_date >= dFrom) && (!dTo || r.start_date <= dTo));
     const draw = () => {
-      const list = S.data.leaves.filter((r) => (st === 'all' || (st === 'pending' ? r.status.startsWith('pending') : r.status === st)) && (kind === 'all' || (kind === 'trip' ? r.kind === 'business_trip' : r.kind !== 'business_trip')));
+      const list = filtered();
+      $('#lcount').textContent = t('ms_showing', { n: list.length, total: S.data.leaves.length });
+      $('#lreset').classList.toggle('hidden', !(emps.size || sts.size || types.size || dFrom || dTo));
       $('#ltb').innerHTML = list.length
         ? list.map((r) => `<tr data-id="${r.id}" class="click">
             <td>${HR.who(HR.emp(r.employee_id))}</td>
@@ -74,17 +82,30 @@
     v.innerHTML = `
       <div class="ptabs" id="lkind"><button data-k="all" class="on">${t('all')}</button><button data-k="leave">${t('leaves')}</button><button data-k="trip">${t('trips')}</button></div>
       <div class="toolbar">
-        <select class="select input" id="lst" style="width:auto"><option value="all">${t('all_statuses')}</option><option value="pending">${t('pending')}</option><option value="pending_hr">${t('ls_pending_hr')}</option><option value="pending_reviewer">${t('ls_pending_reviewer')}</option><option value="pending_gm">${t('ls_pending_gm')}</option><option value="approved">${t('ls_approved')}</option><option value="rejected">${t('ls_rejected')}</option><option value="cancelled">${t('ls_cancelled')}</option></select>
         <div class="grow"></div>
         <button class="btn" id="lexp">${ic('download')}${t('export')}</button>
         ${HR.can.hr() ? `<button class="btn" id="llink">${ic('link')}${t('request_link')}</button>` : ''}
         <button class="btn" id="ltrip">${ic('briefcase')}${t('new_trip')}</button>
         <button class="btn primary" id="ladd">${ic('plus')}${t('new_request')}</button>
       </div>
+      <div class="filters">
+        <div id="fem"></div><div id="fst"></div><div id="fty"></div>
+        <label class="fdate"><span>${t('ms_from')}</span><input class="input" type="date" id="fdf"></label>
+        <label class="fdate"><span>${t('ms_to')}</span><input class="input" type="date" id="fdt"></label>
+        <button class="btn sm hidden" id="lreset">${ic('x')}${t('ms_reset')}</button>
+        <div class="grow"></div><span class="small muted" id="lcount"></span>
+      </div>
       <div class="alert info">${ic('info')}<div>${t('leave_flow_note')}</div></div>
       <div class="card"><div class="table-wrap"><table class="t" style="min-width:880px"><thead><tr><th>${t('employee')}</th><th>${t('type')}</th><th>${t('dates')}</th><th class="num">${t('days')}</th><th>${t('approval_path')}</th><th></th></tr></thead><tbody id="ltb"></tbody></table></div></div>`;
     $$('#lkind button').forEach((b) => (b.onclick = () => { kind = b.dataset.k; $$('#lkind button').forEach((x) => x.classList.toggle('on', x === b)); draw(); }));
-    $('#lst').onchange = (e) => { st = e.target.value; draw(); };
+    const usedEmps = new Set(S.data.leaves.map((r) => r.employee_id));
+    const empOpts = S.emps.filter((e) => usedEmps.has(e.id) || e.status !== 'terminated').map((e) => ({ value: e.id, label: HR.empName(e.id), sub: [e.emp_no, e.department].filter(Boolean).join(' . '), alt: [e.full_name_en, e.full_name_ar].filter(Boolean).join(' ') }));
+    const fEm = HR.multiSelect($('#fem'), { allLabel: t('ms_all_emps'), options: empOpts, search: true, icon: 'users', onChange: (x) => { emps = x; draw(); } });
+    const fSt = HR.multiSelect($('#fst'), { allLabel: t('all_statuses'), icon: 'check', options: ['pending_hr', 'pending_reviewer', 'pending_manager', 'pending_gm', 'approved', 'rejected', 'cancelled'].filter((k) => k !== 'pending_manager' || (S.cfg && S.cfg.leave_manager_step)).map((k) => ({ value: k, label: t('ls_' + k) })), onChange: (x) => { sts = x; draw(); } });
+    const fTy = HR.multiSelect($('#fty'), { allLabel: t('ms_all_types'), icon: 'calendar', options: ['annual', 'sick', 'emergency', 'unpaid', 'business_trip', 'other'].map((k) => ({ value: k, label: t('leave_' + k) })), onChange: (x) => { types = x; draw(); } });
+    $('#fdf').onchange = (e) => { dFrom = e.target.value; draw(); };
+    $('#fdt').onchange = (e) => { dTo = e.target.value; draw(); };
+    $('#lreset').onclick = () => { $('#fdf').value = ''; $('#fdt').value = ''; dFrom = dTo = ''; fEm.clear(); fSt.clear(); fTy.clear(); draw(); };
     const lq = (location.hash.match(/req=([0-9a-f-]+)/) || [])[1];
     if (lq) setTimeout(() => HR.viewLeave(lq, draw), 50);
     $('#ladd').onclick = () => HR.newLeave(null, draw);
@@ -95,7 +116,7 @@
       $('#cpl', m.el).onclick = async () => { try { await navigator.clipboard.writeText(link); HR.toast(t('copied'), 'ok'); } catch (e) { /* ignore */ } };
     };
     $('#ltrip').onclick = () => HR.newLeave('business_trip', draw);
-    $('#lexp').onclick = () => HR.downloadCSV('leave_requests.csv', [['employee', 'type', 'start', 'end', 'days', 'scope', 'destination', 'purpose', 'per_diem', 'advance', 'status'], ...S.data.leaves.map((r) => [HR.empName(r.employee_id), t('leave_' + r.kind), r.start_date, r.end_date, r.days, r.trip_scope ? t('scope_' + r.trip_scope) : '', r.destination, r.purpose, r.per_diem, r.advance_amount, t('ls_' + r.status)])]);
+    $('#lexp').onclick = () => HR.downloadCSV('leave_requests.csv', [['employee', 'type', 'start', 'end', 'days', 'scope', 'destination', 'purpose', 'per_diem', 'advance', 'status'], ...filtered().map((r) => [HR.empName(r.employee_id), t('leave_' + r.kind), r.start_date, r.end_date, r.days, r.trip_scope ? t('scope_' + r.trip_scope) : '', r.destination, r.purpose, r.per_diem, r.advance_amount, t('ls_' + r.status)])]);
     draw();
   };
 
