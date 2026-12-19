@@ -75,7 +75,7 @@
     document.body.className = 'r-body';
     document.body.innerHTML = `
       <div class="r-wrap">
-        <div class="r-head"><img src="assets/img/marubeni-logo.png" alt="Marubeni"><div class="lang-sel">${['en', 'ar', 'ja'].map((l) => `<button data-lang="${l}" class="${lang === l ? 'on' : ''}">${{ en: 'EN', ar: 'ع', ja: '日本' }[l]}</button>`).join('')}</div></div>
+        <div class="r-head"><img src="marubeni-logo.png" alt="Marubeni"><div class="lang-sel">${['en', 'ar', 'ja'].map((l) => `<button data-lang="${l}" class="${lang === l ? 'on' : ''}">${{ en: 'EN', ar: 'ع', ja: '日本' }[l]}</button>`).join('')}</div></div>
         <div class="r-card">
           <div class="r-icon">${ic.cal}</div>
           <h1>${t('title')}</h1><p class="muted">${t('sub')}</p>
@@ -210,7 +210,7 @@
     start() {
       setLang(lang);
       if (!window.supabase || /YOUR-/.test((C.SUPABASE_URL || '') + (C.SUPABASE_ANON_KEY || ''))) {
-        document.body.innerHTML = `<div class="x-login"><div class="x-login-card"><img src="assets/img/marubeni-logo.png" alt="Marubeni"><p>${t('not_set')}</p></div></div>`;
+        document.body.innerHTML = `<div class="x-login"><div class="x-login-card"><img src="marubeni-logo.png" alt="Marubeni"><p>${t('not_set')}</p></div></div>`;
         return;
       }
       sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { persistSession: false } });

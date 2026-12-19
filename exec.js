@@ -92,7 +92,7 @@
     clearInterval(timer);
     document.body.className = '';
     document.body.innerHTML = `<div class="x-login"><form class="x-login-card" id="xf">
-      <div class="flex between" style="align-items:flex-start"><img src="assets/img/marubeni-logo.png" alt="Marubeni">${langSel()}</div>
+      <div class="flex between" style="align-items:flex-start"><img src="marubeni-logo.png" alt="Marubeni">${langSel()}</div>
       <div class="x-lock">${ic('lock')}</div>
       <h2>${t('enter_title')}</h2><p>${t('enter_sub')}</p>
       ${msg ? `<div class="alert err">${esc(msg)}</div>` : ''}
@@ -193,7 +193,7 @@
     document.body.className = 'x-body';
     document.body.innerHTML = `
       <header class="x-top">
-        <div class="x-brand"><img src="assets/img/marubeni-logo.png" alt="Marubeni"><span>${t('branch')}</span></div>
+        <div class="x-brand"><img src="marubeni-logo.png" alt="Marubeni"><span>${t('branch')}</span></div>
         <div class="x-title"><b>${t('title')} . ${t('branch')}</b><span>${ic('lock')}${t('portal')}</span></div>
         <div class="x-grow"></div>
         ${langSel()}
@@ -275,7 +275,7 @@
     start() {
       setLang(lang);
       if (!window.supabase || /YOUR-/.test((C.SUPABASE_URL || '') + (C.SUPABASE_ANON_KEY || ''))) {
-        document.body.innerHTML = `<div class="x-login"><div class="x-login-card"><img src="assets/img/marubeni-logo.png" alt="Marubeni"><h2>${t('enter_title')}</h2><p>${t('not_set')}</p></div></div>`;
+        document.body.innerHTML = `<div class="x-login"><div class="x-login-card"><img src="marubeni-logo.png" alt="Marubeni"><h2>${t('enter_title')}</h2><p>${t('not_set')}</p></div></div>`;
         return;
       }
       sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { persistSession: false } });

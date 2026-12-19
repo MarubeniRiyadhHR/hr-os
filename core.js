@@ -504,7 +504,7 @@
     document.body.innerHTML = `
     <div class="login">
       <div class="login-art">
-        <div><img src="assets/img/marubeni-logo.png" alt="Marubeni" class="logo-img lg"></div>
+        <div><img src="marubeni-logo.png" alt="Marubeni" class="logo-img lg"></div>
         <div style="position:relative;z-index:1">
           <h1><span class="grad-text">${esc(C.APP_NAME || 'HR OS')}</span><br>${t('login_tag')}</h1>
           <p>${t('login_sub')}</p>
@@ -619,7 +619,7 @@
     <div class="app">
       <aside class="side" id="side">
         <div class="brand-wrap">
-          <img src="assets/img/marubeni-logo.png" alt="Marubeni" class="logo-img">
+          <img src="marubeni-logo.png" alt="Marubeni" class="logo-img">
           <div class="os"><b>${esc(C.APP_NAME || 'HR OS')}</b><span>${esc(C.BRANCH || '')}</span></div>
         </div>
         <nav class="nav">${cleaned
@@ -799,7 +799,7 @@
         th{background:#f5f5f7}
         h1,h2,h3{margin:0 0 10px}
       </style></head><body>
-      <div class="lh"><img src="${location.href.split('#')[0].replace(/[^/]*$/, '')}assets/img/marubeni-logo.png" alt="Marubeni"><div class="r">Marubeni Corporation<br>${esc(C.BRANCH || 'Riyadh Branch')}</div></div>
+      <div class="lh"><img src="${location.href.split('#')[0].replace(/[^/]*$/, '')}marubeni-logo.png" alt="Marubeni"><div class="r">Marubeni Corporation<br>${esc(C.BRANCH || 'Riyadh Branch')}</div></div>
       ${inner}
       <script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script>
       </body></html>`);
@@ -811,9 +811,9 @@
     HR.setLang(S.lang);
     if (!window.supabase || !C.SUPABASE_URL || /YOUR-/.test(C.SUPABASE_URL + C.SUPABASE_ANON_KEY)) {
       document.body.innerHTML = `<div class="login-box" style="min-height:100vh"><div class="login-card">
-        <img src="assets/img/marubeni-logo.png" class="logo-img lg" alt="Marubeni" style="margin-bottom:24px">
+        <img src="marubeni-logo.png" class="logo-img lg" alt="Marubeni" style="margin-bottom:24px">
         <h2>${t('setup_title')}</h2><p class="sub">${t('setup_body')}</p>
-        <div class="alert info">${ic('info')}<div><code>assets/js/config.js</code></div></div></div></div>`;
+        <div class="alert info">${ic('info')}<div><code>config.js</code></div></div></div></div>`;
       return;
     }
     sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
