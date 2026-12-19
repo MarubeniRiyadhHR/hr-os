@@ -88,7 +88,8 @@
     $$('[data-tab]').forEach((b) => (b.onclick = () => { tab = b.dataset.tab; render(); }));
   }
 
-  let emps = null, pickKind = null, pickEmp = '';
+  let emps = null, pickKind = null, pickEmp = '', ltypes = null;
+  const kindName = (k) => { const x = (ltypes || []).find((y) => y.code === k); return x ? x[lang] || x.en : t(k); };
   function render() {
     if (tab === 'track') return renderTrack();
     const kindCard = (k, icon, label, sub) => `<button type="button" class="r-kind ${pickKind === k ? 'on' : ''}" data-k="${k}"><span class="r-kic">${icon}</span><b>${label}</b><small>${sub}</small></button>`;
@@ -119,7 +120,7 @@
       $('#r3').innerHTML = `<div class="r-who">${t('hello', { name: esc(nm(who).split(' ')[0]) })} 👋</div>
         <form class="form" id="rf">
           <div class="field full"><label>${t('upload_form')} *</label><label class="drop" id="dz" style="padding:20px">${ic.up}<b id="fn">${t('upload_hint')}</b><small class="muted" id="fs">${t('attach_hint')}</small><input type="file" name="file" class="hidden" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required></label></div>
-          ${pickKind === 'leave' ? `<div class="field full"><label>${t('type')}</label><select class="select input" name="kind">${['annual', 'sick', 'emergency', 'unpaid', 'other'].map((k) => `<option value="${k}">${t(k)}</option>`).join('')}</select></div>` : `<input type="hidden" name="kind" value="business_trip">`}
+          ${pickKind === 'leave' ? `<div class="field full"><label>${t('type')}</label><select class="select input" name="kind">${(ltypes || []).filter((x) => x.code !== 'business_trip').map((x) => `<option value="${esc(x.code)}">${esc(x[lang] || x.en)}</option>`).join('')}</select></div>` : `<input type="hidden" name="kind" value="business_trip">`}
           <div class="field"><label>${t('start')} *</label><input class="input" type="date" name="start" required></div>
           <div class="field"><label>${t('end')} *</label><input class="input" type="date" name="end" required></div>
           <div class="full hint muted small" style="margin-top:-6px">${t('dates_hint')}</div>
@@ -168,7 +169,7 @@
     if (emps) draw2();
     else {
       box.innerHTML = '<div class="spinner" style="margin:20px auto"></div>';
-      sb.rpc('public_employee_list').then(({ data }) => { emps = data || []; draw2(); });
+      Promise.all([sb.rpc('public_employee_list'), sb.rpc('public_leave_types')]).then(([a, b]) => { emps = a.data || []; ltypes = b.data || []; draw2(); });
     }
   }
 
@@ -202,7 +203,7 @@
       rows += row(state, t('s_' + s), state === 'done' || state === 'no' ? when[s] : null, state === 'no' && d.reason ? `<div class="r-reason"><small>${t('reason')}</small>${esc(d.reason)}</div>` : '');
     });
     const head = st === 'approved' ? `<div class="alert ok">${t('approved_msg')}</div>` : st === 'rejected' ? `<div class="alert err"><div><b>${t('rejected_msg', { stage: t('s_' + d.stage) })}</b>${d.reason ? `<br>${t('reason')}: ${esc(d.reason)}` : ''}</div></div>` : st === 'cancelled' ? `<div class="alert warn">${t('st_cancelled')}</div>` : `<div class="alert info">${t('waiting_at', { stage: t('s_' + st) })}</div>`;
-    box.innerHTML = `<div class="r-sum"><div><small>${t('hello', { name: esc(nm) })}</small><b>${t(d.kind)}${d.destination ? ' . ' + esc(d.destination) : ''}</b><span>${fd(d.start)} - ${fd(d.end)} . ${d.days} ${t('days')}</span></div><span class="badge ${st === 'approved' ? 'b-green' : st === 'rejected' ? 'b-red' : st === 'cancelled' ? 'b-grey' : 'b-amber'}">${t(st === 'approved' ? 'st_approved' : st === 'rejected' ? 'st_rejected' : st === 'cancelled' ? 'st_cancelled' : 'st_pending')}</span></div>
+    box.innerHTML = `<div class="r-sum"><div><small>${t('hello', { name: esc(nm) })}</small><b>${esc(kindName(d.kind))}${d.destination ? ' . ' + esc(d.destination) : ''}</b><span>${fd(d.start)} - ${fd(d.end)} . ${d.days} ${t('days')}</span></div><span class="badge ${st === 'approved' ? 'b-green' : st === 'rejected' ? 'b-red' : st === 'cancelled' ? 'b-grey' : 'b-amber'}">${t(st === 'approved' ? 'st_approved' : st === 'rejected' ? 'st_rejected' : st === 'cancelled' ? 'st_cancelled' : 'st_pending')}</span></div>
       ${head}${d.balance && !['rejected', 'cancelled'].includes(st) ? (() => { const bb = d.balance; const before = Number(bb.entitlement) + Number(bb.carry) - Number(bb.used); const after = d.balance_after != null ? Number(d.balance_after) : before - Number(d.days); return `<div class="r-bal"><div><small>${t('bal_before')}</small><b>${before}</b></div><div><small>${t('this_req')}</small><b>- ${d.days}</b></div><div><small>${t(st === 'approved' ? 'bal_now' : 'bal_after')}</small><b style="color:${after < 0 ? 'var(--red)' : 'var(--green)'}">${after}</b></div></div>`; })() : ''}<div class="r-steps">${rows}</div>`;
   }
 

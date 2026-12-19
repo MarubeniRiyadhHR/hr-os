@@ -41,7 +41,7 @@
       const left = HR.diffDays(td, end);
       if (left >= 0 && left <= 30) out.push({ tone: 'grey', icon: 'file', title: t('att_appeal', { name: HR.empName(l.employee_id) }), sub: t('appeal_until', { d: HR.fmtDate(end) }), date: end, go: 'letters' });
     });
-    (S.data.leaves || []).filter(HR.canActLeave).forEach((r) => out.push({ tone: 'amber', icon: 'calendar', title: t('att_leave', { name: HR.empName(r.employee_id) }), sub: `${t('leave_' + r.kind)} . ${HR.fmtDate(r.start_date)}`, date: r.start_date, go: 'manager' }));
+    (S.data.leaves || []).filter(HR.canActLeave).forEach((r) => out.push({ tone: 'amber', icon: 'calendar', title: t('att_leave', { name: HR.empName(r.employee_id) }), sub: `${HR.kindLabel(r.kind)} . ${HR.fmtDate(r.start_date)}`, date: r.start_date, go: 'manager' }));
     if (HR.can.hr()) (S.data.documents || []).filter((d) => d.status === 'submitted').forEach((d) => out.push({ tone: 'blue', icon: 'folder', title: t('att_doc', { name: HR.empName(d.employee_id) }), sub: d.title, date: d.created_at.slice(0, 10), go: 'documents' }));
     (S.data.documents || []).filter((d) => d.expires_on && HR.diffDays(td, d.expires_on) <= 30).forEach((d) => out.push({ tone: 'amber', icon: 'folder', title: t('att_doc_exp', { name: HR.empName(d.employee_id) }), sub: `${d.title} . ${HR.fmtDate(d.expires_on)}`, date: d.expires_on, go: 'documents' }));
     const rank = { red: 0, amber: 1, blue: 2, grey: 3 };
@@ -181,7 +181,7 @@
             <div class="stat-pill"><div class="l">${t('leave_days_year')}</div><div class="v">${HR.int(leaveDaysYear)}</div></div>
           </div>
           <div class="table-wrap mt"><table class="t" style="min-width:640px"><thead><tr><th>${t('employee')}</th><th>${t('type')}</th><th>${t('dates')}</th><th class="num">${t('days')}</th><th>${t('details')}</th></tr></thead><tbody>
-            ${upcoming.slice(0, 8).map((r) => `<tr><td>${HR.who(HR.emp(r.employee_id))}</td><td>${r.kind === 'business_trip' ? HR.badge(t('leave_business_trip'), 'blue') : HR.badge(t('leave_' + r.kind), 'green')}</td><td class="nowrap">${HR.fmtDate(r.start_date)} - ${HR.fmtDate(r.end_date)}</td><td class="num">${r.days}</td><td class="small">${r.kind === 'business_trip' ? `${r.trip_scope === 'international' ? '✈ ' : ''}${esc(r.destination || '')}${r.per_diem ? ' . SAR ' + HR.money(r.per_diem) : ''}` : r.start_date <= td ? t('away_now') : ''}</td></tr>`).join('') || `<tr><td colspan="5">${HR.empty(t('no_upcoming'), 'calendar')}</td></tr>`}
+            ${upcoming.slice(0, 8).map((r) => `<tr><td>${HR.who(HR.emp(r.employee_id))}</td><td>${r.kind === 'business_trip' ? HR.badge(t('leave_business_trip'), 'blue') : HR.badge(HR.kindLabel(r.kind), 'green')}</td><td class="nowrap">${HR.fmtDate(r.start_date)} - ${HR.fmtDate(r.end_date)}</td><td class="num">${r.days}</td><td class="small">${r.kind === 'business_trip' ? `${r.trip_scope === 'international' ? '✈ ' : ''}${esc(r.destination || '')}${r.per_diem ? ' . SAR ' + HR.money(r.per_diem) : ''}` : r.start_date <= td ? t('away_now') : ''}</td></tr>`).join('') || `<tr><td colspan="5">${HR.empty(t('no_upcoming'), 'calendar')}</td></tr>`}
           </tbody></table></div>
         </div>
       </div>
@@ -218,7 +218,7 @@
         <tr><td>${active.length}</td><td>${HR.money(payroll)}</td>${attOn ? `<td>${rate}%</td>` : ''}<td>${pendingAll}</td><td>${awayLeave.length}</td><td>${awayTrip.length}</td></tr></table>
         <h3 style="margin-top:22px">${t('key_insights')}</h3><ul>${insights.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         <h3 style="margin-top:22px">${t('leave_trips_overview')}</h3>
-        <table><tr><th>${t('employee')}</th><th>${t('type')}</th><th>${t('dates')}</th><th>${t('details')}</th></tr>${upcoming.map((r) => `<tr><td>${esc(HR.empName(r.employee_id))}</td><td>${t('leave_' + r.kind)}</td><td>${HR.fmtDate(r.start_date)} - ${HR.fmtDate(r.end_date)}</td><td>${esc(r.destination || '')}</td></tr>`).join('')}</table>
+        <table><tr><th>${t('employee')}</th><th>${t('type')}</th><th>${t('dates')}</th><th>${t('details')}</th></tr>${upcoming.map((r) => `<tr><td>${esc(HR.empName(r.employee_id))}</td><td>${HR.kindLabel(r.kind)}</td><td>${HR.fmtDate(r.start_date)} - ${HR.fmtDate(r.end_date)}</td><td>${esc(r.destination || '')}</td></tr>`).join('')}</table>
         <h3 style="margin-top:22px">${t('by_department')}</h3>
         <table><tr><th>${t('department')}</th><th>${t('headcount')}</th><th>${t('payroll')}</th></tr>${Object.entries(depStat).map(([k, d]) => `<tr><td>${esc(k)}</td><td>${d.n}</td><td>${HR.money(d.pay)}</td></tr>`).join('')}</table>`);
     };
@@ -263,7 +263,7 @@
           <div class="card"><div class="card-h"><h3>${t('upcoming_leave')}</h3></div>
             <div class="card-b">${
               upcoming.length
-                ? `<div class="list">${upcoming.slice(0, 6).map((r) => `<div class="li"><div class="tx">${who(HR.emp(r.employee_id), `${t('leave_' + r.kind)} . ${HR.fmtDate(r.start_date)} - ${HR.fmtDate(r.end_date)}`)}</div></div>`).join('')}</div>`
+                ? `<div class="list">${upcoming.slice(0, 6).map((r) => `<div class="li"><div class="tx">${who(HR.emp(r.employee_id), `${HR.kindLabel(r.kind)} . ${HR.fmtDate(r.start_date)} - ${HR.fmtDate(r.end_date)}`)}</div></div>`).join('')}</div>`
                 : HR.empty(t('no_upcoming'), 'calendar')
             }</div></div>
         </div>
@@ -487,7 +487,7 @@
         const list = S.data.leaves.filter((x) => x.employee_id === id);
         void list;
         return `${HR.can.hr() ? `<div class="flex mb"><button class="btn sm primary" data-nl="annual">${ic('calendar')}${t('new_request')}</button><button class="btn sm" data-nl="business_trip">${ic('briefcase')}${t('new_trip')}</button></div>` : ''}<div class="card"><div class="table-wrap"><table class="t"><thead><tr><th>${t('type')}</th><th>${t('dates')}</th><th class="num">${t('days')}</th><th>${t('status')}</th></tr></thead><tbody>
-          ${list.map((r) => `<tr class="click" data-lv="${r.id}"><td>${t('leave_' + r.kind)}${r.destination ? `<div class="small muted">${esc(r.destination)}</div>` : ''}</td><td class="nowrap">${HR.fmtDate(r.start_date)} - ${HR.fmtDate(r.end_date)}</td><td class="num">${r.days}</td><td>${HR.statusBadge('ls', r.status)}</td></tr>`).join('') || `<tr><td colspan="4">${HR.empty()}</td></tr>`}
+          ${list.map((r) => `<tr class="click" data-lv="${r.id}"><td>${HR.kindLabel(r.kind)}${r.destination ? `<div class="small muted">${esc(r.destination)}</div>` : ''}</td><td class="nowrap">${HR.fmtDate(r.start_date)} - ${HR.fmtDate(r.end_date)}</td><td class="num">${r.days}</td><td>${HR.statusBadge('ls', r.status)}</td></tr>`).join('') || `<tr><td colspan="4">${HR.empty()}</td></tr>`}
           </tbody></table></div></div>`;
       },
       letters: () => {

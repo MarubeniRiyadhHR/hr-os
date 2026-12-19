@@ -49,7 +49,7 @@
     const e = HR.emp(r.employee_id) || {};
     if (!e.email) return HR.toast(t('no_email'), 'err');
     const ar = S.lang === 'ar';
-    const kind = t('leave_' + r.kind);
+    const kind = HR.kindLabel(r.kind);
     const dates = `${r.start_date} - ${r.end_date}`;
     const res = r.status === 'approved' ? t('mail_approved') : r.status === 'rejected' ? t('mail_rejected', { stage: t('chain_' + (r.rejected_stage || 'pending_hr')) }) : t('mail_progress', { stage: t('chain_' + r.status) });
     const subject = `${kind} . ${dates} . ${t('ls_' + r.status)}`;
@@ -73,11 +73,11 @@
       $('#ltb').innerHTML = list.length
         ? list.map((r) => `<tr data-id="${r.id}" class="click">
             <td>${HR.who(HR.emp(r.employee_id))}</td>
-            <td>${t('leave_' + r.kind)}${r.submitted_via === 'link' ? ' ' + HR.badge(t('via_link'), 'grey') : ''}${r.destination ? `<div class="small muted">${r.trip_scope === 'international' ? '✈ ' : ''}${esc(r.destination)}${r.per_diem ? ' . ' + HR.money(r.per_diem) : ''}</div>` : ''}${r.entered_by_hr ? `<div>${HR.badge(t('hr_entry'), 'blue')}</div>` : ''}</td>
+            <td>${HR.kindLabel(r.kind)}${r.submitted_via === 'link' ? ' ' + HR.badge(t('via_link'), 'grey') : ''}${r.destination ? `<div class="small muted">${r.trip_scope === 'international' ? '✈ ' : ''}${esc(r.destination)}${r.per_diem ? ' . ' + HR.money(r.per_diem) : ''}</div>` : ''}${r.entered_by_hr ? `<div>${HR.badge(t('hr_entry'), 'blue')}</div>` : ''}</td>
             <td class="nowrap">${HR.fmtDate(r.start_date)}<br>${HR.fmtDate(r.end_date)}</td>
-            <td class="num">${r.days}${r.kind === 'annual' ? `<div class="small muted nowrap">${t('after_short')}: ${r.status === 'approved' && r.balance_after != null ? r.balance_after : HR.balanceInfo(r.employee_id, r.start_date.slice(0, 4), r.id).available - r.days}</div>` : ''}</td>
-            <td>${chain(r)}<div style="margin-top:4px">${HR.statusBadge('ls', r.status)}</div>${r.status === 'rejected' && r.rejection_reason ? `<div class="small" style="color:var(--red-d);margin-top:4px;max-width:280px">${esc(r.rejection_reason)}</div>` : ''}</td>
-            <td class="right nowrap">${HR.canActLeave(r) ? `<button class="btn sm green" data-ok="${r.id}">${ic('check')}${t('approve')}</button> <button class="btn sm" data-no="${r.id}">${t('reject')}</button>` : ''}</td></tr>`).join('')
+            <td class="num">${r.days}${HR.kindDeducts(r.kind) ? `<div class="small muted nowrap">${t('after_short')}: ${r.status === 'approved' && r.balance_after != null ? r.balance_after : HR.balanceInfo(r.employee_id, r.start_date.slice(0, 4), r.id).available - r.days}</div>` : ''}</td>
+            <td>${chain(r)}<div style="margin-top:4px">${HR.statusBadge('ls', r.status)}</div>${HR.withWhom(r) ? `<div class="small muted" style="margin-top:4px;display:flex;align-items:center;gap:4px"><span style="display:inline-flex;width:13px;height:13px;flex:none">${ic('clock')}</span>${esc(HR.withWhom(r))}</div>` : ''}${r.status === 'rejected' && r.rejection_reason ? `<div class="small" style="color:var(--red-d);margin-top:4px;max-width:280px">${esc(r.rejection_reason)}</div>` : ''}</td>
+            <td class="right">${HR.canActLeave(r) ? `<div style="display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:84px"><button class="btn sm green" data-ok="${r.id}" style="justify-content:center">${ic('check')}${t('approve')}</button><button class="btn sm" data-no="${r.id}" style="justify-content:center">${t('reject')}</button></div>` : ''}</td></tr>`).join('')
         : `<tr><td colspan="6">${HR.empty()}</td></tr>`;
       $$('[data-ok]').forEach((b) => (b.onclick = async (e) => { e.stopPropagation(); if (await HR.actLeave(S.data.leaves.find((x) => x.id === b.dataset.ok), true)) draw(); HR.refreshInbox(); }));
       $$('[data-no]').forEach((b) => (b.onclick = async (e) => { e.stopPropagation(); if (await HR.actLeave(S.data.leaves.find((x) => x.id === b.dataset.no), false)) draw(); HR.refreshInbox(); }));
@@ -100,13 +100,13 @@
         <div class="grow"></div><span class="small muted" id="lcount"></span>
       </div>
       <div class="alert info">${ic('info')}<div>${t('leave_flow_note')}</div></div>
-      <div class="card"><div class="table-wrap"><table class="t" style="min-width:880px"><thead><tr><th>${t('employee')}</th><th>${t('type')}</th><th>${t('dates')}</th><th class="num">${t('days')}</th><th>${t('approval_path')}</th><th></th></tr></thead><tbody id="ltb"></tbody></table></div></div>`;
+      <div class="card"><div class="table-wrap"><table class="t" style="min-width:760px"><thead><tr><th>${t('employee')}</th><th>${t('type')}</th><th>${t('dates')}</th><th class="num">${t('days')}</th><th>${t('approval_path')}</th><th></th></tr></thead><tbody id="ltb"></tbody></table></div></div>`;
     $$('#lkind button').forEach((b) => (b.onclick = () => { kind = b.dataset.k; $$('#lkind button').forEach((x) => x.classList.toggle('on', x === b)); draw(); }));
     const usedEmps = new Set(S.data.leaves.map((r) => r.employee_id));
     const empOpts = S.emps.filter((e) => usedEmps.has(e.id) || e.status !== 'terminated').map((e) => ({ value: e.id, label: HR.empName(e.id), sub: [e.emp_no, e.department].filter(Boolean).join(' . '), alt: [e.full_name_en, e.full_name_ar].filter(Boolean).join(' ') }));
     const fEm = HR.multiSelect($('#fem'), { allLabel: t('ms_all_emps'), options: empOpts, search: true, icon: 'users', onChange: (x) => { emps = x; draw(); } });
     const fSt = HR.multiSelect($('#fst'), { allLabel: t('all_statuses'), icon: 'check', options: ['pending_hr', 'pending_reviewer', 'pending_manager', 'pending_gm', 'approved', 'rejected', 'cancelled'].filter((k) => k !== 'pending_manager' || (S.cfg && S.cfg.leave_manager_step)).map((k) => ({ value: k, label: t('ls_' + k) })), onChange: (x) => { sts = x; draw(); } });
-    const fTy = HR.multiSelect($('#fty'), { allLabel: t('ms_all_types'), icon: 'calendar', options: ['annual', 'sick', 'emergency', 'unpaid', 'business_trip', 'other'].map((k) => ({ value: k, label: t('leave_' + k) })), onChange: (x) => { types = x; draw(); } });
+    const fTy = HR.multiSelect($('#fty'), { allLabel: t('ms_all_types'), icon: 'calendar', options: HR.kindCodes().map((k) => ({ value: k, label: HR.kindLabel(k) })), onChange: (x) => { types = x; draw(); } });
     $('#fdf').onchange = (e) => { dFrom = e.target.value; draw(); };
     $('#fdt').onchange = (e) => { dTo = e.target.value; draw(); };
     $('#lreset').onclick = () => { $('#fdf').value = ''; $('#fdt').value = ''; dFrom = dTo = ''; fEm.clear(); fSt.clear(); fTy.clear(); draw(); };
@@ -120,7 +120,7 @@
       $('#cpl', m.el).onclick = async () => { try { await navigator.clipboard.writeText(link); HR.toast(t('copied'), 'ok'); } catch (e) { /* ignore */ } };
     };
     $('#ltrip').onclick = () => HR.newLeave('business_trip', draw);
-    $('#lexp').onclick = () => HR.downloadCSV('leave_requests.csv', [['employee', 'type', 'start', 'end', 'days', 'scope', 'destination', 'purpose', 'per_diem', 'advance', 'status'], ...filtered().map((r) => [HR.empName(r.employee_id), t('leave_' + r.kind), r.start_date, r.end_date, r.days, r.trip_scope ? t('scope_' + r.trip_scope) : '', r.destination, r.purpose, r.per_diem, r.advance_amount, t('ls_' + r.status)])]);
+    $('#lexp').onclick = () => HR.downloadCSV('leave_requests.csv', [['employee', 'type', 'start', 'end', 'days', 'scope', 'destination', 'purpose', 'per_diem', 'advance', 'status'], ...filtered().map((r) => [HR.empName(r.employee_id), HR.kindLabel(r.kind), r.start_date, r.end_date, r.days, r.trip_scope ? t('scope_' + r.trip_scope) : '', r.destination, r.purpose, r.per_diem, r.advance_amount, t('ls_' + r.status)])]);
     draw();
   };
 
@@ -133,7 +133,7 @@
       size: 'wide',
       body: `<form class="form" id="lf">
         <div class="field full"><label>${t('employee')} *</label>${hr ? `<select class="select input" name="employee_id" required>${HR.empOptions(sel, { blank: t('choose') })}</select>` : `<input class="input" value="${esc(HR.empName(S.myEmp))}" disabled><input type="hidden" name="employee_id" value="${S.myEmp}">`}</div>
-        <div class="field full"><label>${t('type')}</label><select class="select input" name="kind">${['annual', 'sick', 'emergency', 'unpaid', 'business_trip', 'other'].map((k) => `<option value="${k}" ${k === (kind || 'annual') ? 'selected' : ''}>${t('leave_' + k)}</option>`).join('')}</select></div>
+        <div class="field full"><label>${t('type')}</label><select class="select input" name="kind">${HR.kindCodes().map((k) => `<option value="${k}" ${k === (kind || 'annual') ? 'selected' : ''}>${HR.kindLabel(k)}</option>`).join('')}</select></div>
         <div class="field"><label>${t('start_date')}</label><input class="input" type="date" name="start_date" required value="${HR.today()}"></div>
         <div class="field"><label>${t('end_date')}</label><input class="input" type="date" name="end_date" required value="${HR.today()}"></div>
         <h4 data-trip>${t('trip_details')}</h4>
@@ -167,7 +167,7 @@
       if (trip) {
         const rate = Number(f.per_diem_rate.value) || 0;
         extra = `<div class="calc-row"><span>${t('per_diem_total')}</span><b>${HR.money(rate * days)}</b></div>`;
-      } else if (e && f.kind.value === 'annual') {
+      } else if (e && HR.kindDeducts(f.kind.value)) {
         const bi = HR.balanceInfo(e.id, (f.start_date.value || HR.today()).slice(0, 4));
         const aft = bi.available - days;
         extra = `<div class="calc-row"><span>${t('balance_before')}</span><b>${bi.available}</b></div><div class="calc-row total" style="color:${aft < 0 ? 'var(--red)' : 'var(--green)'}"><span>${t('balance_after')}</span><b>${aft}</b></div>${aft < 0 ? `<div class="alert warn" style="margin:8px 0 0">${ic('alert')}<div>${t('over_balance')}</div></div>` : ''}`;
@@ -211,7 +211,7 @@
   };
 
   HR.balanceBox = (r) => {
-    if (r.kind !== 'annual') return `<div class="alert info mt">${ic('info')}<div>${t('not_deducted')}</div></div>`;
+    if (!HR.kindDeducts(r.kind)) return `<div class="alert info mt">${ic('info')}<div>${t('not_deducted')}</div></div>`;
     const b = HR.balanceInfo(r.employee_id, r.start_date.slice(0, 4), r.id);
     const frozen = r.status === 'approved' && r.balance_before != null;
     const before = frozen ? Number(r.balance_before) : b.available;
@@ -243,12 +243,12 @@
       <table>
         <tr><th>${t('employee')}</th><td>${esc(e.full_name_en || '')}${e.full_name_ar ? ' / ' + esc(e.full_name_ar) : ''}</td><th>${t('emp_no')}</th><td>${esc(e.emp_no || '')}</td></tr>
         <tr><th>${t('job_title')}</th><td>${esc(e.job_title || '')}</td><th>${t('department')}</th><td>${esc(e.department || '')}</td></tr>
-        <tr><th>${t('type')}</th><td>${t('leave_' + r.kind)}</td><th>${t('days')}</th><td>${r.days}</td></tr>
+        <tr><th>${t('type')}</th><td>${HR.kindLabel(r.kind)}</td><th>${t('days')}</th><td>${r.days}</td></tr>
         <tr><th>${t('start_date')}</th><td>${HR.fmtDate(r.start_date)}</td><th>${t('end_date')}</th><td>${HR.fmtDate(r.end_date)}</td></tr>
         ${r.kind === 'business_trip' ? `<tr><th>${t('destination')}</th><td>${esc(r.destination || '')}${r.trip_scope ? ' (' + t('scope_' + r.trip_scope) + ')' : ''}</td><th>${t('per_diem_total')}</th><td>${r.per_diem ? HR.money(r.per_diem) : '-'}</td></tr><tr><th>${t('purpose')}</th><td colspan="3">${esc(r.purpose || '')}</td></tr>` : ''}
         ${r.notes ? `<tr><th>${t('notes')}</th><td colspan="3">${esc(r.notes)}</td></tr>` : ''}
       </table>
-      ${r.kind === 'annual' ? `<h3 style="margin-top:20px">${t('balance_title', { y: r.start_date.slice(0, 4) })}</h3>
+      ${HR.kindDeducts(r.kind) ? `<h3 style="margin-top:20px">${t('balance_title', { y: r.start_date.slice(0, 4) })}</h3>
       <table><tr><th>${t('entitlement')}</th><th>${t('leave_carry')}</th><th>${t('used_this_year')}</th><th>${t('balance_before')}</th><th>${t('this_request')}</th><th>${t('balance_after')}</th></tr>
       <tr><td>${b.ent}</td><td>${b.carry}</td><td>${b.used}</td><td>${before}</td><td>${r.days}</td><td><b>${after}</b></td></tr></table>` : ''}
       <h3 style="margin-top:20px">${t('approval_path')}</h3>
@@ -262,7 +262,7 @@
     const m = HR.modal({
       title: t('edit_details'),
       body: `<div class="alert info">${ic('info')}<div>${t('edit_details_hint')}</div></div><form class="form" id="ed">
-        <div class="field full"><label>${t('type')}</label><select class="select input" name="kind">${['annual', 'sick', 'emergency', 'unpaid', 'business_trip', 'other'].map((k) => `<option value="${k}" ${k === r.kind ? 'selected' : ''}>${t('leave_' + k)}</option>`).join('')}</select></div>
+        <div class="field full"><label>${t('type')}</label><select class="select input" name="kind">${HR.kindCodes().map((k) => `<option value="${k}" ${k === r.kind ? 'selected' : ''}>${HR.kindLabel(k)}</option>`).join('')}</select></div>
         <div class="field"><label>${t('start_date')}</label><input class="input" type="date" name="start_date" value="${r.start_date}" required></div>
         <div class="field"><label>${t('end_date')}</label><input class="input" type="date" name="end_date" value="${r.end_date}" required></div>
         <div class="field"><label>${t('days')}</label><input class="input" type="number" step="0.5" min="0" name="days" value="${r.days}"><span class="hint">${t('days_auto_hint')}</span></div>
@@ -295,7 +295,7 @@
     if (!r) return;
     const mine = r.employee_id === S.myEmp;
     const m = HR.modal({
-      title: `${t('leave_' + r.kind)} . ${HR.empName(r.employee_id)}`,
+      title: `${HR.kindLabel(r.kind)} . ${HR.empName(r.employee_id)}`,
       body: `${r.attachment_path ? `<div class="att-banner">${ic('file')}<div><b>${t('submitted_form')}</b><span>${esc(r.attachment_path.split('/').pop().replace(/^[0-9a-f-]+_/, ''))}</span></div><button class="btn sm primary" id="latt2">${ic('eye')}${t('open_form')}</button></div>` : ''}
         <div class="mb">${chain(r)}</div>
         ${r.status === 'rejected' ? `<div class="alert err">${ic('x')}<div><b>${t('rejected_at', { stage: t('chain_' + (r.rejected_stage || 'pending_hr')) })}</b><br>${esc(r.rejection_reason || '')}</div></div>` : ''}
@@ -752,7 +752,7 @@
             items.length
               ? `<div class="list">${items.map((it, i) => {
                   const e = HR.emp(it.x.employee_id);
-                  const title = it.type === 'leave' ? `${t('leave_' + it.x.kind)} . ${HR.fmtDate(it.x.start_date)} - ${HR.fmtDate(it.x.end_date)} (${it.x.days} ${t('days')})${it.x.kind === 'annual' ? ' . ' + t('after_short') + ': ' + (HR.balanceInfo(it.x.employee_id, it.x.start_date.slice(0, 4), it.x.id).available - it.x.days) : ''}` : it.type === 'vio' ? `${HR.vtName(it.x.code)} . ${HR.fmtDate(it.x.date_from)} . ${HR.stepText({ k: it.x.penalty_kind, v: it.x.penalty_value })}` : `${t('lk_' + it.x.kind)} . ${it.x.ref_no}`;
+                  const title = it.type === 'leave' ? `${HR.kindLabel(it.x.kind)} . ${HR.fmtDate(it.x.start_date)} - ${HR.fmtDate(it.x.end_date)} (${it.x.days} ${t('days')})${it.x.kind === 'annual' ? ' . ' + t('after_short') + ': ' + (HR.balanceInfo(it.x.employee_id, it.x.start_date.slice(0, 4), it.x.id).available - it.x.days) : ''}` : it.type === 'vio' ? `${HR.vtName(it.x.code)} . ${HR.fmtDate(it.x.date_from)} . ${HR.stepText({ k: it.x.penalty_kind, v: it.x.penalty_value })}` : `${t('lk_' + it.x.kind)} . ${it.x.ref_no}`;
                   const icon = it.type === 'leave' ? 'calendar' : it.type === 'vio' ? 'alert' : 'file';
                   return `<div class="li"><div class="dot b-amber">${ic(icon)}</div><div class="tx"><b>${esc(HR.ename(e))}</b><span>${esc(title)}</span></div><div class="act flex" style="flex-wrap:nowrap">${it.type === 'leave' ? `<button class="btn sm ghost" data-view="${i}">${ic('eye')}</button><button class="btn sm" data-no="${i}">${t('reject')}</button><button class="btn sm green" data-ok="${i}">${t('approve')}</button>` : `<button class="btn sm primary" data-open="${i}">${t('review_open')}</button>`}</div></div>`;
                 }).join('')}</div>`
@@ -769,7 +769,7 @@
                 : HR.empty(t('no_team'), 'users')
             }</div></div>
           <div class="card"><div class="card-h"><h3>${t('team_leave_30')}</h3></div>
-            <div class="card-b">${upcoming.length ? `<div class="list">${upcoming.map((x) => `<div class="li"><div class="tx">${HR.who(HR.emp(x.employee_id), `${t('leave_' + x.kind)} . ${HR.fmtDate(x.start_date)} - ${HR.fmtDate(x.end_date)}`)}</div></div>`).join('')}</div>` : HR.empty(t('no_upcoming'), 'calendar')}</div></div>
+            <div class="card-b">${upcoming.length ? `<div class="list">${upcoming.map((x) => `<div class="li"><div class="tx">${HR.who(HR.emp(x.employee_id), `${HR.kindLabel(x.kind)} . ${HR.fmtDate(x.start_date)} - ${HR.fmtDate(x.end_date)}`)}</div></div>`).join('')}</div>` : HR.empty(t('no_upcoming'), 'calendar')}</div></div>
         </div>
       </div>`;
     $$('[data-ok]').forEach((b) => (b.onclick = async () => (await HR.actLeave(items[+b.dataset.ok].x, true)) && HR.route()));
@@ -827,7 +827,7 @@
       if (k === 'attendance') body.innerHTML = `<div class="small muted mb">${t('cycle')}: ${esc(HR.cycleLabel(cyc))}</div>` + HR.attendanceTable(e, cyc, recs, true);
       if (k === 'requests') {
         const mine = S.data.leaves.filter((x) => x.employee_id === e.id);
-        body.innerHTML = `<div class="card"><div class="table-wrap"><table class="t"><thead><tr><th>${t('type')}</th><th>${t('dates')}</th><th class="num">${t('days')}</th><th>${t('approval_path')}</th></tr></thead><tbody>${mine.map((r) => `<tr class="click" data-r="${r.id}"><td>${t('leave_' + r.kind)}</td><td class="nowrap">${HR.fmtDate(r.start_date)} - ${HR.fmtDate(r.end_date)}</td><td class="num">${r.days}</td><td>${HR.leaveChain(r)}<div style="margin-top:4px">${HR.statusBadge('ls', r.status)}</div>${r.status === 'rejected' && r.rejection_reason ? `<div class="small" style="color:var(--red-d);margin-top:4px">${t('reason')}: ${esc(r.rejection_reason)}</div>` : ''}</td></tr>`).join('') || `<tr><td colspan="4">${HR.empty()}</td></tr>`}</tbody></table></div></div>`;
+        body.innerHTML = `<div class="card"><div class="table-wrap"><table class="t"><thead><tr><th>${t('type')}</th><th>${t('dates')}</th><th class="num">${t('days')}</th><th>${t('approval_path')}</th></tr></thead><tbody>${mine.map((r) => `<tr class="click" data-r="${r.id}"><td>${HR.kindLabel(r.kind)}</td><td class="nowrap">${HR.fmtDate(r.start_date)} - ${HR.fmtDate(r.end_date)}</td><td class="num">${r.days}</td><td>${HR.leaveChain(r)}<div style="margin-top:4px">${HR.statusBadge('ls', r.status)}</div>${r.status === 'rejected' && r.rejection_reason ? `<div class="small" style="color:var(--red-d);margin-top:4px">${t('reason')}: ${esc(r.rejection_reason)}</div>` : ''}</td></tr>`).join('') || `<tr><td colspan="4">${HR.empty()}</td></tr>`}</tbody></table></div></div>`;
         $$('[data-r]', body).forEach((tr) => (tr.onclick = () => HR.viewLeave(tr.dataset.r, () => HR.route())));
       }
       if (k === 'letters') {
@@ -875,7 +875,7 @@
   HR.views.settings = async (v) => {
     await HR.need('profiles');
     let tab = 'modules';
-    v.innerHTML = `<div class="ptabs" id="stabs">${['modules', 'email', 'exec_access', 'users', 'backup', 'schedule', 'policy', 'holidays', 'faq', 'audit'].map((k) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${t('set_' + k)}</button>`).join('')}</div><div id="sbody"></div>`;
+    v.innerHTML = `<div class="ptabs" id="stabs">${['modules', 'leave_types', 'approvers', 'exec_access', 'email', 'users', 'backup', 'schedule', 'policy', 'holidays', 'faq', 'audit'].map((k) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${t('set_' + k)}</button>`).join('')}</div><div id="sbody"></div>`;
     const body = $('#sbody');
     const views = {
       modules: () => {
@@ -918,27 +918,94 @@
         };
       },
       exec_access: async () => {
-        let isSet = false;
-        try { isSet = await q(HR.sb().rpc('exec_password_is_set')); } catch (e) { /* ignore */ }
-        const link = location.href.split('#')[0].replace(/index\.html$/, '').replace(/[^/]*$/, '') + 'exec.html';
-        body.innerHTML = `<div class="grid g2" style="align-items:start">
-          <div class="card"><div class="card-h"><h3>${t('exec_link')}</h3>${isSet ? HR.badge(t('exec_pw_set'), 'green') : HR.badge(t('exec_pw_not_set'), 'amber')}</div><div class="card-b">
-            <p class="muted" style="margin-top:0">${t('exec_access_hint')}</p>
-            <div class="flex"><input class="input" id="xlink" value="${esc(link)}" readonly style="flex:1;min-width:220px" dir="ltr"><button class="btn" id="xcopy">${t('copy')}</button><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${t('open_link')}</a></div>
-          </div></div>
-          <div class="card"><div class="card-h"><h3>${isSet ? t('exec_change_pw') : t('exec_set_pw')}</h3></div><div class="card-b">
-            <div class="field mb"><label>${t('new_password')}</label><input class="input" type="password" id="xp1" autocomplete="new-password"></div>
-            <div class="field mb"><label>${t('confirm_password')}</label><input class="input" type="password" id="xp2" autocomplete="new-password"></div>
-            <div class="alert info">${ic('info')}<div>${t('exec_pw_hint')}</div></div>
-            <button class="btn primary" id="xsave" ${HR.can.hr() ? '' : 'disabled'}>${t('save')}</button>
-          </div></div></div>`;
+        const key = S.cfg.exec_link_key || '';
+        const link = location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '') + 'exec.html?k=' + key;
+        body.innerHTML = `<div class="card"><div class="card-h"><h3>${t('exec_link')}</h3>${HR.badge(t('xl_open'), 'green')}</div><div class="card-b">
+            <p class="muted" style="margin-top:0">${t('xl_hint')}</p>
+            <div class="flex" style="flex-wrap:wrap"><input class="input" id="xlink" value="${esc(link)}" readonly style="flex:1;min-width:240px" dir="ltr"><button class="btn primary" id="xcopy">${ic('link')}${t('copy')}</button><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${t('open_link')}</a></div>
+            <div class="alert warn mt">${ic('alert')}<div>${t('xl_warn')}</div></div>
+            <button class="btn" id="xregen" ${HR.can.hr() ? '' : 'disabled'}>${ic('refresh')}${t('xl_regen')}</button>
+          </div></div>`;
         $('#xcopy', body).onclick = async () => { try { await navigator.clipboard.writeText(link); HR.toast(t('copied'), 'ok'); } catch (e) { $('#xlink', body).select(); } };
-        $('#xsave', body).onclick = async () => {
-          const a = $('#xp1', body).value, b = $('#xp2', body).value;
-          if (a.length < 8) return HR.toast(t('pw_short'), 'err');
-          if (a !== b) return HR.toast(t('pw_mismatch'), 'err');
-          try { await q(HR.sb().rpc('set_exec_password', { new_password: a })); HR.toast(t('saved'), 'ok'); views.exec_access(); } catch (e) { HR.fail(e); }
+        $('#xregen', body).onclick = async () => {
+          if (!(await HR.confirm(t('xl_regen_q'), t('xl_regen')))) return;
+          try { const k = await q(HR.sb().rpc('regen_exec_link')); S.cfg.exec_link_key = k; HR.toast(t('saved'), 'ok'); views.exec_access(); } catch (e) { HR.fail(e); }
         };
+      },
+      approvers: () => {
+        const list = (k) => (Array.isArray(S.cfg[k]) ? S.cfg[k] : []).map((x) => ({ name: x.name || '', email: x.email || '' }));
+        const st = { approvers_review: list('approvers_review'), approvers_gm: list('approvers_gm') };
+        const rows = (k) => st[k].map((x, i) => `<div class="flex mb" style="flex-wrap:wrap"><input class="input" data-k="${k}" data-i="${i}" data-f="name" value="${esc(x.name)}" placeholder="${t('name')}" style="flex:1;min-width:160px"><input class="input" data-k="${k}" data-i="${i}" data-f="email" value="${esc(x.email)}" placeholder="${t('email')}" type="email" dir="ltr" style="flex:1.4;min-width:200px"><button class="icon-btn" data-del="${k}:${i}" title="${t('delete')}">${ic('trash')}</button></div>`).join('') || `<p class="muted">${t('ap_none')}</p>`;
+        const draw = () => {
+          body.innerHTML = `<div class="alert info">${ic('info')}<div>${t('ap_hint')}</div></div>
+            <div class="card"><div class="card-h"><h3>${t('ap_review')}</h3></div><div class="card-b"><p class="muted" style="margin-top:0">${t('ap_review_hint')}</p>${rows('approvers_review')}<button class="btn sm" data-add="approvers_review">${ic('plus')}${t('ap_add')}</button></div></div>
+            <div class="card mt"><div class="card-h"><h3>${t('ap_gm')}</h3><label class="check"><input type="checkbox" id="gmstep" ${S.cfg.leave_gm_step ? 'checked' : ''}> ${t('ap_gm_on')}</label></div><div class="card-b"><p class="muted" style="margin-top:0">${t('ap_gm_hint')}</p>${rows('approvers_gm')}<button class="btn sm" data-add="approvers_gm">${ic('plus')}${t('ap_add')}</button></div></div>
+            <div class="flex mt"><button class="btn primary" id="apsave">${t('save')}</button></div>`;
+          $$('[data-k]', body).forEach((inp) => (inp.oninput = () => (st[inp.dataset.k][+inp.dataset.i][inp.dataset.f] = inp.value)));
+          $$('[data-add]', body).forEach((b) => (b.onclick = () => { st[b.dataset.add].push({ name: '', email: '' }); draw(); }));
+          $$('[data-del]', body).forEach((b) => (b.onclick = () => { const [k, i] = b.dataset.del.split(':'); st[k].splice(+i, 1); draw(); }));
+          $('#apsave', body).onclick = async () => {
+            const clean = (a) => a.map((x) => ({ name: x.name.trim(), email: x.email.trim().toLowerCase() })).filter((x) => x.email);
+            const bad = [...st.approvers_review, ...st.approvers_gm].some((x) => x.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email.trim()));
+            if (bad) return HR.toast(t('ap_bad_email'), 'err');
+            const rv = clean(st.approvers_review);
+            if (!rv.length) return HR.toast(t('ap_need_one'), 'err');
+            const gmOn = $('#gmstep', body).checked;
+            if (gmOn && !clean(st.approvers_gm).length) return HR.toast(t('ap_need_gm'), 'err');
+            try {
+              await q(HR.sb().from('settings').upsert([{ key: 'approvers_review', value: rv }, { key: 'approvers_gm', value: clean(st.approvers_gm) }, { key: 'leave_gm_step', value: gmOn }]));
+              await HR.loadCore(); HR.toast(t('saved'), 'ok');
+            } catch (e) { HR.fail(e); }
+          };
+        };
+        draw();
+      },
+      leave_types: () => {
+        const used = new Set((S.data.leaves || []).map((r) => r.kind));
+        body.innerHTML = `<div class="alert info">${ic('info')}<div>${t('lt_hint')}</div></div>
+          <div class="flex mb"><button class="btn primary" id="ltadd">${ic('plus')}${t('lt_add')}</button></div>
+          <div class="card"><div class="table-wrap"><table class="t"><thead><tr><th>English</th><th>العربية</th><th>日本語</th><th>${t('lt_deducts')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>
+          ${(S.ltypes || []).map((x) => `<tr><td><b style="font-weight:600">${esc(x.name_en)}</b></td><td dir="rtl" style="text-align:start">${esc(x.name_ar || '')}</td><td>${esc(x.name_ja || '')}</td><td>${x.deducts_balance ? HR.badge(t('yes'), 'blue') : '-'}</td><td>${x.active ? HR.badge(t('active'), 'green') : HR.badge(t('inactive'), 'grey')}</td>
+            <td class="right" style="white-space:nowrap"><button class="icon-btn" data-ed="${esc(x.code)}" title="${t('edit')}">${ic('edit')}</button>${x.code === 'business_trip' ? '' : ` <button class="icon-btn" data-rm="${esc(x.code)}" title="${t('delete')}">${ic('trash')}</button>`}</td></tr>`).join('')}
+          </tbody></table></div></div>`;
+        const edit = (code) => {
+          const x = (S.ltypes || []).find((y) => y.code === code) || { active: true, deducts_balance: false, sort: 60 };
+          const m = HR.modal({
+            title: code ? t('edit') : t('lt_add'),
+            body: `<form class="form" id="ltf">
+              <div class="field full"><label>English *</label><input class="input" name="name_en" value="${esc(x.name_en || '')}" required></div>
+              <div class="field full"><label>العربية</label><input class="input" name="name_ar" dir="rtl" value="${esc(x.name_ar || '')}"></div>
+              <div class="field full"><label>日本語</label><input class="input" name="name_ja" value="${esc(x.name_ja || '')}"></div>
+              <div class="field"><label>${t('order')}</label><input class="input" type="number" name="sort" value="${x.sort || 60}"></div>
+              <label class="check full"><input type="checkbox" name="deducts" ${x.deducts_balance ? 'checked' : ''} ${code === 'business_trip' ? 'disabled' : ''}> ${t('lt_deducts_q')}</label>
+              <label class="check full"><input type="checkbox" name="active" ${x.active ? 'checked' : ''}> ${t('lt_active_q')}</label>
+            </form>`,
+            foot: `<button class="btn" data-n>${t('cancel')}</button><button class="btn primary" data-y>${t('save')}</button>`
+          });
+          $('[data-n]', m.el).onclick = m.close;
+          $('[data-y]', m.el).onclick = async () => {
+            const f = $('#ltf', m.el);
+            if (!f.reportValidity()) return;
+            const nc = code || (f.name_en.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'type') + '_' + Date.now().toString(36).slice(-4);
+            try {
+              await q(HR.sb().from('leave_types').upsert({ code: nc, name_en: f.name_en.value.trim(), name_ar: f.name_ar.value.trim() || null, name_ja: f.name_ja.value.trim() || null, sort: +f.sort.value || 60, deducts_balance: code === 'business_trip' ? false : f.deducts.checked, active: f.active.checked }));
+              await HR.loadCore(); m.close(); HR.toast(t('saved'), 'ok'); views.leave_types();
+            } catch (e) { HR.fail(e); }
+          };
+        };
+        $('#ltadd', body).onclick = () => edit(null);
+        $$('[data-ed]', body).forEach((b) => (b.onclick = () => edit(b.dataset.ed)));
+        $$('[data-rm]', body).forEach((b) => (b.onclick = async () => {
+          const code = b.dataset.rm;
+          if (used.has(code)) {
+            if (!(await HR.confirm(t('lt_used_q'), t('lt_deactivate')))) return;
+            try { await q(HR.sb().from('leave_types').update({ active: false }).eq('code', code)); } catch (e) { return HR.fail(e); }
+          } else {
+            if (!(await HR.confirm(t('lt_delete_q'), t('delete')))) return;
+            try { await q(HR.sb().from('leave_types').delete().eq('code', code)); } catch (e) { return HR.fail(e); }
+          }
+          await HR.loadCore(); HR.toast(t('saved'), 'ok'); views.leave_types();
+        }));
       },
       backup: () => HR.backup.render(body),
       users: () => {

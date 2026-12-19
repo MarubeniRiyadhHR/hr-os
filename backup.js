@@ -171,7 +171,7 @@
     return { year: y, headcount: active.length, leaveDays, trips, pending, violations: vio.length, contracts, depts, months, emps };
   }
   const stageLabel = (s) => (HR.t('ls_' + s) !== 'ls_' + s ? HR.t('ls_' + s) : s);
-  const kindLabel = (k) => (HR.t('leave_' + k) !== 'leave_' + k ? HR.t('leave_' + k) : k);
+  const kindLabel = (k) => (HR.kindLabel(k) !== 'leave_' + k ? HR.kindLabel(k) : k);
 
   // ------------------------------------------------------------ exports
   async function gather() {

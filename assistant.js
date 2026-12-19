@@ -40,7 +40,7 @@
     if (id === 'pending') {
       const p = (S.data.leaves || []).filter((r) => r.employee_id === e.id && r.status.startsWith('pending'));
       if (!p.length) return t('bot_no_pending');
-      return t('bot_pending', { n: p.length }) + '\n' + p.map((r) => `. ${t('leave_' + r.kind)} ${HR.fmtDate(r.start_date)}: ${t('ls_' + r.status)}`).join('\n');
+      return t('bot_pending', { n: p.length }) + '\n' + p.map((r) => `. ${HR.kindLabel(r.kind)} ${HR.fmtDate(r.start_date)}: ${t('ls_' + r.status)}`).join('\n');
     }
     if (id === 'contract') return e.contract_type === 'indefinite' ? t('bot_contract_ind') : e.contract_end ? t('bot_contract', { d: HR.fmtDate(e.contract_end), n: HR.contractLeft(e) }) : t('bot_contract_none');
     if (id === 'late') return t('bot_late_hint');

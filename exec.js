@@ -48,7 +48,13 @@
       lk_annual: '年次休暇', lk_sick: '病気休暇', lk_emergency: '緊急休暇', lk_unpaid: '無給休暇', lk_business_trip: '出張', lk_other: '休暇', awaiting: '承認待ち', print: '印刷'
     }
   };
+  Object.assign(T.en, { present: 'Present today', present_s: 'Not on leave or trip today', off_day: 'Weekend or holiday', requests: 'Leave and trip requests', requests_s: 'Search and filter every request', search_name: 'Search by name', all_types: 'All types', all_status: 'All statuses', f_from: 'From', f_to: 'To', showing: 'Showing {n} of {total}', st_pending_hr: 'With HR', st_pending_reviewer: 'With reviewer', st_pending_manager: 'With manager', st_pending_gm: 'With GM', st_approved: 'Approved', st_rejected: 'Rejected', st_cancelled: 'Cancelled', employee: 'Employee', type: 'Type', dates: 'Dates', status: 'Status', reset: 'Reset', none_found: 'No requests match' });
+  Object.assign(T.ar, { present: 'الحاضرين اليوم', present_s: 'غير المجازين أو المنتدبين اليوم', off_day: 'عطلة أو إجازة رسمية', requests: 'طلبات الإجازات والانتدابات', requests_s: 'ابحث وفلتر كل الطلبات', search_name: 'ابحث بالاسم', all_types: 'كل الأنواع', all_status: 'كل الحالات', f_from: 'من', f_to: 'إلى', showing: 'يعرض {n} من {total}', st_pending_hr: 'عند الموارد البشرية', st_pending_reviewer: 'عند المراجعة', st_pending_manager: 'عند المدير المباشر', st_pending_gm: 'عند المدير العام', st_approved: 'معتمد', st_rejected: 'مرفوض', st_cancelled: 'ملغى', employee: 'الموظف', type: 'النوع', dates: 'التاريخ', status: 'الحالة', reset: 'مسح', none_found: 'ما فيه طلبات مطابقة' });
+  Object.assign(T.ja, { present: '本日の出勤', present_s: '本日休暇・出張でない人数', off_day: '週末または祝日', requests: '休暇・出張申請', requests_s: 'すべての申請を検索・絞り込み', search_name: '名前で検索', all_types: 'すべての種類', all_status: 'すべての状態', f_from: '開始', f_to: '終了', showing: '{total}件中{n}件', st_pending_hr: '人事確認中', st_pending_reviewer: 'レビュー中', st_pending_manager: '上司確認中', st_pending_gm: 'GM確認中', st_approved: '承認済み', st_rejected: '却下', st_cancelled: '取消', employee: '従業員', type: '種類', dates: '期間', status: '状態', reset: 'リセット', none_found: '該当する申請はありません' });
   let lang = localStorage.getItem('hr_lang') || C.DEFAULT_LANG || 'en';
+  const linkKey = new URLSearchParams(location.search).get('k');
+  const F = { q: '', type: '', st: '', from: '', to: '' };
+  const kindName = (k) => { const x = (data && data.leave_types || []).find((y) => y.code === k); return x ? (x[lang] || x.en) : t('lk_' + k); };
   const t = (k, v) => { let s = (T[lang] && T[lang][k]) || T.en[k] || k; if (v) Object.keys(v).forEach((x) => (s = s.split('{' + x + '}').join(v[x]))); return s; };
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const $ = (s, r = document) => r.querySelector(s);
@@ -116,12 +122,13 @@
       if (error) throw error;
       if (d && d.error) {
         sessionStorage.removeItem('hr_exec');
+        if (linkKey) { document.body.innerHTML = `<div class="x-login"><div class="x-login-card"><img src="marubeni-logo.png" alt="Marubeni"><h2>${t('enter_title')}</h2><p>${t('invalid')}</p></div></div>`; return false; }
         login(t(d.error === 'locked' ? 'locked' : 'invalid'));
         return false;
       }
       data = d;
       pass = p;
-      sessionStorage.setItem('hr_exec', btoa(unescape(encodeURIComponent(p))));
+      if (!linkKey) sessionStorage.setItem('hr_exec', btoa(unescape(encodeURIComponent(p))));
       render();
       clearInterval(timer);
       timer = setInterval(() => load(pass, true), 5 * 60 * 1000);
@@ -173,8 +180,8 @@
         inRange.filter((x) => x.name_en === pp.k).forEach((x) => {
           const s = Math.max(0, diff(td, x.start)), e = Math.min(N - 1, diff(td, x.end));
           const cls = x.status !== 'approved' ? 'pending' : x.kind === 'business_trip' ? 'trip' : 'leave';
-          const label = x.kind === 'business_trip' ? (x.destination || t('lk_business_trip')) : t('lk_' + x.kind);
-          const tip = `${name(x)}<br>${t('lk_' + x.kind)}${x.destination ? ' . ' + esc(x.destination) : ''}<br>${fd(x.start)} - ${fd(x.end)} (${x.days} ${t('days')})${x.status !== 'approved' ? '<br>' + t('awaiting') : ''}${x.per_diem ? '<br>SAR ' + money(x.per_diem) : ''}`;
+          const label = x.kind === 'business_trip' ? (x.destination || t('lk_business_trip')) : kindName(x.kind);
+          const tip = `${name(x)}<br>${kindName(x.kind)}${x.destination ? ' . ' + esc(x.destination) : ''}<br>${fd(x.start)} - ${fd(x.end)} (${x.days} ${t('days')})${x.status !== 'approved' ? '<br>' + t('awaiting') : ''}${x.per_diem ? '<br>SAR ' + money(x.per_diem) : ''}`;
           cells += `<div class="g-bar ${cls}" style="grid-row:${row};grid-column:${s + 2} / ${e + 3}" data-tip="${esc(tip)}"><b>${x.start === x.end ? parse(x.start).getDate() : parse(x.start).getDate() + ' - ' + parse(x.end).getDate()}</b><span>${esc(label)}</span></div>`;
         });
       });
@@ -199,8 +206,8 @@
         ${langSel()}
         <button class="x-chip upd" id="xr" title="${t('refresh')}">${ic('refresh')}<span>${t('updated')}: ${esc(upd)}</span></button>
         <button class="x-chip" id="xpr" title="${t('print')}">${ic('printer')}</button>
-        <button class="x-chip" id="xl" title="${t('lock')}">${ic('lock')}</button>
-        <button class="x-chip" id="xo">${ic('out')}<span>${t('signout')}</span></button>
+        ${linkKey ? '' : `<button class="x-chip" id="xl" title="${t('lock')}">${ic('lock')}</button>
+        <button class="x-chip" id="xo">${ic('out')}<span>${t('signout')}</span></button>`}
         <div class="x-user"><div class="avatar">GM</div><div><b>GM</b><span>${t('viewer')}</span></div></div>
       </header>
       <main class="x-wrap">
@@ -213,7 +220,8 @@
           <button class="x-kpi" data-go="away"><div class="ic ic-green">${ic('cal')}</div><div class="l">${t('on_leave')}</div><div class="v" data-count="${leaveNow.length}">0</div><div class="s">${t('on_leave_s')}</div></button>
           <button class="x-kpi" data-go="trips"><div class="ic ic-blue">${ic('plane')}</div><div class="l">${t('on_trip')}</div><div class="v" data-count="${tripNow.length}">0</div><div class="s">${t('on_trip_s')}</div></button>
           <button class="x-kpi" data-go="pipe"><div class="ic ic-red">${ic('inbox')}</div><div class="l">${t('pending')}</div><div class="v" data-count="${pendAll}">0</div><div class="s">${t('pending_s', { n: gmN })}</div></button>
-          ${attOn && rate != null ? `<button class="x-kpi" data-go="dept"><div class="ic ic-violet">${ic('check')}</div><div class="l">${t('attendance')}</div><div class="v"><span data-count="${rate}">0</span>%</div><div class="s">${t('attendance_s')}</div></button>` : `<button class="x-kpi" data-go="trips"><div class="ic ic-violet">${ic('plane')}</div><div class="l">${t('trips_month')}</div><div class="v" data-count="${d.trips_month.count}">0</div><div class="s">SAR ${money(d.trips_month.per_diem)}</div></button>`}
+          <button class="x-kpi" data-go="dept"><div class="ic ic-violet">${ic('check')}</div><div class="l">${t('present')}</div><div class="v" data-count="${d.present_today || 0}">0</div><div class="s">${d.workday_today === false ? t('off_day') : t('present_s')}</div></button>
+          <button class="x-kpi" data-go="trips"><div class="ic ic-blue">${ic('plane')}</div><div class="l">${t('trips_month')}</div><div class="v" data-count="${d.trips_month.count}">0</div><div class="s">SAR ${money(d.trips_month.per_diem)}</div></button>
         </section>
 
         <section class="x-card" id="away">
@@ -231,7 +239,7 @@
               <div class="st"><small>${t('hr')}</small><b>${p.hr || 0}</b></div>
               <div class="st"><small>${t('reviewer')}</small><b>${p.reviewer || 0}</b></div>
               ${p.manager ? `<div class="st"><small>${t('manager')}</small><b>${p.manager}</b></div>` : ''}
-              <div class="st gm"><small>${t('gm_action')}</small><b>${t('n_pending', { n: gmN })}</b></div>
+              ${gmN ? `<div class="st gm"><small>${t('gm_action')}</small><b>${t('n_pending', { n: gmN })}</b></div>` : ''}
             </div></div></div>
           <div class="x-card"><div class="x-card-h"><div><h3>${t('contracts')}</h3><p>${t('contracts_s', { n: contracts.length })}</p></div></div>
             <div class="x-card-b">${contracts.length ? `<div class="x-list">${contracts.map((c) => { const left = diff(td, c.end); return `<div class="it"><div><b>${esc(name(c))}</b><small>${t('ends', { d: fd(c.end, { day: 'numeric', month: 'short', year: 'numeric' }) })} . ${t('days_left', { n: left })}</small></div><span>${esc(c.title || '')}</span></div>`; }).join('')}</div>` : `<div class="x-empty">${t('no_contracts')}</div>`}</div></div>
@@ -246,14 +254,40 @@
             <div class="x-seg"><button data-ch="leave" class="${chart === 'leave' ? 'on' : ''}">${t('leg_leave')}</button><button data-ch="trips" class="${chart === 'trips' ? 'on' : ''}">${t('leg_trip')}</button>${vioOn ? `<button data-ch="vio" class="${chart === 'vio' ? 'on' : ''}">${t('t_vio')}</button>` : ''}</div></div>
             <div class="x-card-b"><div class="x-bars">${months.map((m, i) => `<div class="c"><b>${vals[i]}</b><i data-h="${Math.round((vals[i] / maxV) * 130) + 4}" style="height:4px" data-tip="${esc(parse(m.m + '-01').toLocaleDateString(loc(), { month: 'long', year: 'numeric' }) + ': ' + vals[i])}"></i><span>${parse(m.m + '-01').toLocaleDateString(loc(), { month: 'short' })}</span></div>`).join('')}</div></div></div>
         </section>
+        <section class="x-card" id="reqs"><div class="x-card-h"><div><h3>${t('requests')}</h3><p>${t('requests_s')}</p></div><span class="x-pill" id="rq-n"></span></div>
+          <div class="x-filters">
+            <input class="input" id="rq-q" placeholder="${t('search_name')}" value="${esc(F.q)}">
+            <select class="input" id="rq-t"><option value="">${t('all_types')}</option>${(d.leave_types || []).map((x) => `<option value="${esc(x.code)}" ${F.type === x.code ? 'selected' : ''}>${esc(x[lang] || x.en)}</option>`).join('')}</select>
+            <select class="input" id="rq-s"><option value="">${t('all_status')}</option>${['pending_hr', 'pending_reviewer', 'pending_gm', 'approved', 'rejected', 'cancelled'].map((k) => `<option value="${k}" ${F.st === k ? 'selected' : ''}>${t('st_' + k)}</option>`).join('')}</select>
+            <label>${t('f_from')} <input class="input" type="date" id="rq-f" value="${F.from}"></label>
+            <label>${t('f_to')} <input class="input" type="date" id="rq-e" value="${F.to}"></label>
+            <button class="x-chip" id="rq-r">${t('reset')}</button>
+          </div>
+          <div class="table-wrap"><table class="t" style="min-width:720px"><thead><tr><th>${t('employee')}</th><th>${t('type')}</th><th>${t('dates')}</th><th class="num">${t('days')}</th><th>${t('status')}</th></tr></thead><tbody id="rq-b"></tbody></table></div>
+        </section>
       </main>
       <div class="x-foot">${esc(credit())}</div>`;
 
+    const all = d.requests || [];
+    const stCls = (x) => (x === 'approved' ? 'b-green' : x === 'rejected' ? 'b-red' : x === 'cancelled' ? 'b-grey' : 'b-amber');
+    const norm = (x) => String(x || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+    const drawReq = () => {
+      const q = norm(F.q);
+      const list = all.filter((x) => (!q || norm(x.name_en + ' ' + (x.name_ar || '') + ' ' + (x.department || '')).includes(q)) && (!F.type || x.kind === F.type) && (!F.st || x.status === F.st) && (!F.from || x.end >= F.from) && (!F.to || x.start <= F.to));
+      $('#rq-n').textContent = t('showing', { n: list.length, total: all.length });
+      $('#rq-b').innerHTML = list.length ? list.map((x) => `<tr><td><b>${esc(name(x))}</b><div class="small muted">${esc(x.department || '')}</div></td><td>${esc(kindName(x.kind))}${x.destination ? `<div class="small muted">${esc(x.destination)}</div>` : ''}</td><td>${fd(x.start, { day: 'numeric', month: 'short', year: 'numeric' })} - ${fd(x.end, { day: 'numeric', month: 'short', year: 'numeric' })}</td><td class="num">${x.days}</td><td><span class="badge ${stCls(x.status)}">${t('st_' + x.status)}</span></td></tr>`).join('') : `<tr><td colspan="5"><div class="x-empty">${t('none_found')}</div></td></tr>`;
+    };
+    $('#rq-q').oninput = (e) => { F.q = e.target.value; drawReq(); };
+    $('#rq-t').onchange = (e) => { F.type = e.target.value; drawReq(); };
+    $('#rq-s').onchange = (e) => { F.st = e.target.value; drawReq(); };
+    $('#rq-f').onchange = (e) => { F.from = e.target.value; drawReq(); };
+    $('#rq-e').onchange = (e) => { F.to = e.target.value; drawReq(); };
+    $('#rq-r').onclick = () => { Object.assign(F, { q: '', type: '', st: '', from: '', to: '' }); render(); };
+    drawReq();
     bindLang(render);
     $('#xr').onclick = () => load(pass);
     $('#xpr').onclick = () => window.print();
-    $('#xl').onclick = () => { sessionStorage.removeItem('hr_exec'); data = null; pass = null; login(); };
-    $('#xo').onclick = $('#xl').onclick;
+    if ($('#xl')) { $('#xl').onclick = () => { sessionStorage.removeItem('hr_exec'); data = null; pass = null; login(); }; $('#xo').onclick = $('#xl').onclick; }
     $$('[data-go]').forEach((b) => (b.onclick = () => { const el = document.getElementById(b.dataset.go); el && el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
     $$('[data-ch]').forEach((b) => (b.onclick = () => { chart = b.dataset.ch; render(); }));
     requestAnimationFrame(() => $$('.x-bars i').forEach((i) => (i.style.height = i.dataset.h + 'px')));
@@ -279,6 +313,7 @@
         return;
       }
       sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+      if (linkKey) { load(linkKey); return; }
       const saved = sessionStorage.getItem('hr_exec');
       if (saved) { try { load(decodeURIComponent(escape(atob(saved)))); return; } catch (e) { /* ignore */ } }
       login();

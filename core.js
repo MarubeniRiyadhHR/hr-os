@@ -392,7 +392,7 @@
     const y = String(year || today().slice(0, 4));
     const ent = e && e.hire_date && e.hire_date <= `${Number(y) - 5}-12-31` ? 30 : 21;
     const carry = (e && Number(e.annual_leave_carry)) || 0;
-    const mine = (S.data.leaves || []).filter((l) => l.employee_id === empId && l.kind === 'annual' && l.id !== excludeId && l.start_date.slice(0, 4) === y);
+    const mine = (S.data.leaves || []).filter((l) => l.employee_id === empId && HR.kindDeducts(l.kind) && l.id !== excludeId && l.start_date.slice(0, 4) === y);
     const used = mine.filter((l) => l.status === 'approved').reduce((a, l) => a + (+l.days || 0), 0);
     const pending = mine.filter((l) => l.status.startsWith('pending')).reduce((a, l) => a + (+l.days || 0), 0);
     return { ent, carry, used, pending, available: ent + carry - used };
@@ -406,7 +406,7 @@
   HR.modOn = (k) => !S.cfg.modules || S.cfg.modules[k] !== false;
   HR.leaveUsed = (empId) => {
     const y = today().slice(0, 4);
-    return (S.data.leaves || []).filter((l) => l.employee_id === empId && l.kind === 'annual' && l.status === 'approved' && l.start_date.slice(0, 4) === y).reduce((a, l) => a + (+l.days || 0), 0);
+    return (S.data.leaves || []).filter((l) => l.employee_id === empId && HR.kindDeducts(l.kind) && l.status === 'approved' && l.start_date.slice(0, 4) === y).reduce((a, l) => a + (+l.days || 0), 0);
   };
 
   // ---------------------------------------------------------------- roles
@@ -433,7 +433,8 @@
   HR.leaveSteps = (r) => {
     const e = HR.emp(r.employee_id);
     const mgr = (S.cfg.leave_manager_step === true && e && e.manager_id) || r.status === 'pending_manager' || (r.history || []).some((h) => h.to === 'pending_manager');
-    return ['pending_hr', 'pending_reviewer', ...(mgr ? ['pending_manager'] : []), 'pending_gm'];
+    const gm = S.cfg.leave_gm_step === true || r.status === 'pending_gm' || (r.history || []).some((h) => h.to === 'pending_gm' || h.from === 'pending_gm');
+    return ['pending_hr', 'pending_reviewer', ...(mgr ? ['pending_manager'] : []), ...(gm ? ['pending_gm'] : [])];
   };
 
   // ---------------------------------------------------------------- data
@@ -473,12 +474,13 @@
   };
 
   HR.loadCore = async () => {
-    const [settings, vtypes, hols, emps, faqs] = await Promise.all([
+    const [settings, vtypes, hols, emps, faqs, ltypes] = await Promise.all([
       q(sb.from('settings').select('*')),
       q(sb.from('violation_types').select('*').order('code')),
       q(sb.from('holidays').select('*').order('day')),
       q(sb.from('employees').select('*').order('full_name_en')),
-      q(sb.from('faqs').select('*').order('sort')).catch(() => [])
+      q(sb.from('faqs').select('*').order('sort')).catch(() => []),
+      q(sb.from('leave_types').select('*').order('sort')).catch(() => [])
     ]);
     S.cfg = {};
     settings.forEach((r) => (S.cfg[r.key] = r.value));
@@ -487,7 +489,25 @@
     S.holSet = new Set(hols.map((h) => h.day));
     S.emps = emps;
     S.faqs = faqs || [];
+    S.ltypes = ltypes || [];
   };
+  HR.kindLabel = (k) => {
+    const x = (S.ltypes || []).find((y) => y.code === k);
+    if (x) return (S.lang === 'ar' ? x.name_ar : S.lang === 'ja' ? x.name_ja : null) || x.name_en;
+    return t('leave_' + k);
+  };
+  HR.withWhom = (r) => {
+    const names = (k) => (Array.isArray(S.cfg[k]) ? S.cfg[k] : []).map((x) => x.name || x.email).filter(Boolean).join(' / ');
+    if (r.status === 'pending_reviewer') return names('approvers_review');
+    if (r.status === 'pending_gm') return names('approvers_gm');
+    if (r.status === 'pending_hr') return t('role_hr');
+    return '';
+  };
+  HR.kindCodes = (all) => {
+    const L = (S.ltypes || []).filter((x) => all || x.active);
+    return L.length ? L.map((x) => x.code) : HR.kindCodes();
+  };
+  HR.kindDeducts = (k) => { const x = (S.ltypes || []).find((y) => y.code === k); return x ? !!x.deducts_balance : k === 'annual'; };
   HR.reloadEmps = async () => { S.emps = await q(sb.from('employees').select('*').order('full_name_en')); };
 
   // ---------------------------------------------------------------- language
@@ -727,7 +747,7 @@
   HR.notifText = (n) => {
     const d = n.data || {};
     const nm = S.lang === 'ar' && d.name_ar ? d.name_ar : d.name_en || '';
-    const kind = d.kind ? t('leave_' + d.kind) : '';
+    const kind = d.kind ? HR.kindLabel(d.kind) : '';
     const base = t('nt_' + n.kind, { name: nm, kind, stage: d.stage ? t('chain_' + d.stage) : '' });
     return { title: base, sub: `${kind}${d.start ? ' . ' + HR.fmtDate(d.start) + ' - ' + HR.fmtDate(d.end) : ''}${d.reason ? '\n' + t('reason') + ': ' + d.reason : ''}` };
   };
