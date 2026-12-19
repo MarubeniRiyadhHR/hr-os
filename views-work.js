@@ -850,7 +850,7 @@
   HR.views.settings = async (v) => {
     await HR.need('profiles');
     let tab = 'modules';
-    v.innerHTML = `<div class="ptabs" id="stabs">${['modules', 'email', 'exec_access', 'users', 'schedule', 'policy', 'holidays', 'faq', 'audit'].map((k) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${t('set_' + k)}</button>`).join('')}</div><div id="sbody"></div>`;
+    v.innerHTML = `<div class="ptabs" id="stabs">${['modules', 'email', 'exec_access', 'users', 'backup', 'schedule', 'policy', 'holidays', 'faq', 'audit'].map((k) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${t('set_' + k)}</button>`).join('')}</div><div id="sbody"></div>`;
     const body = $('#sbody');
     const views = {
       modules: () => {
@@ -915,6 +915,7 @@
           try { await q(HR.sb().rpc('set_exec_password', { new_password: a })); HR.toast(t('saved'), 'ok'); views.exec_access(); } catch (e) { HR.fail(e); }
         };
       },
+      backup: () => HR.backup.render(body),
       users: () => {
         body.innerHTML = `<div class="alert info">${ic('info')}<div>${t('users_hint')}<br>${t('backup_hint')}</div></div>
           ${HR.can.admin() ? `<div class="flex mb"><button class="btn primary" id="uadd">${ic('plus')}${t('au_add')}</button></div>` : ''}

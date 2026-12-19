@@ -668,6 +668,7 @@
       $('[data-a=out]', m).onclick = async () => { await sb.auth.signOut(); S.data = {}; renderLogin(); };
       setTimeout(() => document.addEventListener('click', () => m.remove(), { once: true }));
     };
+    if (HR.backup) setTimeout(() => HR.backup.check(), 300);
   }
 
   HR.mountBot = () => {
