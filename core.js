@@ -497,10 +497,10 @@
     return t('leave_' + k);
   };
   HR.withWhom = (r) => {
-    const names = (k) => (Array.isArray(S.cfg[k]) ? S.cfg[k] : []).map((x) => x.name || x.email).filter(Boolean).join(' / ');
-    if (r.status === 'pending_reviewer') return names('approvers_review');
-    if (r.status === 'pending_gm') return names('approvers_gm');
-    if (r.status === 'pending_hr') return t('role_hr');
+    const names = (k) => (Array.isArray(S.cfg[k]) ? S.cfg[k] : []).filter((x) => x.active !== false).map((x) => x.name || x.email).filter(Boolean);
+    if (r.status === 'pending_reviewer') return names('approvers_review').join(' / ');
+    if (r.status === 'pending_gm') return names('approvers_gm').join(' / ');
+    if (r.status === 'pending_hr') return [t('role_hr'), ...names('approvers_hr')].join(' / ');
     return '';
   };
   HR.kindCodes = (all) => {

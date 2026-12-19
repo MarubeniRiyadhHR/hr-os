@@ -438,3 +438,8 @@ html[dir="rtl"] .drawer{animation:slide-r .2s}
 .msel-opt b{display:block;font-weight:600;font-size:13.5px}
 .msel-opt small{display:block;color:var(--muted);font-size:12px}
 @media(max-width:700px){.filters{padding:10px}.msel-pop{width:100%}.msel,.msel-btn{width:100%;max-width:none}.fdate{width:calc(50% - 5px)}.fdate .input{width:100%}.filters .grow{display:none}}
+
+.ap-row{display:grid;grid-template-columns:1fr 1.4fr 130px 120px 40px;gap:8px;align-items:center;margin-bottom:8px}
+.ap-row.off .input{opacity:.6}
+.ap-on{display:flex;align-items:center;gap:6px;white-space:nowrap}
+@media(max-width:800px){.ap-row{grid-template-columns:1fr 1fr;padding:10px;border:1px solid var(--line);border-radius:12px}.ap-row .icon-btn{justify-self:end}}

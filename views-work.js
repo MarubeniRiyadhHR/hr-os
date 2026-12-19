@@ -933,28 +933,44 @@
         };
       },
       approvers: () => {
-        const list = (k) => (Array.isArray(S.cfg[k]) ? S.cfg[k] : []).map((x) => ({ name: x.name || '', email: x.email || '' }));
-        const st = { approvers_review: list('approvers_review'), approvers_gm: list('approvers_gm') };
-        const rows = (k) => st[k].map((x, i) => `<div class="flex mb" style="flex-wrap:wrap"><input class="input" data-k="${k}" data-i="${i}" data-f="name" value="${esc(x.name)}" placeholder="${t('name')}" style="flex:1;min-width:160px"><input class="input" data-k="${k}" data-i="${i}" data-f="email" value="${esc(x.email)}" placeholder="${t('email')}" type="email" dir="ltr" style="flex:1.4;min-width:200px"><button class="icon-btn" data-del="${k}:${i}" title="${t('delete')}">${ic('trash')}</button></div>`).join('') || `<p class="muted">${t('ap_none')}</p>`;
+        const KEYS = ['approvers_hr', 'approvers_review', 'approvers_gm'];
+        const list = (k) => (Array.isArray(S.cfg[k]) ? S.cfg[k] : []).map((x) => ({ name: x.name || '', email: x.email || '', backup: !!x.backup, active: x.active !== false }));
+        const st = {}; KEYS.forEach((k) => (st[k] = list(k)));
+        const rows = (k) => st[k].map((x, i) => `<div class="ap-row ${x.backup && !x.active ? 'off' : ''}">
+            <input class="input" data-k="${k}" data-i="${i}" data-f="name" value="${esc(x.name)}" placeholder="${t('name')}">
+            <input class="input" data-k="${k}" data-i="${i}" data-f="email" value="${esc(x.email)}" placeholder="${t('email')}" type="email" dir="ltr">
+            <select class="select input" data-k="${k}" data-i="${i}" data-f="backup"><option value="0" ${x.backup ? '' : 'selected'}>${t('ap_primary')}</option><option value="1" ${x.backup ? 'selected' : ''}>${t('ap_backup')}</option></select>
+            ${x.backup ? `<label class="check ap-on"><input type="checkbox" data-k="${k}" data-i="${i}" data-f="active" ${x.active ? 'checked' : ''}> ${x.active ? HR.badge(t('active'), 'green') : HR.badge(t('inactive'), 'grey')}</label>` : `<span class="ap-on">${HR.badge(t('ap_always'), 'blue')}</span>`}
+            <button class="icon-btn" data-del="${k}:${i}" title="${t('delete')}">${ic('trash')}</button></div>`).join('') || `<p class="muted">${t('ap_none')}</p>`;
+        const card = (k, title, hint, extra) => `<div class="card mt"><div class="card-h"><h3>${title}</h3>${extra || ''}</div><div class="card-b"><p class="muted" style="margin-top:0">${hint}</p>${rows(k)}<button class="btn sm" data-add="${k}">${ic('plus')}${t('ap_add')}</button></div></div>`;
         const draw = () => {
           body.innerHTML = `<div class="alert info">${ic('info')}<div>${t('ap_hint')}</div></div>
-            <div class="card"><div class="card-h"><h3>${t('ap_review')}</h3></div><div class="card-b"><p class="muted" style="margin-top:0">${t('ap_review_hint')}</p>${rows('approvers_review')}<button class="btn sm" data-add="approvers_review">${ic('plus')}${t('ap_add')}</button></div></div>
-            <div class="card mt"><div class="card-h"><h3>${t('ap_gm')}</h3><label class="check"><input type="checkbox" id="gmstep" ${S.cfg.leave_gm_step ? 'checked' : ''}> ${t('ap_gm_on')}</label></div><div class="card-b"><p class="muted" style="margin-top:0">${t('ap_gm_hint')}</p>${rows('approvers_gm')}<button class="btn sm" data-add="approvers_gm">${ic('plus')}${t('ap_add')}</button></div></div>
+            ${card('approvers_hr', t('ap_hr'), t('ap_hr_hint'))}
+            ${card('approvers_review', t('ap_review'), t('ap_review_hint'))}
+            ${card('approvers_gm', t('ap_gm'), t('ap_gm_hint'), `<label class="check"><input type="checkbox" id="gmstep" ${S.cfg.leave_gm_step ? 'checked' : ''}> ${t('ap_gm_on')}</label>`)}
             <div class="flex mt"><button class="btn primary" id="apsave">${t('save')}</button></div>`;
-          $$('[data-k]', body).forEach((inp) => (inp.oninput = () => (st[inp.dataset.k][+inp.dataset.i][inp.dataset.f] = inp.value)));
-          $$('[data-add]', body).forEach((b) => (b.onclick = () => { st[b.dataset.add].push({ name: '', email: '' }); draw(); }));
+          $$('[data-k]', body).forEach((inp) => {
+            const upd = () => {
+              const o = st[inp.dataset.k][+inp.dataset.i], f = inp.dataset.f;
+              if (f === 'backup') { o.backup = inp.value === '1'; o.active = !o.backup; draw(); }
+              else if (f === 'active') { o.active = inp.checked; draw(); }
+              else o[f] = inp.value;
+            };
+            inp.oninput = inp.dataset.f === 'name' || inp.dataset.f === 'email' ? upd : null;
+            inp.onchange = upd;
+          });
+          $$('[data-add]', body).forEach((b) => (b.onclick = () => { st[b.dataset.add].push({ name: '', email: '', backup: false, active: true }); draw(); }));
           $$('[data-del]', body).forEach((b) => (b.onclick = () => { const [k, i] = b.dataset.del.split(':'); st[k].splice(+i, 1); draw(); }));
           $('#apsave', body).onclick = async () => {
-            const clean = (a) => a.map((x) => ({ name: x.name.trim(), email: x.email.trim().toLowerCase() })).filter((x) => x.email);
-            const bad = [...st.approvers_review, ...st.approvers_gm].some((x) => x.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email.trim()));
-            if (bad) return HR.toast(t('ap_bad_email'), 'err');
-            const rv = clean(st.approvers_review);
-            if (!rv.length) return HR.toast(t('ap_need_one'), 'err');
+            const all = KEYS.flatMap((k) => st[k]);
+            if (all.some((x) => x.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email.trim()))) return HR.toast(t('ap_bad_email'), 'err');
+            const clean = (a) => a.map((x) => ({ name: x.name.trim(), email: x.email.trim().toLowerCase(), backup: !!x.backup, active: x.backup ? !!x.active : true })).filter((x) => x.email);
+            if (!clean(st.approvers_review).some((x) => x.active)) return HR.toast(t('ap_need_one'), 'err');
             const gmOn = $('#gmstep', body).checked;
-            if (gmOn && !clean(st.approvers_gm).length) return HR.toast(t('ap_need_gm'), 'err');
+            if (gmOn && !clean(st.approvers_gm).some((x) => x.active)) return HR.toast(t('ap_need_gm'), 'err');
             try {
-              await q(HR.sb().from('settings').upsert([{ key: 'approvers_review', value: rv }, { key: 'approvers_gm', value: clean(st.approvers_gm) }, { key: 'leave_gm_step', value: gmOn }]));
-              await HR.loadCore(); HR.toast(t('saved'), 'ok');
+              await q(HR.sb().from('settings').upsert([...KEYS.map((k) => ({ key: k, value: clean(st[k]) })), { key: 'leave_gm_step', value: gmOn }]));
+              await HR.loadCore(); HR.toast(t('saved'), 'ok'); views.approvers();
             } catch (e) { HR.fail(e); }
           };
         };
