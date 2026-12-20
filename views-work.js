@@ -964,13 +964,17 @@
           <div class="card"><div class="card-h"><h3>${t('email_settings')}</h3></div><div class="card-b">
             <div class="field mb"><label>${t('app_url')}</label><input class="input" id="appurl" dir="ltr" value="${esc(c.app_url || guess)}"><span class="hint">${t('app_url_hint')}</span></div>
             <label class="check mb"><input type="checkbox" id="emon" ${c.email_enabled !== false ? 'checked' : ''}> ${t('email_enabled')}</label>
+            <div class="card-sub mb" style="border-top:1px solid var(--line,#ECEEF2);padding-top:14px"><b style="display:block;margin-bottom:8px">🔔 ${t('rem_title')}</b>
+              <label class="check mb"><input type="checkbox" id="remon" ${c.reminder_enabled !== false ? 'checked' : ''}> ${t('rem_on')}</label>
+              <div class="field mb"><label>${t('rem_days')}</label><input class="input" type="number" min="1" max="30" id="remdays" value="${esc(c.reminder_days || 1)}" style="max-width:140px"><span class="hint">${t('rem_hint')}</span></div>
+            </div>
             <div class="flex"><button class="btn primary" id="emsave">${t('save')}</button><button class="btn" id="emsend">${ic('send')}${t('send_now')}</button></div>
             <div class="alert info mt">${ic('info')}<div>${t('email_flow_info')}</div></div>
           </div></div>
           <div class="card"><div class="card-h"><h3>${t('email_log')}</h3><span class="note">${box.filter((x) => x.status === 'queued').length} ${t('queued')}</span></div>
             <div class="table-wrap"><table class="t" style="min-width:0"><tbody>${box.map((x) => `<tr><td><b style="font-weight:600">${esc(x.subject)}</b><div class="small muted">${esc(x.to_email)} . ${HR.fmtDT(x.created_at)}</div>${x.error ? `<div class="small" style="color:var(--red)">${esc(x.error.slice(0, 120))}</div>` : ''}</td><td>${HR.badge(t('em_' + x.status), x.status === 'sent' ? 'green' : x.status === 'failed' ? 'red' : 'amber')}</td></tr>`).join('') || `<tr><td>${HR.empty(t('no_emails'), 'mail')}</td></tr>`}</tbody></table></div></div></div>`;
         $('#emsave', body).onclick = async () => {
-          try { await q(HR.sb().from('settings').upsert([{ key: 'app_url', value: $('#appurl', body).value.trim() || null }, { key: 'email_enabled', value: $('#emon', body).checked }])); await HR.loadCore(); HR.toast(t('saved'), 'ok'); } catch (e) { HR.fail(e); }
+          try { await q(HR.sb().from('settings').upsert([{ key: 'app_url', value: $('#appurl', body).value.trim() || null }, { key: 'email_enabled', value: $('#emon', body).checked }, { key: 'reminder_enabled', value: $('#remon', body).checked }, { key: 'reminder_days', value: Math.max(1, Math.min(30, Number($('#remdays', body).value) || 1)) }])); await HR.loadCore(); HR.toast(t('saved'), 'ok'); } catch (e) { HR.fail(e); }
         };
         $('#emsend', body).onclick = async () => {
           try { const { data, error } = await HR.sb().functions.invoke('send-emails'); if (error) throw error; HR.toast(data && data.note ? data.note : t('emails_sent', { n: (data && data.sent) || 0 }), data && data.note ? 'err' : 'ok'); views.email(); } catch (e) { HR.fail(e); }

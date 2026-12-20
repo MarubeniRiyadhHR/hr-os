@@ -206,5 +206,9 @@ window.HR_I18N.ja = {
   bal_lost: '繰越失効',
   bal_taken: 'その後の取得',
   bal_carry_left: '繰越 {n} 日は {d} までに使用',
-  trips_intl_n: '海外 {n}件'
+  trips_intl_n: '海外 {n}件',
+  rem_title: '承認待ちのリマインダー',
+  rem_on: '申請が止まっている担当者に毎日リマインドを送る',
+  rem_days: 'リマインドまでの日数',
+  rem_hint: '毎朝8時に人事、レビュー担当、GMへ送信。判断されるまで設定した日数ごとに繰り返します。'
 };

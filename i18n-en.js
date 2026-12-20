@@ -225,5 +225,9 @@ window.HR_I18N.en = {
   bal_lost: 'Carry-over expired',
   bal_taken: 'Taken since then',
   bal_carry_left: '{n} carried-over days must be used before {d}',
-  trips_intl_n: '{n} international'
+  trips_intl_n: '{n} international',
+  rem_title: 'Reminders for waiting requests',
+  rem_on: 'Send a daily reminder to whoever a request is waiting with',
+  rem_days: 'Remind after (days)',
+  rem_hint: 'Sent every morning at 8:00 to HR, the reviewer or the General Manager, again every set number of days until they decide.'
 };
