@@ -64,7 +64,6 @@
     const cyc = HR.cycleOf(td);
     const att = attOn ? await HR.attendance(cyc.start, td) : [];
     const active = S.emps.filter((e) => e.status !== 'terminated');
-    const payroll = active.reduce((a, e) => a + HR.wage(e).total, 0);
 
     const recBy = {};
     att.forEach((r) => (recBy[r.employee_id + '|' + r.work_date] = r));
@@ -148,9 +147,8 @@
         <div class="flex"><span class="tag">${t('cycle')}: ${esc(HR.cycleLabel(cyc))}</span><button class="btn" id="xprint">${ic('printer')}${t('print')}</button></div>
       </div>
       ${quick}
-      <div class="grid g4">
+      <div class="grid g3">
         ${kpi(t('k_headcount'), HR.int(active.length), t('k_away_s', { n: away.length }), 'users', 'red')}
-        ${kpi(t('k_payroll'), HR.money(payroll) + ' <small class="unit">SAR</small>', t('sar_month'), 'money', 'green')}
         ${attOn ? kpi(t('k_attendance'), rate + '%', t('k_attendance_s'), 'clock', 'blue') : kpi(t('k_trips_month'), HR.int(tripsMonth.length), t('trips_intl_n', { n: tripsMonth.filter((r) => r.trip_scope === 'international').length }), 'briefcase', 'blue')}
         ${kpi(t('k_pending'), HR.int(pendingAll), t('k_pending_s', { n: waitingGM }), 'inbox', 'amber')}
       </div>
@@ -193,8 +191,8 @@
         </div>
         <div class="card">
           <div class="card-h"><h3>${t('by_department')}</h3></div>
-          <div class="table-wrap"><table class="t" style="min-width:0"><thead><tr><th>${t('department')}</th><th class="num">${t('headcount')}</th>${attOn ? `<th class="num">${t('attendance')}</th>` : ''}${vioOn ? `<th class="num">${t('violations')}</th>` : ''}<th class="num">${t('payroll')}</th></tr></thead><tbody>
-          ${Object.entries(depStat).sort((a, b) => b[1].n - a[1].n).map(([k, d]) => `<tr><td>${esc(k)}</td><td class="num">${d.n}</td>${attOn ? `<td class="num">${d.exp ? Math.round((d.pres / d.exp) * 100) + '%' : '-'}</td>` : ''}${vioOn ? `<td class="num">${d.vio}</td>` : ''}<td class="num">${HR.money(d.pay)}</td></tr>`).join('') || `<tr><td colspan="5">${HR.empty()}</td></tr>`}
+          <div class="table-wrap"><table class="t" style="min-width:0"><thead><tr><th>${t('department')}</th><th class="num">${t('headcount')}</th>${attOn ? `<th class="num">${t('attendance')}</th>` : ''}${vioOn ? `<th class="num">${t('violations')}</th>` : ''}</tr></thead><tbody>
+          ${Object.entries(depStat).sort((a, b) => b[1].n - a[1].n).map(([k, d]) => `<tr><td>${esc(k)}</td><td class="num">${d.n}</td>${attOn ? `<td class="num">${d.exp ? Math.round((d.pres / d.exp) * 100) + '%' : '-'}</td>` : ''}${vioOn ? `<td class="num">${d.vio}</td>` : ''}</tr>`).join('') || `<tr><td colspan="5">${HR.empty()}</td></tr>`}
           </tbody></table></div>
         </div>
       </div>
@@ -214,13 +212,13 @@
     }));
     $('#xprint').onclick = () => {
       HR.printHTML(t('exec_title'), `<h2>${t('exec_title')}</h2><div class="meta"><span>${HR.fmtDate(td)}</span><span>${t('cycle')}: ${esc(HR.cycleLabel(cyc))}</span></div>
-        <table><tr><th>${t('k_headcount')}</th><th>${t('k_payroll')}</th>${attOn ? `<th>${t('k_attendance')}</th>` : ''}<th>${t('k_pending')}</th><th>${t('on_leave_today')}</th><th>${t('on_trip_today')}</th></tr>
-        <tr><td>${active.length}</td><td>${HR.money(payroll)}</td>${attOn ? `<td>${rate}%</td>` : ''}<td>${pendingAll}</td><td>${awayLeave.length}</td><td>${awayTrip.length}</td></tr></table>
+        <table><tr><th>${t('k_headcount')}</th>${attOn ? `<th>${t('k_attendance')}</th>` : ''}<th>${t('k_pending')}</th><th>${t('on_leave_today')}</th><th>${t('on_trip_today')}</th></tr>
+        <tr><td>${active.length}</td>${attOn ? `<td>${rate}%</td>` : ''}<td>${pendingAll}</td><td>${awayLeave.length}</td><td>${awayTrip.length}</td></tr></table>
         <h3 style="margin-top:22px">${t('key_insights')}</h3><ul>${insights.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         <h3 style="margin-top:22px">${t('leave_trips_overview')}</h3>
         <table><tr><th>${t('employee')}</th><th>${t('type')}</th><th>${t('dates')}</th><th>${t('details')}</th></tr>${upcoming.map((r) => `<tr><td>${esc(HR.empName(r.employee_id))}</td><td>${HR.kindLabel(r.kind)}</td><td>${HR.fmtDate(r.start_date)} - ${HR.fmtDate(r.end_date)}</td><td>${esc(r.destination || '')}</td></tr>`).join('')}</table>
         <h3 style="margin-top:22px">${t('by_department')}</h3>
-        <table><tr><th>${t('department')}</th><th>${t('headcount')}</th><th>${t('payroll')}</th></tr>${Object.entries(depStat).map(([k, d]) => `<tr><td>${esc(k)}</td><td>${d.n}</td><td>${HR.money(d.pay)}</td></tr>`).join('')}</table>`);
+        <table><tr><th>${t('department')}</th><th>${t('headcount')}</th></tr>${Object.entries(depStat).map(([k, d]) => `<tr><td>${esc(k)}</td><td>${d.n}</td></tr>`).join('')}</table>`);
     };
   };
 
