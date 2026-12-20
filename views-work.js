@@ -228,35 +228,91 @@
     </div>${after < 0 ? `<div class="alert err mt">${ic('alert')}<div>${t('over_balance_n', { n: -after })}</div></div>` : ''}</div></div>`;
   };
 
+  // the branch's own Leave Request Form, filled from the request
   HR.printLeaveForm = (r) => {
     const e = HR.emp(r.employee_id) || {};
+    const trip = r.kind === 'business_trip';
     const b = HR.balanceInfo(r.employee_id, r.start_date, r.id);
     const frozen = r.status === 'approved' && r.balance_before != null;
     const before = frozen ? Number(r.balance_before) : b.available;
     const after = frozen ? Number(r.balance_after) : before - Number(r.days || 0);
-    const stepRow = (stage) => {
-      const h = (r.history || []).find((x) => x.from === stage);
-      const res = !h ? '' : h.to === 'rejected' ? t('ls_rejected') : t('approve');
-      return `<tr><td>${t('chain_' + stage)}</td><td>${esc(h ? h.by : '')}</td><td>${esc(res)}</td><td>${h ? HR.fmtDT(h.at) : ''}</td><td>${esc(h && h.note ? h.note : '')}</td></tr>`;
-    };
-    HR.printHTML(t('leave_form_title'), `<h2 style="text-align:center">${t(r.kind === 'business_trip' ? 'trip_form_title' : 'leave_form_title')}</h2>
-      <div class="meta"><span>${t('ref')}: ${esc((r.tracking_code || r.id).toUpperCase())}</span><span>${t('date')}: ${HR.fmtDate(r.created_at ? r.created_at.slice(0, 10) : HR.today())}</span></div>
+    const deducts = HR.kindDeducts(r.kind);
+    const pd = (s) => { if (!s) return ''; const [y, m, d] = String(s).slice(0, 10).split('-').map(Number); return new Date(y, m - 1, d); };
+    const long = (s) => (s ? pd(s).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : '');
+    const join = (s) => (s ? pd(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+    const lt = (S.ltypes || []).find((x) => x.code === r.kind);
+    const kindEn = (lt && lt.name_en) || HR.kindLabel(r.kind);
+    const hist = r.history || [];
+    const step = (st) => hist.find((x) => x.from === st && x.to !== 'rejected' && x.to !== 'cancelled');
+    const hr = step('pending_hr');
+    const chain = ['pending_hr', 'pending_reviewer', 'pending_manager', 'pending_gm'].map((st) => {
+      const h = hist.find((x) => x.from === st);
+      if (!h) return '';
+      const lab = { pending_hr: 'HR', pending_reviewer: 'Review', pending_manager: 'Manager', pending_gm: 'GM' }[st];
+      const d = new Date(h.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      return `${lab}: ${h.to === 'rejected' ? 'Rejected' : 'Approved'} by ${esc(h.by || '')} on ${d}${h.note ? ' (' + esc(h.note) + ')' : ''}`;
+    }).filter(Boolean);
+    const remarks = [r.status === 'rejected' ? 'Status: Rejected' : r.status === 'approved' ? 'Status: Approved' : '', ...chain].filter(Boolean).join('<br>');
+    const base = location.href.split('#')[0].replace(/[^/]*$/, '');
+    const w = window.open('', '_blank');
+    if (!w) return HR.toast(t('popup_blocked'), 'err');
+    const lab = (x) => `<td class="lb">${x}</td>`;
+    w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${trip ? 'Business Trip' : 'Leave'} Request Form . ${esc(e.full_name_en || '')}</title>
+      <meta name="author" content="Khadijah Kinanah">
+      <style>
+        @page{size:A4;margin:12mm}
+        *{box-sizing:border-box}
+        body{margin:0;font-family:Cambria,"Cambria Math",Georgia,"Times New Roman",serif;color:#000;font-size:12.5px}
+        .pg{border:1px solid #000;min-height:270mm;padding:26px 34px 30px}
+        .logo{text-align:center;margin:4px 0 8px}.logo img{height:34px}
+        h1{text-align:center;font-size:20px;margin:6px 0 22px}
+        .to{font-weight:700;margin:0 0 14px;font-size:13px;padding-inline-start:40px}
+        .rule{border-top:1px solid #000;margin:10px 40px 30px}
+        h2{color:#1F4E79;font-size:16px;margin:0 0 10px;padding-inline-start:40px}
+        table{width:100%;border-collapse:collapse;margin-bottom:28px}
+        td{border:1px solid #000;padding:7px 8px;vertical-align:middle;line-height:1.3}
+        td.lb{background:#EEECE1;font-weight:700;width:20%}
+        .red{color:#E00000;font-weight:700}
+        .b{font-weight:700}
+        .muted{color:#777}
+        .sig{color:#1F4E79;font-weight:700;font-size:14px;padding-inline-start:40px;margin:6px 0 0}
+        .sig span{display:inline-block;width:170px;border-bottom:1px solid #000;margin-inline-start:8px}
+        .admin{width:92%;margin:34px auto 0}
+        .admin td.lb{background:#fff;width:33%}
+        .admin .hd{font-weight:700}.admin .hd small{display:block;font-weight:400;font-style:italic;font-size:10px}
+        .foot{text-align:center;font-size:9.5px;color:#888;margin-top:14px}
+        @media screen{body{background:#eee}.pg{background:#fff;max-width:210mm;margin:16px auto}}
+      </style></head><body><div class="pg">
+      <div class="logo"><img src="${base}marubeni-logo.png" alt="Marubeni"></div>
+      <h1>${trip ? 'Business Trip Request Form' : 'Leave Request Form'}</h1>
+      <p class="to">To: Marubeni Corporation (Riyadh Branch)</p>
+      <p class="to">General Manager</p>
+      <div class="rule"></div>
+      <h2>Application Information:</h2>
       <table>
-        <tr><th>${t('employee')}</th><td>${esc(e.full_name_en || '')}${e.full_name_ar ? ' / ' + esc(e.full_name_ar) : ''}</td><th>${t('emp_no')}</th><td>${esc(e.emp_no || '')}</td></tr>
-        <tr><th>${t('job_title')}</th><td>${esc(e.job_title || '')}</td><th>${t('department')}</th><td>${esc(e.department || '')}</td></tr>
-        <tr><th>${t('type')}</th><td>${HR.kindLabel(r.kind)}</td><th>${t('days')}</th><td>${r.days}</td></tr>
-        <tr><th>${t('start_date')}</th><td>${HR.fmtDate(r.start_date)}</td><th>${t('end_date')}</th><td>${HR.fmtDate(r.end_date)}</td></tr>
-        ${r.kind === 'business_trip' ? `<tr><th>${t('destination')}</th><td>${esc(r.destination || '')}${r.trip_scope ? ' (' + t('scope_' + r.trip_scope) + ')' : ''}</td><th>${t('per_diem_total')}</th><td>${r.per_diem ? HR.money(r.per_diem) : '-'}</td></tr><tr><th>${t('purpose')}</th><td colspan="3">${esc(r.purpose || '')}</td></tr>` : ''}
-        ${r.notes ? `<tr><th>${t('notes')}</th><td colspan="3">${esc(r.notes)}</td></tr>` : ''}
+        <tr>${lab('Employee Name')}<td class="b" style="width:30%">${esc(e.full_name_en || '')}</td>${lab('Position')}<td class="b">${esc(e.job_title || '')}</td></tr>
+        <tr>${lab('Department')}<td>${esc(e.department || '')}</td>${lab('IN / OUT')}<td class="b">${trip ? (r.trip_scope === 'international' ? 'Outside KSA' : r.trip_scope ? 'Inside KSA' : '') : ''}</td></tr>
+        <tr>${lab('Requesting Date')}<td>${long(r.created_at)}</td>${lab('Contact During Leave')}<td>${esc(e.phone && !/x/i.test(e.phone) ? e.phone : '')}</td></tr>
+        <tr>${lab('Ref (optional)')}<td colspan="3">${esc((r.tracking_code || '').toUpperCase())}</td></tr>
       </table>
-      ${HR.kindDeducts(r.kind) ? `<h3 style="margin-top:20px">${t('bal_title')}</h3>
-      <table><tr><th>${t('bal_opening', { d: HR.fmtDate(b.od) })}</th><th>${t('bal_credited')}</th><th>${t('bal_taken')}</th><th>${t('balance_before')}</th><th>${t('this_request')}</th><th>${t('balance_after')}</th></tr>
-      <tr><td>${b.open}</td><td>${b.credit - b.lost}</td><td>${b.used}</td><td>${before}</td><td>${r.days}</td><td><b>${after}</b></td></tr></table>` : ''}
-      <h3 style="margin-top:20px">${t('approval_path')}</h3>
-      <table><tr><th>${t('stage')}</th><th>${t('name')}</th><th>${t('decision')}</th><th>${t('date')}</th><th>${t('reason')}</th></tr>
-      ${HR.leaveSteps(r).map(stepRow).join('')}</table>
-      <p style="margin-top:16px"><b>${t('status')}:</b> ${t('ls_' + r.status)}</p>
-      <div class="sig"><div>${t('employee_signature')}</div><div>${t('role_hr')}</div></div>`);
+      <h2>${trip ? 'Trip Information:' : 'Leave Information:'}</h2>
+      <table>
+        <tr>${lab('Date of Join:')}<td colspan="3" class="red">${join(e.hire_date)}</td></tr>
+        <tr>${lab(trip ? 'Destination:' : 'Leave Type:')}<td colspan="3">${trip ? esc(r.destination || '') : esc(kindEn)}</td></tr>
+        <tr>${lab('Required No. of Days:')}<td colspan="3">${r.days}</td></tr>
+        <tr>${lab('From')}<td style="width:30%">${long(r.start_date)}</td>${lab('To')}<td>${long(r.end_date)}</td></tr>
+        <tr>${lab('Remarks:')}<td colspan="3">${esc(r.notes || '')}</td></tr>
+      </table>
+      <p class="sig">Employee Signature:<span>&nbsp;</span></p>
+      <div class="rule" style="margin-top:30px"></div>
+      <table class="admin">
+        <tr><td colspan="2" class="hd">Additional Remarks:<small>Note: To be filled by administrative only.</small>${remarks ? `<div style="font-weight:400;margin-top:6px;font-size:11.5px">${remarks}</div>` : ''}</td></tr>
+        <tr>${lab('Total Leave Balance:')}<td>${deducts ? before + ' days' : ''}</td></tr>
+        <tr>${lab('Remaining Leave Balance:')}<td>${deducts ? (r.status === 'rejected' || r.status === 'cancelled' ? before : after) + ' days' : ''}</td></tr>
+        <tr>${lab('Validated By:')}<td>${hr ? esc(hr.by || '') + ' . ' + new Date(hr.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</td></tr>
+      </table>
+      </div><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    w.document.close();
   };
 
   HR.editLeaveDetails = (r, after) => {
