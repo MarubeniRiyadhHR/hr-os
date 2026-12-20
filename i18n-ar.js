@@ -92,7 +92,7 @@ window.HR_I18N.ar = {
   hotel_needed: 'يحتاج سكن', ticket_needed: 'يحتاج تذكرة', hr_entry: 'إدخال الموارد البشرية', logistics: 'الترتيبات', trip_details: 'تفاصيل الانتداب', trip_scope: 'نوع الانتداب', scope_domestic: 'داخلي', scope_international: 'خارجي',
   per_diem_rate: 'البدل اليومي (ريال)', per_diem_total: 'إجمالي البدل', calendar_days: 'الأيام التقويمية', recorded_approved: 'سجلته الموارد البشرية معتمدا', recorded_ok: 'تم التسجيل كمعتمد',
   leave_carry: 'أيام إجازة مرحلة', leave_carry_hint: 'تضاف إلى رصيد هذه السنة',
-  ins_away: '{l} في إجازة و{t} في انتداب اليوم.', ins_pending_leave: '{n} طلبات إجازة وانتداب بانتظار الموافقة.', ins_trips: '{n} انتدابات هذا الشهر، وبدلات بقيمة {a} ريال.',
+  ins_away: '{l} في إجازة و{t} في انتداب اليوم.', ins_pending_leave: '{n} طلبات إجازة وانتداب بانتظار الموافقة.', ins_trips: '{n} انتداب هذا الشهر.',
   k_away_s: '{n} غائبون اليوم', k_trips_month: 'انتدابات هذا الشهر', leave_days_taken: 'أيام الإجازة المستخدمة', leave_days_year: 'أيام الإجازة هذه السنة', leave_trend: 'اتجاه أيام الإجازة', leave_trips_overview: 'الإجازات والانتدابات', leave_year: 'الإجازات هذه السنة',
   on_leave_today: 'في إجازة اليوم', on_trip_today: 'في انتداب اليوم', trips_this_month: 'انتدابات هذا الشهر', violations: 'المخالفات',
   set_modules: 'الأقسام', set_exec_access: 'وصول الملخص التنفيذي', modules_hint: 'شغل أو أطفئ الأقسام للجميع. الإجازات والانتدابات تبقى شغالة دائما. البيانات تبقى محفوظة حتى لو أطفئ القسم.',
@@ -205,5 +205,6 @@ window.HR_I18N.ar = {
   bal_credited: 'رصيد جديد مضاف',
   bal_lost: 'رصيد مرحّل انتهى',
   bal_taken: 'المأخوذ من بعدها',
-  bal_carry_left: '{n} يوم مرحّل لازم تستخدم قبل {d}'
+  bal_carry_left: '{n} يوم مرحّل لازم تستخدم قبل {d}',
+  trips_intl_n: '{n} خارجي'
 };

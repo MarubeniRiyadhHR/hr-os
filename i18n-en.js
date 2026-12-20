@@ -111,7 +111,7 @@ window.HR_I18N.en = {
   hotel_needed: 'Hotel needed', ticket_needed: 'Ticket needed', hr_entry: 'Entered by HR', logistics: 'Logistics', trip_details: 'Trip details', trip_scope: 'Trip type', scope_domestic: 'Domestic', scope_international: 'International',
   per_diem_rate: 'Daily allowance (SAR)', per_diem_total: 'Per diem total', calendar_days: 'Calendar days', recorded_approved: 'Recorded by HR as approved', recorded_ok: 'Recorded as approved',
   leave_carry: 'Carried over leave days', leave_carry_hint: 'Added to this year balance',
-  ins_away: '{l} on leave and {t} on business trips today.', ins_pending_leave: '{n} leave and trip requests are waiting for approval.', ins_trips: '{n} business trips this month, SAR {a} in allowances.',
+  ins_away: '{l} on leave and {t} on business trips today.', ins_pending_leave: '{n} leave and trip requests are waiting for approval.', ins_trips: '{n} business trips this month.',
   k_away_s: '{n} away today', k_trips_month: 'Trips this month', leave_days_taken: 'Leave days taken', leave_days_year: 'Leave days this year', leave_trend: 'Leave days trend', leave_trips_overview: 'Leave & business trips', leave_year: 'Leave this year',
   on_leave_today: 'On leave today', on_trip_today: 'On trip today', trips_this_month: 'Trips this month', violations: 'Violations',
   set_modules: 'Modules', set_exec_access: 'Executive access', modules_hint: 'Turn sections on or off for everyone. Leave & Trips always stays on. Data is kept when a section is off.',
@@ -224,5 +224,6 @@ window.HR_I18N.en = {
   bal_credited: 'New leave credited',
   bal_lost: 'Carry-over expired',
   bal_taken: 'Taken since then',
-  bal_carry_left: '{n} carried-over days must be used before {d}'
+  bal_carry_left: '{n} carried-over days must be used before {d}',
+  trips_intl_n: '{n} international'
 };

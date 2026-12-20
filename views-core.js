@@ -151,7 +151,7 @@
       <div class="grid g4">
         ${kpi(t('k_headcount'), HR.int(active.length), t('k_away_s', { n: away.length }), 'users', 'red')}
         ${kpi(t('k_payroll'), HR.money(payroll) + ' <small class="unit">SAR</small>', t('sar_month'), 'money', 'green')}
-        ${attOn ? kpi(t('k_attendance'), rate + '%', t('k_attendance_s'), 'clock', 'blue') : kpi(t('k_trips_month'), HR.int(tripsMonth.length), t('per_diem_total') + ': ' + HR.money(perDiemMonth), 'briefcase', 'blue')}
+        ${attOn ? kpi(t('k_attendance'), rate + '%', t('k_attendance_s'), 'clock', 'blue') : kpi(t('k_trips_month'), HR.int(tripsMonth.length), t('trips_intl_n', { n: tripsMonth.filter((r) => r.trip_scope === 'international').length }), 'briefcase', 'blue')}
         ${kpi(t('k_pending'), HR.int(pendingAll), t('k_pending_s', { n: waitingGM }), 'inbox', 'amber')}
       </div>
       <div class="grid g21 mt">
@@ -177,7 +177,7 @@
           <div class="grid g4" style="gap:10px">
             <div class="stat-pill"><div class="l">${t('on_leave_today')}</div><div class="v">${awayLeave.length}</div></div>
             <div class="stat-pill"><div class="l">${t('on_trip_today')}</div><div class="v">${awayTrip.length}</div></div>
-            <div class="stat-pill"><div class="l">${t('trips_this_month')}</div><div class="v">${tripsMonth.length} <span class="small muted">. SAR ${HR.money(perDiemMonth)}</span></div></div>
+            <div class="stat-pill"><div class="l">${t('trips_this_month')}</div><div class="v">${tripsMonth.length}</div></div>
             <div class="stat-pill"><div class="l">${t('leave_days_year')}</div><div class="v">${HR.int(leaveDaysYear)}</div></div>
           </div>
           <div class="table-wrap mt"><table class="t" style="min-width:640px"><thead><tr><th>${t('employee')}</th><th>${t('type')}</th><th>${t('dates')}</th><th class="num">${t('days')}</th><th>${t('details')}</th></tr></thead><tbody>

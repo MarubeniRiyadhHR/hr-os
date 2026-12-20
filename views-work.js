@@ -73,7 +73,7 @@
       $('#ltb').innerHTML = list.length
         ? list.map((r) => `<tr data-id="${r.id}" class="click">
             <td>${HR.who(HR.emp(r.employee_id))}</td>
-            <td>${HR.kindLabel(r.kind)}${r.submitted_via === 'link' ? ' ' + HR.badge(t('via_link'), 'grey') : ''}${r.destination ? `<div class="small muted">${r.trip_scope === 'international' ? '✈ ' : ''}${esc(r.destination)}${r.per_diem ? ' . ' + HR.money(r.per_diem) : ''}</div>` : ''}${r.entered_by_hr ? `<div>${HR.badge(t('hr_entry'), 'blue')}</div>` : ''}</td>
+            <td>${HR.kindLabel(r.kind)}${r.submitted_via === 'link' ? ' ' + HR.badge(t('via_link'), 'grey') : ''}${r.destination ? `<div class="small muted">${r.trip_scope === 'international' ? '✈ ' : ''}${esc(r.destination)}</div>` : ''}${r.entered_by_hr ? `<div>${HR.badge(t('hr_entry'), 'blue')}</div>` : ''}</td>
             <td class="nowrap">${HR.fmtDate(r.start_date)}<br>${HR.fmtDate(r.end_date)}</td>
             <td class="num">${r.days}${HR.kindDeducts(r.kind) ? `<div class="small muted nowrap">${t('after_short')}: ${r.status === 'approved' && r.balance_after != null ? r.balance_after : HR.balanceInfo(r.employee_id, r.start_date, r.id).available - r.days}</div>` : ''}</td>
             <td>${chain(r)}<div style="margin-top:4px">${HR.statusBadge('ls', r.status)}</div>${HR.withWhom(r) ? `<div class="small muted" style="margin-top:4px;display:flex;align-items:center;gap:4px"><span style="display:inline-flex;width:13px;height:13px;flex:none">${ic('clock')}</span>${esc(HR.withWhom(r))}</div>` : ''}${r.status === 'rejected' && r.rejection_reason ? `<div class="small" style="color:var(--red-d);margin-top:4px;max-width:280px">${esc(r.rejection_reason)}</div>` : ''}</td>

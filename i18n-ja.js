@@ -92,7 +92,7 @@ window.HR_I18N.ja = {
   hotel_needed: '宿泊手配が必要', ticket_needed: '航空券が必要', hr_entry: '人事による入力', logistics: '手配', trip_details: '出張の詳細', trip_scope: '出張区分', scope_domestic: '国内', scope_international: '海外',
   per_diem_rate: '日当単価（SAR）', per_diem_total: '日当合計', calendar_days: '暦日数', recorded_approved: '人事が承認済みとして登録', recorded_ok: '承認済みとして登録しました',
   leave_carry: '繰越休暇日数', leave_carry_hint: '今年の残日数に加算されます',
-  ins_away: '本日、休暇中{l}名、出張中{t}名です。', ins_pending_leave: '休暇・出張の申請{n}件が承認待ちです。', ins_trips: '今月の出張は{n}件、日当合計{a} SARです。',
+  ins_away: '本日、休暇中{l}名、出張中{t}名です。', ins_pending_leave: '休暇・出張の申請{n}件が承認待ちです。', ins_trips: '今月の出張は{n}件です。',
   k_away_s: '本日不在 {n}名', k_trips_month: '今月の出張', leave_days_taken: '取得済み休暇日数', leave_days_year: '今年の休暇日数', leave_trend: '休暇日数の推移', leave_trips_overview: '休暇と出張', leave_year: '今年の休暇',
   on_leave_today: '本日休暇中', on_trip_today: '本日出張中', trips_this_month: '今月の出張', violations: '違反',
   set_modules: 'モジュール', set_exec_access: 'サマリーのアクセス', modules_hint: '各セクションを全員に対して有効・無効にできます。休暇・出張は常に有効です。無効にしてもデータは保持されます。',
@@ -205,5 +205,6 @@ window.HR_I18N.ja = {
   bal_credited: '新規付与',
   bal_lost: '繰越失効',
   bal_taken: 'その後の取得',
-  bal_carry_left: '繰越 {n} 日は {d} までに使用'
+  bal_carry_left: '繰越 {n} 日は {d} までに使用',
+  trips_intl_n: '海外 {n}件'
 };
