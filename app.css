@@ -443,3 +443,12 @@ html[dir="rtl"] .drawer{animation:slide-r .2s}
 .ap-row.off .input{opacity:.6}
 .ap-on{display:flex;align-items:center;gap:6px;white-space:nowrap}
 @media(max-width:800px){.ap-row{grid-template-columns:1fr 1fr;padding:10px;border:1px solid var(--line);border-radius:12px}.ap-row .icon-btn{justify-self:end}}
+
+/* request page: form mode, signature */
+.r-seg{display:flex;gap:6px;background:#F1F2F6;border-radius:12px;padding:4px}
+.r-seg button{flex:1;border:0;background:transparent;padding:10px 12px;border-radius:9px;font:inherit;font-weight:600;color:#4B5563;cursor:pointer;line-height:1.35}
+.r-seg button.on{background:#fff;color:#C8102E;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.r-sig{width:100%;height:130px;display:block;border:1.5px dashed #CBD0D8;border-radius:12px;background:#FBFBFD;touch-action:none;cursor:crosshair}
+.r-check{display:flex;gap:10px;align-items:flex-start;line-height:1.5;font-size:14px}
+.r-check input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#C8102E}
+#fillbox>.form{padding:0;margin:0}

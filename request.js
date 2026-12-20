@@ -3,6 +3,7 @@
   const C = window.HR_CONFIG || {};
   const T = {
     en: {
+      carry: 'Carry-over', carry_sub: 'Keep unused days for 3 more months', carry_days: 'Days to carry over', carry_hint: 'Unused annual leave you want to keep. If approved, you can use them within 3 months after your new leave year starts.', ok_carry: 'Thank you {name}. Your carry-over request for {days} days has been sent to HR.', form_how: 'Leave form', mode_fill: 'Fill it here', mode_upload: 'Upload the form', in_out: 'IN / OUT', inside: 'Inside KSA', outside: 'Outside KSA', contact: 'Contact during leave', sign_name: 'Your full name (as signature)', sign_draw: 'Draw your signature', optional: 'optional', clear: 'Clear', agree: 'I confirm the information above is correct.', e_need_name: 'Please type your full name.', e_need_agree: 'Please tick the confirmation box.', e_bad_carry: 'Please enter the number of days to carry over.',
       q_kind: 'What would you like to request?', leave: 'Leave', leave_sub: 'Annual, sick or other', trip_sub: 'Domestic or international', q_name: 'Choose your name', search_name: 'Search your name...', upload_form: 'Upload the approved request form', upload_hint: 'Drop the Word or PDF form here, or tap to choose', dates_hint: 'Same dates as in your form. HR will check them.', ok_email: 'You will get an email with the final decision.', e_need_file: 'Please attach the filled request form.', e_upload: 'The file could not be uploaded. Please try again.', title: 'Leave & Business Trip Request', sub: 'Submit your leave or business trip request.', new_tab: 'New request', track_tab: 'Track a request',
       emp_no: 'Employee no.', email: 'Your registered email', who_hint: 'We use these to confirm it is you. They must match HR records.',
       type: 'Request type', annual: 'Annual leave', sick: 'Sick leave', emergency: 'Emergency leave', unpaid: 'Unpaid leave', business_trip: 'Business trip', other: 'Other leave',
@@ -16,6 +17,7 @@
       waiting_at: 'Waiting at: {stage}', approved_msg: 'Your request has been approved. Enjoy your time.', rejected_msg: 'Not approved at the {stage} step.', reason: 'Reason', days: 'days', hello: 'Hello {name}', bal_before: 'Balance before', this_req: 'This request', bal_after: 'Balance after approval', bal_now: 'Remaining balance', not_set: 'This page is not set up yet.'
     },
     ar: {
+      carry: 'ترحيل إجازة', carry_sub: 'تحتفظ بالأيام المتبقية 3 أشهر إضافية', carry_days: 'عدد الأيام المطلوب ترحيلها', carry_hint: 'أيام الإجازة السنوية اللي ما استخدمتها وتبي تحتفظ فيها. إذا انعتمد الطلب تقدر تستخدمها خلال 3 أشهر من بداية سنة إجازتك الجديدة.', ok_carry: 'شكرا {name}. وصل طلب ترحيل {days} يوم إلى الموارد البشرية.', form_how: 'نموذج الإجازة', mode_fill: 'تعبئة هنا', mode_upload: 'رفع النموذج', in_out: 'داخل / خارج', inside: 'داخل المملكة', outside: 'خارج المملكة', contact: 'رقم التواصل أثناء الإجازة', sign_name: 'اسمك الكامل (كتوقيع)', sign_draw: 'ارسم توقيعك', optional: 'اختياري', clear: 'مسح', agree: 'أقر بأن البيانات أعلاه صحيحة.', e_need_name: 'اكتب اسمك الكامل.', e_need_agree: 'أشّر على مربع الإقرار.', e_bad_carry: 'اكتب عدد الأيام المطلوب ترحيلها.',
       q_kind: 'وش تبي تطلب؟', leave: 'إجازة', leave_sub: 'سنوية أو مرضية أو غيرها', trip_sub: 'داخلي أو خارجي', q_name: 'اختر اسمك', search_name: 'ابحث عن اسمك...', upload_form: 'ارفع نموذج الطلب المعتمد', upload_hint: 'اسحب نموذج Word أو PDF هنا، أو اضغط للاختيار', dates_hint: 'نفس التواريخ المكتوبة في النموذج، والموارد البشرية بتراجعها.', ok_email: 'بيوصلك إيميل بالقرار النهائي.', e_need_file: 'أرفق نموذج الطلب المعبأ.', e_upload: 'تعذر رفع الملف. حاول مرة أخرى.', title: 'طلب إجازة أو انتداب', sub: 'قدّم طلب الإجازة أو الانتداب.', new_tab: 'طلب جديد', track_tab: 'متابعة طلب',
       emp_no: 'الرقم الوظيفي', email: 'بريدك المسجل', who_hint: 'نستخدمها للتأكد من هويتك، ولازم تطابق سجلات الموارد البشرية.',
       type: 'نوع الطلب', annual: 'إجازة سنوية', sick: 'إجازة مرضية', emergency: 'إجازة اضطرارية', unpaid: 'إجازة بدون راتب', business_trip: 'انتداب', other: 'إجازة أخرى',
@@ -29,6 +31,7 @@
       waiting_at: 'الطلب الآن عند: {stage}', approved_msg: 'تم اعتماد طلبك. نتمنى لك وقتا طيبا.', rejected_msg: 'لم يعتمد الطلب في مرحلة {stage}.', reason: 'السبب', days: 'يوم', hello: 'أهلا {name}', bal_before: 'الرصيد قبل الطلب', this_req: 'هذا الطلب', bal_after: 'الرصيد بعد الاعتماد', bal_now: 'الرصيد المتبقي', not_set: 'هذه الصفحة غير مهيأة بعد.'
     },
     ja: {
+      carry: '休暇繰越', carry_sub: '未使用日数をさらに3か月保持', carry_days: '繰越する日数', carry_hint: '使い切れなかった年次休暇です。承認されると、新しい休暇年度の開始から3か月以内に使えます。', ok_carry: '{name}さん、ありがとうございます。{days}日の繰越申請を人事に送信しました。', form_how: '休暇申請書', mode_fill: 'ここで記入', mode_upload: '申請書をアップロード', in_out: '国内 / 国外', inside: 'サウジ国内', outside: 'サウジ国外', contact: '休暇中の連絡先', sign_name: '氏名（署名として）', sign_draw: '署名を描く', optional: '任意', clear: 'クリア', agree: '上記の内容に相違ありません。', e_need_name: '氏名を入力してください。', e_need_agree: '確認欄にチェックしてください。', e_bad_carry: '繰越日数を入力してください。',
       q_kind: '申請の種類を選んでください', leave: '休暇', leave_sub: '年次、病気、その他', trip_sub: '国内または海外', q_name: 'お名前を選んでください', search_name: '名前を検索...', upload_form: '承認済み申請書をアップロード', upload_hint: 'WordまたはPDFの申請書をここにドロップ、またはタップして選択', dates_hint: '申請書と同じ日付を入力してください。人事が確認します。', ok_email: '最終結果はメールでお知らせします。', e_need_file: '記入済みの申請書を添付してください。', e_upload: 'ファイルをアップロードできませんでした。もう一度お試しください。', title: '休暇・出張申請', sub: '休暇または出張の申請を提出します。', new_tab: '新規申請', track_tab: '申請状況の確認',
       emp_no: '社員番号', email: '登録メールアドレス', who_hint: 'ご本人確認に使用します。人事の登録情報と一致している必要があります。',
       type: '申請の種類', annual: '年次休暇', sick: '病気休暇', emergency: '緊急休暇', unpaid: '無給休暇', business_trip: '出張', other: 'その他の休暇',
@@ -95,7 +98,7 @@
     const kindCard = (k, icon, label, sub) => `<button type="button" class="r-kind ${pickKind === k ? 'on' : ''}" data-k="${k}"><span class="r-kic">${icon}</span><b>${label}</b><small>${sub}</small></button>`;
     shell(`<div class="r-stepper"><span class="${pickKind ? 'done' : 'now'}">1</span><i></i><span class="${pickEmp ? 'done' : pickKind ? 'now' : ''}">2</span><i></i><span class="${pickEmp ? 'now' : ''}">3</span></div>
       <h3 class="r-q">${t('q_kind')}</h3>
-      <div class="r-kinds">${kindCard('leave', ic.cal, t('leave'), t('leave_sub'))}${kindCard('business_trip', ic.plane, t('business_trip'), t('trip_sub'))}</div>
+      <div class="r-kinds">${kindCard('leave', ic.cal, t('leave'), t('leave_sub'))}${kindCard('business_trip', ic.plane, t('business_trip'), t('trip_sub'))}${kindCard('carry_over', ic.cal, t('carry'), t('carry_sub'))}</div>
       <div id="r2"></div>`);
     $$('[data-k]').forEach((b) => (b.onclick = () => { pickKind = b.dataset.k; render(); }));
     if (!pickKind) return;
@@ -117,19 +120,40 @@
     };
     const draw3 = () => {
       const who = (emps || []).find((x) => x.id === pickEmp);
+      const carry = pickKind === 'carry_over';
       $('#r3').innerHTML = `<div class="r-who">${t('hello', { name: esc(nm(who).split(' ')[0]) })} 👋</div>
         <form class="form" id="rf">
-          <div class="field full"><label>${t('upload_form')} *</label><label class="drop" id="dz" style="padding:20px">${ic.up}<b id="fn">${t('upload_hint')}</b><small class="muted" id="fs">${t('attach_hint')}</small><input type="file" name="file" class="hidden" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required></label></div>
-          ${pickKind === 'leave' ? `<div class="field full"><label>${t('type')}</label><select class="select input" name="kind">${(ltypes || []).filter((x) => x.code !== 'business_trip').map((x) => `<option value="${esc(x.code)}">${esc(x[lang] || x.en)}</option>`).join('')}</select></div>` : `<input type="hidden" name="kind" value="business_trip">`}
+          <div class="field full"><label>${t('form_how')}</label><div class="r-seg"><button type="button" data-mode="fill" class="on">${t('mode_fill')}</button><button type="button" data-mode="upload">${t('mode_upload')}</button></div></div>
+          <div class="field full hidden" id="upbox"><label>${t('upload_form')} *</label><label class="drop" id="dz" style="padding:20px">${ic.up}<b id="fn">${t('upload_hint')}</b><small class="muted" id="fs">${t('attach_hint')}</small><input type="file" name="file" class="hidden" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label></div>
+          ${pickKind === 'leave' ? `<div class="field full"><label>${t('type')}</label><select class="select input" name="kind">${(ltypes || []).filter((x) => x.code !== 'business_trip' && x.code !== 'carry_over').map((x) => `<option value="${esc(x.code)}">${esc(x[lang] || x.en)}</option>`).join('')}</select></div>` : `<input type="hidden" name="kind" value="${pickKind}">`}
+          ${carry ? `<div class="field full"><label>${t('carry_days')} *</label><input class="input" type="number" name="cdays" min="0.5" step="0.5" required><span class="hint">${t('carry_hint')}</span></div>` : `
           <div class="field"><label>${t('start')} *</label><input class="input" type="date" name="start" required></div>
           <div class="field"><label>${t('end')} *</label><input class="input" type="date" name="end" required></div>
-          <div class="full hint muted small" style="margin-top:-6px">${t('dates_hint')}</div>
+          <div class="full hint muted small" style="margin-top:-6px">${t('dates_hint')}</div>`}
           ${pickKind === 'business_trip' ? `<div class="field"><label>${t('scope')}</label><select class="select input" name="scope"><option value="domestic">${t('domestic')}</option><option value="international">${t('international')}</option></select></div><div class="field"><label>${t('destination')} *</label><input class="input" name="destination" required></div>` : ''}
+          <div class="full" id="fillbox"><div class="form">
+            ${pickKind === 'leave' ? `<div class="field"><label>${t('in_out')}</label><select class="select input" name="inout"><option value="">-</option><option value="Inside KSA">${t('inside')}</option><option value="Outside KSA">${t('outside')}</option></select></div>
+            <div class="field"><label>${t('contact')}</label><input class="input" name="contact" inputmode="tel"></div>` : ''}
+            <div class="field full"><label>${t('sign_name')} *</label><input class="input" name="signed_name" value="${esc(who ? who.name_en || '' : '')}"></div>
+            <div class="field full"><label>${t('sign_draw')} <span class="muted small">(${t('optional')})</span></label><canvas id="sig" class="r-sig" width="600" height="160"></canvas><button type="button" class="btn ghost sm" id="sigclr" style="margin-top:6px">${t('clear')}</button></div>
+            <label class="full r-check"><input type="checkbox" name="agree"> <span>${t('agree')}</span></label>
+          </div></div>
           <div class="field full"><label>${t('notes')}</label><textarea class="input" name="notes" style="min-height:70px"></textarea></div>
           <div class="full" id="rerr"></div>
           <div class="full"><button class="btn primary block" type="submit">${t('submit')}</button></div>
         </form>`;
       const f = $('#rf');
+      let mode = 'fill';
+      $$('[data-mode]', f).forEach((b) => (b.onclick = () => { mode = b.dataset.mode; $$('[data-mode]', f).forEach((x) => x.classList.toggle('on', x === b)); $('#upbox').classList.toggle('hidden', mode !== 'upload'); $('#fillbox').classList.toggle('hidden', mode !== 'fill'); }));
+      const cv = $('#sig'); const cx = cv.getContext('2d'); let drawing = false, signed = false;
+      cx.lineWidth = 2.6; cx.lineCap = 'round'; cx.strokeStyle = '#1F2937';
+      const pos = (e) => { const r = cv.getBoundingClientRect(); const p = e.touches ? e.touches[0] : e; return [(p.clientX - r.left) * (cv.width / r.width), (p.clientY - r.top) * (cv.height / r.height)]; };
+      const down = (e) => { e.preventDefault(); drawing = true; const [x, y] = pos(e); cx.beginPath(); cx.moveTo(x, y); };
+      const move = (e) => { if (!drawing) return; e.preventDefault(); const [x, y] = pos(e); cx.lineTo(x, y); cx.stroke(); signed = true; };
+      const up2 = () => { drawing = false; };
+      cv.addEventListener('mousedown', down); cv.addEventListener('mousemove', move); window.addEventListener('mouseup', up2);
+      cv.addEventListener('touchstart', down, { passive: false }); cv.addEventListener('touchmove', move, { passive: false }); cv.addEventListener('touchend', up2);
+      $('#sigclr').onclick = () => { cx.clearRect(0, 0, cv.width, cv.height); signed = false; };
       const dz = $('#dz');
       const showFile = () => { const x = f.file.files[0]; $('#fn').textContent = x ? x.name : t('upload_hint'); $('#fs').textContent = x ? Math.round(x.size / 1024) + ' KB' : t('attach_hint'); dz.classList.toggle('over', !!x); };
       f.file.onchange = showFile;
@@ -139,25 +163,37 @@
         e.preventDefault();
         const btn = $('button[type=submit]', f);
         const err = (k) => { $('#rerr').innerHTML = `<div class="alert err">${esc(t(k))}</div>`; btn.disabled = false; btn.textContent = t('submit'); };
-        const file = f.file.files[0];
-        if (!file) return err('e_need_file');
-        if (file.size > 10 * 1024 * 1024) return err('e_file');
-        if (f.end.value < f.start.value) return err('e_bad_dates');
+        let path = null, form = null;
+        if (!carry && f.end.value < f.start.value) return err('e_bad_dates');
+        if (mode === 'upload') {
+          const file = f.file.files[0];
+          if (!file) return err('e_need_file');
+          if (file.size > 10 * 1024 * 1024) return err('e_file');
+        } else {
+          if (!f.signed_name.value.trim()) return err('e_need_name');
+          if (!f.agree.checked) return err('e_need_agree');
+          form = { signed_name: f.signed_name.value.trim(), in_out: f.inout ? f.inout.value : null, contact: f.contact ? f.contact.value.trim() : null, signature: signed ? cv.toDataURL('image/png') : null, signed_at: new Date().toISOString() };
+        }
         btn.disabled = true;
         btn.textContent = t('sending');
-        const safe = file.name.replace(/[^A-Za-z0-9._-]+/g, '_').slice(-60);
-        const rnd = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2);
-        const path = `incoming/${rnd}_${safe}`;
-        const up = await sb.storage.from('leave-forms').upload(path, file, { upsert: false, contentType: file.type || undefined });
-        if (up.error) return err('e_upload');
+        if (mode === 'upload') {
+          const file = f.file.files[0];
+          const safe = file.name.replace(/[^A-Za-z0-9._-]+/g, '_').slice(-60);
+          const rnd = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2);
+          path = `incoming/${rnd}_${safe}`;
+          const up = await sb.storage.from('leave-forms').upload(path, file, { upsert: false, contentType: file.type || undefined });
+          if (up.error) return err('e_upload');
+        }
+        const td = new Date().toISOString().slice(0, 10);
         const { data, error } = await sb.rpc('submit_leave_public', {
-          p_employee: pickEmp, p_kind: f.kind.value, p_start: f.start.value, p_end: f.end.value, p_attachment: path,
-          p_destination: f.destination ? f.destination.value : null, p_trip_scope: f.scope ? f.scope.value : null, p_notes: f.notes.value || null
+          p_employee: pickEmp, p_kind: f.kind.value, p_start: carry ? td : f.start.value, p_end: carry ? td : f.end.value, p_attachment: path,
+          p_destination: f.destination ? f.destination.value : null, p_trip_scope: f.scope ? f.scope.value : null, p_notes: f.notes.value || null,
+          p_form: form, p_carry_days: carry ? Number(f.cdays.value) : null
         });
         if (error) return err('e_generic');
         if (data && data.error) return err('e_' + data.error);
         try { sb.functions.invoke('send-emails'); } catch (e2) { /* ignore */ }
-        $('#rb').innerHTML = `<div class="r-done"><div class="r-ok">${ic.ok}</div><h2>${t('ok_title')}</h2><p>${esc(t('ok_body', { name: nm(who).split(' ')[0], days: data.days }))}</p>${data.has_email ? `<p class="small muted">${t('ok_email')}</p>` : ''}
+        $('#rb').innerHTML = `<div class="r-done"><div class="r-ok">${ic.ok}</div><h2>${t('ok_title')}</h2><p>${esc(t(carry ? 'ok_carry' : 'ok_body', { name: nm(who).split(' ')[0], days: data.days }))}</p>${data.has_email ? `<p class="small muted">${t('ok_email')}</p>` : ''}
           <button class="btn ghost mt" id="again">${t('another')}</button></div>`;
         $('#again').onclick = () => { pickKind = null; pickEmp = ''; render(); };
       };

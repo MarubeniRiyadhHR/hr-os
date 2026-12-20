@@ -408,7 +408,13 @@
         if (a > on) break;
         if (a > od) {
           const before = open + credit - lost - usedIn(od, a);
-          if (before > 0) blk = { amt: before, dl: plus3m(a), st: a };
+          if (before > 0) {
+            // unused days are kept only with an approved carry-over request for this anniversary
+            const ok = (S.data.leaves || []).filter((l) => l.employee_id === empId && l.kind === 'carry_over' && l.status === 'approved' && l.start_date === a && l.id !== excludeId).reduce((x, l) => x + (+l.days || 0), 0);
+            const amt = Math.min(before, ok);
+            lost += before - amt;
+            if (amt > 0) blk = { amt, dl: plus3m(a), st: a };
+          }
           credit += per;
         }
       }
@@ -424,7 +430,14 @@
   HR.leaveDays = (kind, a, b) => {
     if (!a || !b || b < a) return 0;
     if (kind === 'business_trip' || S.cfg.leave_count === 'calendar') return HR.diffDays(a, b) + 1;
-    return HR.workdays(a, b);
+    // weekend days count only when the leave runs across them (Sun to Sun counts Fri and Sat, Sun to Thu does not)
+    let x = a, y = b;
+    while (x <= y && !HR.isWorkday(x)) x = addDays(x, 1);
+    while (y >= x && !HR.isWorkday(y)) y = addDays(y, -1);
+    if (x > y) return 0;
+    let n = 0, d = x;
+    while (d <= y) { if (!S.holSet.has(d)) n++; d = addDays(d, 1); }
+    return n;
   };
   HR.modOn = (k) => !S.cfg.modules || S.cfg.modules[k] !== false;
 

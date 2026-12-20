@@ -233,6 +233,7 @@
   HR.printLeaveForm = (r) => {
     const e = HR.emp(r.employee_id) || {};
     const trip = r.kind === 'business_trip';
+    const fdx = r.form_data || {};
     const b = HR.balanceInfo(r.employee_id, r.start_date, r.id);
     const frozen = r.status === 'approved' && r.balance_before != null;
     const before = frozen ? Number(r.balance_before) : b.available;
@@ -285,15 +286,15 @@
         @media screen{body{background:#eee}.pg{background:#fff;max-width:210mm;margin:16px auto}}
       </style></head><body><div class="pg">
       <div class="logo"><img src="${base}marubeni-logo.png" alt="Marubeni"></div>
-      <h1>${trip ? 'Business Trip Request Form' : 'Leave Request Form'}</h1>
+      <h1>${trip ? 'Business Trip Request Form' : r.kind === 'carry_over' ? 'Leave Carry-over Request Form' : 'Leave Request Form'}</h1>
       <p class="to">To: Marubeni Corporation (Riyadh Branch)</p>
       <p class="to">General Manager</p>
       <div class="rule"></div>
       <h2>Application Information:</h2>
       <table>
         <tr>${lab('Employee Name')}<td class="b" style="width:30%">${esc(e.full_name_en || '')}</td>${lab('Position')}<td class="b">${esc(e.job_title || '')}</td></tr>
-        <tr>${lab('Department')}<td>${esc(e.department || '')}</td>${lab('IN / OUT')}<td class="b">${trip ? (r.trip_scope === 'international' ? 'Outside KSA' : r.trip_scope ? 'Inside KSA' : '') : ''}</td></tr>
-        <tr>${lab('Requesting Date')}<td>${long(r.created_at)}</td>${lab('Contact During Leave')}<td>${esc(e.phone && !/x/i.test(e.phone) ? e.phone : '')}</td></tr>
+        <tr>${lab('Department')}<td>${esc(e.department || '')}</td>${lab('IN / OUT')}<td class="b">${trip ? (r.trip_scope === 'international' ? 'Outside KSA' : r.trip_scope ? 'Inside KSA' : '') : esc(fdx.in_out || '')}</td></tr>
+        <tr>${lab('Requesting Date')}<td>${long(r.created_at)}</td>${lab('Contact During Leave')}<td>${esc(fdx.contact || (e.phone && !/x/i.test(e.phone) ? e.phone : ''))}</td></tr>
         <tr>${lab('Ref (optional)')}<td colspan="3">${esc((r.tracking_code || '').toUpperCase())}</td></tr>
       </table>
       <h2>${trip ? 'Trip Information:' : 'Leave Information:'}</h2>
@@ -304,7 +305,7 @@
         <tr>${lab('From')}<td style="width:30%">${long(r.start_date)}</td>${lab('To')}<td>${long(r.end_date)}</td></tr>
         <tr>${lab('Remarks:')}<td colspan="3">${esc(r.notes || '')}</td></tr>
       </table>
-      <p class="sig">Employee Signature:<span>&nbsp;</span></p>
+      <p class="sig">Employee Signature:<span>${fdx.signature ? `<img src="${fdx.signature}" alt="" style="height:46px;vertical-align:bottom">` : fdx.signed_name ? `<i style="font-family:'Segoe Script','Brush Script MT',cursive;font-weight:400;color:#000">${esc(fdx.signed_name)}</i>` : '&nbsp;'}</span></p>${fdx.signed_at ? `<p style="padding-inline-start:40px;font-size:10.5px;color:#666;margin:2px 0 0">Signed online by ${esc(fdx.signed_name || '')} on ${new Date(fdx.signed_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</p>` : ''}
       <div class="rule" style="margin-top:30px"></div>
       <table class="admin">
         <tr><td colspan="2" class="hd">Additional Remarks:<small>Note: To be filled by administrative only.</small>${remarks ? `<div style="font-weight:400;margin-top:6px;font-size:11.5px">${remarks}</div>` : ''}</td></tr>
@@ -800,7 +801,7 @@
     const todayRecs = team.length ? await HR.attendance(HR.today(), HR.today()) : [];
     const rec = {};
     todayRecs.forEach((x) => (rec[x.employee_id] = x));
-    const upcoming = S.data.leaves.filter((x) => x.status === 'approved' && team.some((e) => e.id === x.employee_id) && x.end_date >= HR.today() && x.start_date <= HR.addDays(HR.today(), 30));
+    const upcoming = S.data.leaves.filter((x) => x.kind !== 'carry_over' && x.status === 'approved' && team.some((e) => e.id === x.employee_id) && x.end_date >= HR.today() && x.start_date <= HR.addDays(HR.today(), 30));
 
     v.innerHTML = `
       <div class="exec-hero"><div><h2>${t('mgr_title')}</h2><p>${t('mgr_sub')}</p></div><div class="flex"><div class="stat-pill"><div class="l">${t('awaiting_you')}</div><div class="v">${items.length}</div></div><div class="stat-pill"><div class="l">${t('team_size')}</div><div class="v">${team.length}</div></div></div></div>

@@ -92,7 +92,7 @@
     const inCycle = vios.filter((x) => x.date_from >= cyc.start && x.date_from <= cyc.end);
     const ded = inCycle.reduce((a, x) => a + (+x.fine_amount || 0) + (+x.wage_deduction || 0), 0);
 
-    const L = S.data.leaves;
+    const L = S.data.leaves.filter((r) => r.kind !== 'carry_over');
     const pendingLeave = L.filter((r) => r.status.startsWith('pending'));
     const pendingAll = pendingLeave.length + vios.filter((x) => ['review', 'gm'].includes(x.status)).length + (HR.modOn('letters') ? S.data.letters.filter((l) => ['review', 'gm'].includes(l.status)).length : 0);
     const waitingGM = L.filter((r) => r.status === 'pending_gm').length + vios.filter((x) => x.status === 'gm').length + (HR.modOn('letters') ? S.data.letters.filter((l) => l.status === 'gm').length : 0);
@@ -235,7 +235,7 @@
     const byType = {};
     inCycle.forEach((x) => (byType[x.code] = (byType[x.code] || 0) + 1));
     const maxB = Math.max(1, ...Object.values(byType));
-    const upcoming = S.data.leaves.filter((r) => r.status === 'approved' && r.end_date >= HR.today() && r.start_date <= HR.addDays(HR.today(), 21)).sort((a, b) => (a.start_date < b.start_date ? -1 : 1));
+    const upcoming = S.data.leaves.filter((r) => r.kind !== 'carry_over' && r.status === 'approved' && r.end_date >= HR.today() && r.start_date <= HR.addDays(HR.today(), 21)).sort((a, b) => (a.start_date < b.start_date ? -1 : 1));
     const name = (S.profile.full_name || '').split(' ')[0];
 
     v.innerHTML = `

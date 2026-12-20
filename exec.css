@@ -168,7 +168,7 @@ html[dir="rtl"] .pipe .st:last-child{clip-path:polygon(0 0,calc(100% - 14px) 0,1
 .r-stepper span.done{background:var(--green);color:#fff}
 .r-stepper i{flex:1;height:2px;background:var(--line);max-width:80px}
 .r-q{margin:18px 0 10px;font-size:15px}
-.r-kinds{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.r-kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .r-kind{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:18px;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:.15s;line-height:1.4}
 .r-kind:hover{border-color:#E9C4CC}
 .r-kind.on{border-color:var(--red);background:var(--red-soft)}
@@ -179,7 +179,7 @@ html[dir="rtl"] .pipe .st:last-child{clip-path:polygon(0 0,calc(100% - 14px) 0,1
 .r-who{margin:16px 0 4px;font-weight:700;font-size:15px}
 #nsel option{padding:7px 10px;border-radius:6px}
 #dz b{display:block}
-@media (max-width:520px){.r-kinds{grid-template-columns:1fr 1fr}.r-kind{padding:14px}}
+@media (max-width:520px){.r-kinds{grid-template-columns:1fr}.r-kind{padding:14px}}
 
 .x-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 20px 14px}
 .x-filters .input{width:auto;min-width:150px;min-height:40px;padding:8px 12px;border:1px solid #E5E7EB;border-radius:12px;font:inherit;font-size:13.5px;background:#fff;line-height:1.5}

@@ -59,7 +59,7 @@
   function rankHtml(d) {
     const td = d.today;
     const from = RK.period === 'year' ? td.slice(0, 4) + '-01-01' : RK.period === '12m' ? addDays(td, -365) : addDays(td, -90);
-    const list = (d.requests || []).filter((r) => r.status === 'approved' && r.start >= from && r.start <= td && (RK.type === '__leave' ? r.kind !== 'business_trip' : !RK.type || r.kind === RK.type));
+    const list = (d.requests || []).filter((r) => r.status === 'approved' && r.start >= from && r.start <= td && (RK.type === '__leave' ? r.kind !== 'business_trip' && r.kind !== 'carry_over' : !RK.type || r.kind === RK.type));
     const agg = {};
     list.forEach((r) => { const k = r.name_en; agg[k] = agg[k] || { x: r, days: 0, n: 0 }; agg[k].days += Number(r.days) || 0; agg[k].n += 1; });
     const rows = Object.values(agg).sort((a, b) => b[RK.by] - a[RK.by] || b.n - a.n).slice(0, 10);
@@ -74,7 +74,7 @@
     const base = parse(td.slice(0, 7) + '-01');
     for (let i = TR.months - 1; i >= 0; i--) { const x = new Date(base.getFullYear(), base.getMonth() - i, 1); ms.push(`${x.getFullYear()}-${pad(x.getMonth() + 1)}`); }
     const ok = (d.requests || []).filter((r) => r.status === 'approved');
-    const cnt = (m, trip) => ok.filter((r) => r.start.slice(0, 7) === m && (trip ? r.kind === 'business_trip' : r.kind !== 'business_trip' && (!TR.type || r.kind === TR.type))).length;
+    const cnt = (m, trip) => ok.filter((r) => r.start.slice(0, 7) === m && (trip ? r.kind === 'business_trip' : r.kind !== 'business_trip' && r.kind !== 'carry_over' && (!TR.type || r.kind === TR.type))).length;
     const series = [];
     if (TR.show !== 'trips') series.push({ k: 'leave', c: '#C8102E', v: ms.map((m) => cnt(m, false)) });
     if (TR.show !== 'leave') series.push({ k: 'trips', c: '#1F5FBF', v: ms.map((m) => cnt(m, true)) });
@@ -317,7 +317,7 @@
               <select class="input" id="tr-m">${[3, 6, 12].map((n) => `<option value="${n}" ${TR.months === n ? 'selected' : ''}>${t('tr_last', { n })}</option>`).join('')}</select>
               <div class="x-seg">${['both', 'leave', 'trips'].map((k) => `<button data-tr="${k}" class="${TR.show === k ? 'on' : ''}">${t('tr_' + k)}</button>`).join('')}</div>
               <div class="x-seg">${['line', 'bar'].map((k) => `<button data-trk="${k}" class="${TR.kind === k ? 'on' : ''}">${t('tr_k_' + k)}</button>`).join('')}</div>
-              <select class="input" id="tr-t"><option value="">${t('tr_all_leave')}</option>${(d.leave_types || []).filter((x) => x.code !== 'business_trip').map((x) => `<option value="${esc(x.code)}" ${TR.type === x.code ? 'selected' : ''}>${esc(x[lang] || x.en)}</option>`).join('')}</select>
+              <select class="input" id="tr-t"><option value="">${t('tr_all_leave')}</option>${(d.leave_types || []).filter((x) => x.code !== 'business_trip' && x.code !== 'carry_over').map((x) => `<option value="${esc(x.code)}" ${TR.type === x.code ? 'selected' : ''}>${esc(x[lang] || x.en)}</option>`).join('')}</select>
             </div>
             <div class="x-card-b">${trendSvg(d)}</div></div>
         </section>
