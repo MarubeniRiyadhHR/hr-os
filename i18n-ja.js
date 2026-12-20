@@ -190,5 +190,19 @@ window.HR_I18N.ja = {
   backup_deactivate: "代理を無効にする",
   backup_on_msg: "代理が承認でき、通知も届くようになりました。",
   backup_off_msg: "代理を無効にしました。",
-  req_not_found: 'この申請は見つかりません。削除された可能性があります。'
+  req_not_found: 'この申請は見つかりません。削除された可能性があります。',
+  sec_leave: '年次休暇',
+  lv_opening: '期首残日数',
+  lv_opening_hint: '下記日付時点の残日数（予約済み休暇を差し引いた後）',
+  lv_opening_date: '期首残の基準日',
+  lv_per_year: '毎年の付与日数',
+  lv_per_year_hint: '入社記念日ごとに付与',
+  lv_carry_exp: '失効する繰越日数',
+  lv_carry_exp_date: '使用期限',
+  lv_carry_exp_hint: 'この日までに使わなかった分は失効します',
+  bal_title: '年次休暇残高',
+  bal_opening: '期首残（{d}）',
+  bal_credited: '新規付与',
+  bal_lost: '繰越失効',
+  bal_taken: 'その後の取得'
 };

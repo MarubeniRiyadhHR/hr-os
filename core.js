@@ -383,31 +383,44 @@
   });
 
   HR.contractLeft = (e) => (e && e.contract_end ? diffDays(today(), e.contract_end) : null);
-  HR.leaveEntitlement = (e) => {
-    if (!e || !e.hire_date) return 21;
-    return diffDays(e.hire_date, today()) >= 365 * 5 ? 30 : 21;
-  };
-  HR.balanceInfo = (empId, year, excludeId) => {
+  // Marubeni rule: 30 days on each joining anniversary, opening balance imported on a set date
+  HR.leaveEntitlement = (e) => (e && e.leave_per_year != null ? Number(e.leave_per_year) : 30);
+  HR.balanceInfo = (empId, asOf, excludeId) => {
     const e = HR.emp(empId);
-    const y = String(year || today().slice(0, 4));
-    const ent = e && e.hire_date && e.hire_date <= `${Number(y) - 5}-12-31` ? 30 : 21;
-    const carry = (e && Number(e.annual_leave_carry)) || 0;
-    const mine = (S.data.leaves || []).filter((l) => l.employee_id === empId && HR.kindDeducts(l.kind) && l.id !== excludeId && l.start_date.slice(0, 4) === y);
-    const used = mine.filter((l) => l.status === 'approved').reduce((a, l) => a + (+l.days || 0), 0);
+    let on = String(asOf || today());
+    if (on.length === 4) on = today();
+    const od = (e && (e.leave_opening_date || e.hire_date)) || on;
+    const open = (e && Number(e.leave_opening)) || 0;
+    const per = HR.leaveEntitlement(e);
+    let credit = 0;
+    if (e && e.hire_date) {
+      const [hy, hm, hd] = e.hire_date.split('-').map(Number);
+      for (let n = 1; n <= 80; n++) {
+        const dt = new Date(hy + n, hm - 1, hd);
+        const ds = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        if (ds > on) break;
+        if (ds > od) credit += per;
+      }
+    }
+    const mine = (S.data.leaves || []).filter((l) => l.employee_id === empId && HR.kindDeducts(l.kind) && l.id !== excludeId && l.start_date >= od);
+    const appr = mine.filter((l) => l.status === 'approved');
+    const used = appr.reduce((a, l) => a + (+l.days || 0), 0);
     const pending = mine.filter((l) => l.status.startsWith('pending')).reduce((a, l) => a + (+l.days || 0), 0);
-    return { ent, carry, used, pending, available: ent + carry - used };
+    let lost = 0;
+    if (e && Number(e.carry_expire_days) > 0 && e.carry_expire_date && on >= e.carry_expire_date) {
+      const before = appr.filter((l) => l.start_date < e.carry_expire_date).reduce((a, l) => a + (+l.days || 0), 0);
+      lost = Math.max(0, Number(e.carry_expire_days) - before);
+    }
+    return { open, od, credit, lost, used, pending, ent: credit, carry: open - lost, available: open + credit - lost - used };
   };
-  HR.leaveBalance = (e) => (e ? HR.leaveEntitlement(e) + (Number(e.annual_leave_carry) || 0) - HR.leaveUsed(e.id) : 0);
+  HR.leaveBalance = (e) => (e ? HR.balanceInfo(e.id).available : 0);
+  HR.leaveUsed = (empId) => HR.balanceInfo(empId).used;
   HR.leaveDays = (kind, a, b) => {
     if (!a || !b || b < a) return 0;
     if (kind === 'business_trip' || S.cfg.leave_count === 'calendar') return HR.diffDays(a, b) + 1;
     return HR.workdays(a, b);
   };
   HR.modOn = (k) => !S.cfg.modules || S.cfg.modules[k] !== false;
-  HR.leaveUsed = (empId) => {
-    const y = today().slice(0, 4);
-    return (S.data.leaves || []).filter((l) => l.employee_id === empId && HR.kindDeducts(l.kind) && l.status === 'approved' && l.start_date.slice(0, 4) === y).reduce((a, l) => a + (+l.days || 0), 0);
-  };
 
   // ---------------------------------------------------------------- roles
   HR.can = {

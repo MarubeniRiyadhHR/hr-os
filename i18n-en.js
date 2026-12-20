@@ -209,5 +209,19 @@ window.HR_I18N.en = {
   backup_deactivate: "Switch off my backup",
   backup_on_msg: "Your backup can now approve and gets your alerts.",
   backup_off_msg: "Your backup is switched off.",
-  req_not_found: 'This request was not found. It may have been deleted.'
+  req_not_found: 'This request was not found. It may have been deleted.',
+  sec_leave: 'Annual leave',
+  lv_opening: 'Opening balance',
+  lv_opening_hint: 'Days left on the date below, after any leave already booked',
+  lv_opening_date: 'Opening balance date',
+  lv_per_year: 'Days credited each year',
+  lv_per_year_hint: 'Added on every joining anniversary',
+  lv_carry_exp: 'Carry-over days that expire',
+  lv_carry_exp_date: 'Must be used before',
+  lv_carry_exp_hint: 'Unused days of this block are lost on this date',
+  bal_title: 'Annual leave balance',
+  bal_opening: 'Opening balance ({d})',
+  bal_credited: 'New leave credited',
+  bal_lost: 'Carry-over expired',
+  bal_taken: 'Taken since then'
 };

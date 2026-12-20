@@ -75,7 +75,7 @@
             <td>${HR.who(HR.emp(r.employee_id))}</td>
             <td>${HR.kindLabel(r.kind)}${r.submitted_via === 'link' ? ' ' + HR.badge(t('via_link'), 'grey') : ''}${r.destination ? `<div class="small muted">${r.trip_scope === 'international' ? '✈ ' : ''}${esc(r.destination)}${r.per_diem ? ' . ' + HR.money(r.per_diem) : ''}</div>` : ''}${r.entered_by_hr ? `<div>${HR.badge(t('hr_entry'), 'blue')}</div>` : ''}</td>
             <td class="nowrap">${HR.fmtDate(r.start_date)}<br>${HR.fmtDate(r.end_date)}</td>
-            <td class="num">${r.days}${HR.kindDeducts(r.kind) ? `<div class="small muted nowrap">${t('after_short')}: ${r.status === 'approved' && r.balance_after != null ? r.balance_after : HR.balanceInfo(r.employee_id, r.start_date.slice(0, 4), r.id).available - r.days}</div>` : ''}</td>
+            <td class="num">${r.days}${HR.kindDeducts(r.kind) ? `<div class="small muted nowrap">${t('after_short')}: ${r.status === 'approved' && r.balance_after != null ? r.balance_after : HR.balanceInfo(r.employee_id, r.start_date, r.id).available - r.days}</div>` : ''}</td>
             <td>${chain(r)}<div style="margin-top:4px">${HR.statusBadge('ls', r.status)}</div>${HR.withWhom(r) ? `<div class="small muted" style="margin-top:4px;display:flex;align-items:center;gap:4px"><span style="display:inline-flex;width:13px;height:13px;flex:none">${ic('clock')}</span>${esc(HR.withWhom(r))}</div>` : ''}${r.status === 'rejected' && r.rejection_reason ? `<div class="small" style="color:var(--red-d);margin-top:4px;max-width:280px">${esc(r.rejection_reason)}</div>` : ''}</td>
             <td class="right">${HR.canActLeave(r) ? `<div style="display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:84px"><button class="btn sm green" data-ok="${r.id}" style="justify-content:center">${ic('check')}${t('approve')}</button><button class="btn sm" data-no="${r.id}" style="justify-content:center">${t('reject')}</button></div>` : ''}</td></tr>`).join('')
         : `<tr><td colspan="6">${HR.empty()}</td></tr>`;
@@ -168,7 +168,7 @@
         const rate = Number(f.per_diem_rate.value) || 0;
         extra = `<div class="calc-row"><span>${t('per_diem_total')}</span><b>${HR.money(rate * days)}</b></div>`;
       } else if (e && HR.kindDeducts(f.kind.value)) {
-        const bi = HR.balanceInfo(e.id, (f.start_date.value || HR.today()).slice(0, 4));
+        const bi = HR.balanceInfo(e.id, f.start_date.value || HR.today());
         const aft = bi.available - days;
         extra = `<div class="calc-row"><span>${t('balance_before')}</span><b>${bi.available}</b></div><div class="calc-row total" style="color:${aft < 0 ? 'var(--red)' : 'var(--green)'}"><span>${t('balance_after')}</span><b>${aft}</b></div>${aft < 0 ? `<div class="alert warn" style="margin:8px 0 0">${ic('alert')}<div>${t('over_balance')}</div></div>` : ''}`;
       }
@@ -212,14 +212,15 @@
 
   HR.balanceBox = (r) => {
     if (!HR.kindDeducts(r.kind)) return `<div class="alert info mt">${ic('info')}<div>${t('not_deducted')}</div></div>`;
-    const b = HR.balanceInfo(r.employee_id, r.start_date.slice(0, 4), r.id);
+    const b = HR.balanceInfo(r.employee_id, r.start_date, r.id);
     const frozen = r.status === 'approved' && r.balance_before != null;
     const before = frozen ? Number(r.balance_before) : b.available;
     const after = frozen ? Number(r.balance_after) : before - Number(r.days || 0);
-    return `<div class="card mt"><div class="card-h"><h3>${ic('calendar').replace('<svg', '<svg style="width:16px;height:16px;vertical-align:-3px"')} ${t('balance_title', { y: r.start_date.slice(0, 4) })}</h3>${frozen ? HR.badge(t('balance_frozen'), 'green') : HR.badge(t('balance_live'), 'blue')}</div><div class="card-b"><div class="calc">
-      <div class="calc-row"><span>${t('entitlement')}</span><b>${b.ent}</b></div>
-      ${b.carry ? `<div class="calc-row"><span>${t('leave_carry')}</span><b>+ ${b.carry}</b></div>` : ''}
-      <div class="calc-row"><span>${t('used_this_year')}</span><b>- ${b.used}</b></div>
+    return `<div class="card mt"><div class="card-h"><h3>${ic('calendar').replace('<svg', '<svg style="width:16px;height:16px;vertical-align:-3px"')} ${t('bal_title')}</h3>${frozen ? HR.badge(t('balance_frozen'), 'green') : HR.badge(t('balance_live'), 'blue')}</div><div class="card-b"><div class="calc">
+      <div class="calc-row"><span>${t('bal_opening', { d: HR.fmtDate(b.od) })}</span><b>${b.open}</b></div>
+      ${b.credit ? `<div class="calc-row"><span>${t('bal_credited')}</span><b>+ ${b.credit}</b></div>` : ''}
+      ${b.lost ? `<div class="calc-row"><span>${t('bal_lost')}</span><b>- ${b.lost}</b></div>` : ''}
+      <div class="calc-row"><span>${t('bal_taken')}</span><b>- ${b.used}</b></div>
       <div class="calc-row total"><span>${t('balance_before')}</span><b>${before}</b></div>
       <div class="calc-row"><span>${t('this_request')}</span><b>- ${r.days}</b></div>
       <div class="calc-row total" style="color:${after < 0 ? 'var(--red)' : 'var(--green)'}"><span>${t(r.status === 'approved' ? 'balance_after_done' : 'balance_after')}</span><b>${after}</b></div>
@@ -229,7 +230,7 @@
 
   HR.printLeaveForm = (r) => {
     const e = HR.emp(r.employee_id) || {};
-    const b = HR.balanceInfo(r.employee_id, r.start_date.slice(0, 4), r.id);
+    const b = HR.balanceInfo(r.employee_id, r.start_date, r.id);
     const frozen = r.status === 'approved' && r.balance_before != null;
     const before = frozen ? Number(r.balance_before) : b.available;
     const after = frozen ? Number(r.balance_after) : before - Number(r.days || 0);
@@ -248,9 +249,9 @@
         ${r.kind === 'business_trip' ? `<tr><th>${t('destination')}</th><td>${esc(r.destination || '')}${r.trip_scope ? ' (' + t('scope_' + r.trip_scope) + ')' : ''}</td><th>${t('per_diem_total')}</th><td>${r.per_diem ? HR.money(r.per_diem) : '-'}</td></tr><tr><th>${t('purpose')}</th><td colspan="3">${esc(r.purpose || '')}</td></tr>` : ''}
         ${r.notes ? `<tr><th>${t('notes')}</th><td colspan="3">${esc(r.notes)}</td></tr>` : ''}
       </table>
-      ${HR.kindDeducts(r.kind) ? `<h3 style="margin-top:20px">${t('balance_title', { y: r.start_date.slice(0, 4) })}</h3>
-      <table><tr><th>${t('entitlement')}</th><th>${t('leave_carry')}</th><th>${t('used_this_year')}</th><th>${t('balance_before')}</th><th>${t('this_request')}</th><th>${t('balance_after')}</th></tr>
-      <tr><td>${b.ent}</td><td>${b.carry}</td><td>${b.used}</td><td>${before}</td><td>${r.days}</td><td><b>${after}</b></td></tr></table>` : ''}
+      ${HR.kindDeducts(r.kind) ? `<h3 style="margin-top:20px">${t('bal_title')}</h3>
+      <table><tr><th>${t('bal_opening', { d: HR.fmtDate(b.od) })}</th><th>${t('bal_credited')}</th><th>${t('bal_taken')}</th><th>${t('balance_before')}</th><th>${t('this_request')}</th><th>${t('balance_after')}</th></tr>
+      <tr><td>${b.open}</td><td>${b.credit - b.lost}</td><td>${b.used}</td><td>${before}</td><td>${r.days}</td><td><b>${after}</b></td></tr></table>` : ''}
       <h3 style="margin-top:20px">${t('approval_path')}</h3>
       <table><tr><th>${t('stage')}</th><th>${t('name')}</th><th>${t('decision')}</th><th>${t('date')}</th><th>${t('reason')}</th></tr>
       ${HR.leaveSteps(r).map(stepRow).join('')}</table>

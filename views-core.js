@@ -333,7 +333,12 @@
         <div class="field"><label>${t('hire_date')}</label>${f('hire_date', 'date')}</div>
         <div class="field"><label>${t('contract_type')}</label><select class="select input" name="contract_type"><option value="fixed" ${e.contract_type === 'fixed' ? 'selected' : ''}>${t('ct_fixed')}</option><option value="indefinite" ${e.contract_type === 'indefinite' ? 'selected' : ''}>${t('ct_indefinite')}</option></select></div>
         <div class="field"><label>${t('contract_end')}</label>${f('contract_end', 'date')}<span class="hint">${t('qiwa_hint')}</span></div>
-        <div class="field"><label>${t('leave_carry')}</label>${f('annual_leave_carry', 'number', 'step="0.5"')}<span class="hint">${t('leave_carry_hint')}</span></div>
+        <h4>${t('sec_leave')}</h4>
+        <div class="field"><label>${t('lv_opening')}</label>${f('leave_opening', 'number', 'step="0.5"')}<span class="hint">${t('lv_opening_hint')}</span></div>
+        <div class="field"><label>${t('lv_opening_date')}</label>${f('leave_opening_date', 'date')}</div>
+        <div class="field"><label>${t('lv_per_year')}</label><input class="input" type="number" step="0.5" min="0" name="leave_per_year" value="${esc(e.leave_per_year == null ? 30 : e.leave_per_year)}"><span class="hint">${t('lv_per_year_hint')}</span></div>
+        <div class="field"><label>${t('lv_carry_exp')}</label>${f('carry_expire_days', 'number', 'step="0.5" min="0"')}</div>
+        <div class="field"><label>${t('lv_carry_exp_date')}</label>${f('carry_expire_date', 'date')}<span class="hint">${t('lv_carry_exp_hint')}</span></div>
         <div class="field"><label>${t('status')}</label><select class="select input" name="status">${['active', 'on_leave', 'terminated'].map((s) => `<option value="${s}" ${e.status === s ? 'selected' : ''}>${t('es_' + s)}</option>`).join('')}</select></div>
         <h4>${t('sec_salary')}</h4>
         <div class="field"><label>${t('basic_salary')}</label>${f('basic_salary', 'number', 'step="0.01" min="0"')}</div>
@@ -363,7 +368,9 @@
       const fd = new FormData(form);
       const row = {};
       for (const [k, val] of fd.entries()) row[k] = val === '' ? null : val;
-      ['basic_salary', 'housing_allowance', 'other_allowance', 'annual_leave_carry'].forEach((k) => (row[k] = Number(row[k] || 0)));
+      ['basic_salary', 'housing_allowance', 'other_allowance', 'carry_expire_days'].forEach((k) => (row[k] = Number(row[k] || 0)));
+      row.leave_per_year = row.leave_per_year == null ? 30 : Number(row.leave_per_year);
+      row.leave_opening = row.leave_opening == null ? null : Number(row.leave_opening);
       try {
         if (id) await q(HR.sb().from('employees').update(row).eq('id', id));
         else await q(HR.sb().from('employees').insert(row));
