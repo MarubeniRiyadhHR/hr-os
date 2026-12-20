@@ -24,6 +24,11 @@
 
   HR.actLeave = async (r, approve) => {
     let note = null;
+    // deciding at someone else's step: ask first
+    if (['pending_reviewer', 'pending_manager', 'pending_gm'].includes(r.status)) {
+      const who = HR.withWhom(r) || t('ls_' + r.status);
+      if (!(await HR.confirm(t(approve ? 'on_behalf_ok' : 'on_behalf_no', { who }), t(approve ? 'on_behalf_yes' : 'on_behalf_yes_rej')))) return false;
+    }
     if (!approve) {
       note = await HR.prompt(t('reject_title'), t('reject_reason_label'), { textarea: true, required: true });
       if (note === null) return false;

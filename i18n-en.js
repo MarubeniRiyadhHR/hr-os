@@ -229,5 +229,9 @@ window.HR_I18N.en = {
   rem_title: 'Reminders for waiting requests',
   rem_on: 'Send a daily reminder to whoever a request is waiting with',
   rem_days: 'Remind after (days)',
-  rem_hint: 'Sent every morning at 8:00 to HR, the reviewer or the General Manager, again every set number of days until they decide.'
+  rem_hint: 'Sent every morning at 8:00 to HR, the reviewer or the General Manager, again every set number of days until they decide.',
+  on_behalf_ok: 'This request is waiting for {who}. Are you sure you want to approve it on their behalf?',
+  on_behalf_no: 'This request is waiting for {who}. Are you sure you want to reject it on their behalf?',
+  on_behalf_yes: 'Yes, approve',
+  on_behalf_yes_rej: 'Yes, continue'
 };
