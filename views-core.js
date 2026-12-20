@@ -271,7 +271,7 @@
   };
 
   // ======================================================== EMPLOYEES
-  const EMP_FIELDS = ['emp_no', 'device_id', 'full_name_en', 'full_name_ar', 'job_title', 'department', 'nationality', 'email', 'phone', 'hire_date', 'contract_type', 'contract_end', 'basic_salary', 'housing_allowance', 'other_allowance', 'status'];
+  const EMP_FIELDS = ['emp_no', 'device_id', 'full_name_en', 'full_name_ar', 'job_title', 'department', 'nationality', 'email', 'phone', 'hire_date', 'contract_type', 'contract_end', 'leave_opening', 'leave_opening_date', 'status'];
 
   HR.views.employees = async (v) => {
     const canEdit = HR.can.hr();
@@ -283,7 +283,7 @@
             .map((e) => {
               const left = HR.contractLeft(e);
               const cb = e.contract_type === 'indefinite' ? HR.badge(t('ct_indefinite'), 'green') : e.contract_end ? HR.badge(left < 0 ? t('expired') : t('days_left', { n: left }), left < 0 ? 'red' : left <= 60 ? 'amber' : left <= 90 ? 'blue' : 'grey') : '-';
-              return `<tr class="click" data-id="${e.id}"><td>${who(e)}</td><td class="nowrap">${esc(e.emp_no || '-')}</td><td>${esc(e.department || '-')}</td><td class="nowrap">${e.contract_end ? HR.fmtDate(e.contract_end) : '-'}<div>${cb}</div></td>${HR.can.staff() ? `<td class="num">${HR.money(HR.wage(e).total)}</td>` : ''}<td>${HR.badge(t('es_' + e.status), { active: 'green', on_leave: 'blue', terminated: 'grey' }[e.status])}</td></tr>`;
+              return `<tr class="click" data-id="${e.id}"><td>${who(e)}</td><td class="nowrap">${esc(e.emp_no || '-')}</td><td>${esc(e.department || '-')}</td><td class="nowrap">${e.contract_end ? HR.fmtDate(e.contract_end) : '-'}<div>${cb}</div></td><td class="num">${HR.leaveBalance(e)}</td><td>${HR.badge(t('es_' + e.status), { active: 'green', on_leave: 'blue', terminated: 'grey' }[e.status])}</td></tr>`;
             })
             .join('')
         : `<tr><td colspan="6">${HR.empty()}</td></tr>`;
@@ -300,7 +300,7 @@
         <button class="btn" id="eexp">${ic('download')}${t('export')}</button>
         ${canEdit ? `<button class="btn primary" id="eadd">${ic('plus')}${t('add_employee')}</button>` : ''}
       </div>
-      <div class="card"><div class="table-wrap"><table class="t"><thead><tr><th>${t('employee')}</th><th>${t('emp_no')}</th><th>${t('department')}</th><th>${t('contract_end')}</th>${HR.can.staff() ? `<th class="num">${t('total_salary')}</th>` : ''}<th>${t('status')}</th></tr></thead><tbody id="etb"></tbody></table></div></div>`;
+      <div class="card"><div class="table-wrap"><table class="t"><thead><tr><th>${t('employee')}</th><th>${t('emp_no')}</th><th>${t('department')}</th><th>${t('contract_end')}</th><th class="num">${t('leave_balance')}</th><th>${t('status')}</th></tr></thead><tbody id="etb"></tbody></table></div></div>`;
     $('#eq').oninput = (e) => { filter = e.target.value.toLowerCase().trim(); draw(); };
     $('#es').onchange = (e) => { status = e.target.value; draw(); };
     $('#eexp').onclick = () => HR.downloadCSV('employees.csv', [EMP_FIELDS, ...S.emps.map((e) => EMP_FIELDS.map((f) => e[f]))]);
@@ -340,23 +340,11 @@
         <div class="field"><label>${t('lv_carry_exp')}</label>${f('carry_expire_days', 'number', 'step="0.5" min="0"')}</div>
         <div class="field"><label>${t('lv_carry_exp_date')}</label>${f('carry_expire_date', 'date')}<span class="hint">${t('lv_carry_exp_hint')}</span></div>
         <div class="field"><label>${t('status')}</label><select class="select input" name="status">${['active', 'on_leave', 'terminated'].map((s) => `<option value="${s}" ${e.status === s ? 'selected' : ''}>${t('es_' + s)}</option>`).join('')}</select></div>
-        <h4>${t('sec_salary')}</h4>
-        <div class="field"><label>${t('basic_salary')}</label>${f('basic_salary', 'number', 'step="0.01" min="0"')}</div>
-        <div class="field"><label>${t('housing_allowance')}</label>${f('housing_allowance', 'number', 'step="0.01" min="0"')}</div>
-        <div class="field"><label>${t('other_allowance')}</label>${f('other_allowance', 'number', 'step="0.01" min="0"')}</div>
-        <div class="field"><label>${t('wage_preview')}</label><div class="calc" id="wp"></div></div>
         <div class="field full"><label>${t('notes')}</label><textarea class="input" name="notes">${esc(e.notes || '')}</textarea></div>
       </form>`,
       foot: `${id ? `<button class="btn ghost" data-del style="color:var(--red)">${ic('trash')}${t('delete')}</button><div class="grow"></div>` : ''}<button class="btn" data-n>${t('cancel')}</button><button class="btn primary" data-y>${t('save')}</button>`
     });
     const form = $('#ef', m.el);
-    const wp = () => {
-      const fd = new FormData(form);
-      const w = HR.wage({ basic_salary: fd.get('basic_salary'), housing_allowance: fd.get('housing_allowance'), other_allowance: fd.get('other_allowance') });
-      $('#wp', m.el).innerHTML = `<div class="calc-row"><span>${t('total_salary')}</span><b>${HR.money(w.total)}</b></div><div class="calc-row"><span>${t('daily_wage')}</span><b>${HR.money(w.daily)}</b></div><div class="calc-row"><span>${t('hourly_wage')}</span><b>${HR.money(w.hourly)}</b></div>`;
-    };
-    form.oninput = wp;
-    wp();
     $('[data-n]', m.el).onclick = m.close;
     if (id) $('[data-del]', m.el).onclick = async () => {
       if (!(await HR.confirm(t('confirm_delete_emp'), t('delete')))) return;
@@ -368,7 +356,7 @@
       const fd = new FormData(form);
       const row = {};
       for (const [k, val] of fd.entries()) row[k] = val === '' ? null : val;
-      ['basic_salary', 'housing_allowance', 'other_allowance', 'carry_expire_days'].forEach((k) => (row[k] = Number(row[k] || 0)));
+      ['carry_expire_days'].forEach((k) => (row[k] = Number(row[k] || 0)));
       row.leave_per_year = row.leave_per_year == null ? 30 : Number(row.leave_per_year);
       row.leave_opening = row.leave_opening == null ? null : Number(row.leave_opening);
       try {
@@ -403,7 +391,7 @@
       rows = data.slice(1).map((r) => {
         const o = {};
         head.forEach((h, i) => { if (EMP_FIELDS.includes(h)) o[h] = (r[i] || '').trim() || null; });
-        ['basic_salary', 'housing_allowance', 'other_allowance'].forEach((k) => (o[k] = Number(String(o[k] || 0).replace(/,/g, '')) || 0));
+        if (o.leave_opening != null) o.leave_opening = Number(String(o.leave_opening).replace(/,/g, '')) || 0;
         if (!o.contract_type) o.contract_type = 'fixed';
         if (!o.status) o.status = 'active';
         return o;
@@ -470,14 +458,7 @@
           <div><dt>${t('device_id')}</dt><dd>${esc(e.device_id || e.emp_no || '-')}</dd></div>
           <div><dt>${t('leave_balance')}</dt><dd>${HR.leaveBalance(e)} / ${HR.leaveEntitlement(e)}</dd></div>
         </dl></div></div>
-        ${HR.can.staff() ? `<div class="card mt"><div class="card-h"><h3>${t('sec_salary')}</h3></div><div class="card-b"><div class="calc">
-          <div class="calc-row"><span>${t('basic_salary')}</span><b>${HR.money(e.basic_salary)}</b></div>
-          <div class="calc-row"><span>${t('housing_allowance')}</span><b>${HR.money(e.housing_allowance)}</b></div>
-          <div class="calc-row"><span>${t('other_allowance')}</span><b>${HR.money(e.other_allowance)}</b></div>
-          <div class="calc-row total"><span>${t('total_salary')}</span><b>${HR.money(w.total)}</b></div>
-          <div class="calc-row"><span>${t('daily_wage')}</span><b>${HR.money(w.daily)}</b></div>
-          <div class="calc-row"><span>${t('hourly_wage')}</span><b>${HR.money(w.hourly)}</b></div>
-        </div></div></div>` : ''}
+
         ${e.notes ? `<div class="card mt"><div class="card-b" style="white-space:pre-wrap">${esc(e.notes)}</div></div>` : ''}`,
       attendance: async () => {
         const c = HR.cycleOf(HR.today());
