@@ -215,7 +215,16 @@
     const N = 30;
     const days = Array.from({ length: N }, (_, i) => addDays(td, i));
     const weekend = [5, 6];
-    const inRange = away.filter((x) => x.end >= td && x.start <= days[N - 1]);
+    // back to back records of the same leave (for example one split at the balance date) show as one bar
+    const joined = [];
+    away.slice().sort((a, b) => (a.name_en + a.kind + a.status + a.start).localeCompare(b.name_en + b.kind + b.status + b.start)).forEach((x) => {
+      const p = joined[joined.length - 1];
+      if (p && p.name_en === x.name_en && p.kind === x.kind && p.status === x.status && x.start <= addDays(p.end, 1)) {
+        if (x.end > p.end) p.end = x.end;
+        p.days = Number(p.days || 0) + Number(x.days || 0);
+      } else joined.push({ ...x });
+    });
+    const inRange = joined.filter((x) => x.end >= td && x.start <= days[N - 1]);
     const people = [];
     inRange.forEach((x) => { const k = x.name_en; if (!people.find((p2) => p2.k === k)) people.push({ k, x }); });
     let gantt = '';
