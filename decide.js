@@ -40,19 +40,19 @@
     },
     ja: {
       title: '休暇・出張の承認', sub: '申請内容を確認し、承認または却下してください。',
-      hello: '{name} 様', employee: '従業員', type: '種類', dates: '期間', days: '日', destination: '行き先', notes: '従業員のメモ',
-      form: '承認済みフォーム', open_form: 'フォームを開く', no_form: '添付なし',
-      bal: '年次休暇残日数', bal_before: '現在の残日数', bal_this: '今回の申請', bal_after: '承認後',
+      hello: '{name} 様', employee: '申請者', type: '休暇の種類', dates: '期間', days: '日間', destination: '出張先', notes: '申請者のコメント',
+      form: '申請書', open_form: '申請書を開く', no_form: '添付なし',
+      bal: '年次有給休暇の残日数', bal_before: '現在の残日数', bal_this: '今回の申請', bal_after: '承認後',
       history: 'これまでの経過', submitted: '申請', approved_by: '承認', rejected_by: '却下',
-      comment: 'コメント', comment_hint: '承認時は任意、却下時は必須です。従業員と人事に表示されます。',
+      comment: 'コメント', comment_hint: '承認時は任意、却下時は必須です。申請者と人事に表示されます。',
       approve: '承認', reject: '却下', confirm_approve: 'この申請を承認しますか？', confirm_reject: 'この申請を却下しますか？',
       need_reason: '却下の理由を入力してください。', sending: '保存中...',
-      done_ok: 'ありがとうございます。申請を承認しました。', done_no: 'ありがとうございます。申請を却下しました。', done_s: '従業員と人事にメールで通知しました。このページを閉じて構いません。',
-      already: 'この申請はすでに処理済みです。', already_s: '現在の状態：{st}。対応は不要です。',
+      done_ok: 'ありがとうございます。申請を承認しました。', done_no: 'ありがとうございます。申請を却下しました。', done_s: '申請者と人事にメールで通知しました。このページは閉じていただいて構いません。',
+      already: 'この申請はすでに処理済みです。', already_s: '現在の状態：{st}。これ以上のご対応は不要です。',
       expired: 'このリンクの有効期限が切れています。', expired_s: '人事に再送を依頼してください。',
       invalid: 'このリンクは無効です。', invalid_s: '最新のメールのリンクを使用してください。',
       err: 'エラーが発生しました。もう一度お試しください。',
-      st_pending_hr: '人事確認中', st_pending_reviewer: 'レビュー中', st_pending_manager: '上司確認中', st_pending_gm: 'GM確認中', st_approved: '承認済み', st_rejected: '却下', st_cancelled: '取消'
+      st_pending_hr: '人事確認中', st_pending_reviewer: 'レビュー中', st_pending_manager: '上司確認中', st_pending_gm: 'GM確認中', st_approved: '承認済み', st_rejected: '却下', st_cancelled: '取消済み'
     }
   };
   let lang = localStorage.getItem('hr_lang') || C.DEFAULT_LANG || 'en';
