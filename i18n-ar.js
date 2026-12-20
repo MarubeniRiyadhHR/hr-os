@@ -189,5 +189,6 @@ window.HR_I18N.ar = {
   backup_activate: "تفعيل بديلي",
   backup_deactivate: "إيقاف بديلي",
   backup_on_msg: "بديلك الحين يقدر يعتمد ويوصله تنبيهاتك.",
-  backup_off_msg: "تم إيقاف بديلك."
+  backup_off_msg: "تم إيقاف بديلك.",
+  req_not_found: 'ما لقينا هذا الطلب، يمكن انحذف.'
 };

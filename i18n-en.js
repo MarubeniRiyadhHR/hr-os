@@ -208,5 +208,6 @@ window.HR_I18N.en = {
   backup_activate: "Switch on my backup",
   backup_deactivate: "Switch off my backup",
   backup_on_msg: "Your backup can now approve and gets your alerts.",
-  backup_off_msg: "Your backup is switched off."
+  backup_off_msg: "Your backup is switched off.",
+  req_not_found: 'This request was not found. It may have been deleted.'
 };

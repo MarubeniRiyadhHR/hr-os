@@ -189,5 +189,6 @@ window.HR_I18N.ja = {
   backup_activate: "代理を有効にする",
   backup_deactivate: "代理を無効にする",
   backup_on_msg: "代理が承認でき、通知も届くようになりました。",
-  backup_off_msg: "代理を無効にしました。"
+  backup_off_msg: "代理を無効にしました。",
+  req_not_found: 'この申請は見つかりません。削除された可能性があります。'
 };

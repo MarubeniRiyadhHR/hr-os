@@ -292,7 +292,7 @@
 
   HR.viewLeave = (id, after) => {
     const r = S.data.leaves.find((x) => x.id === id);
-    if (!r) return;
+    if (!r) { HR.toast(t('req_not_found'), 'err'); return; }
     const mine = r.employee_id === S.myEmp;
     const m = HR.modal({
       title: `${HR.kindLabel(r.kind)} . ${HR.empName(r.employee_id)}`,
