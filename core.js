@@ -392,26 +392,32 @@
     const od = (e && (e.leave_opening_date || e.hire_date)) || on;
     const open = (e && Number(e.leave_opening)) || 0;
     const per = HR.leaveEntitlement(e);
-    let credit = 0;
+    const iso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    const plus3m = (ds) => { const [y, m, d] = ds.split('-').map(Number); const last = new Date(y, m + 3, 0).getDate(); return iso(new Date(y, m + 2, Math.min(d, last))); };
+    const mine = (S.data.leaves || []).filter((l) => l.employee_id === empId && HR.kindDeducts(l.kind) && l.id !== excludeId && l.start_date >= od);
+    const appr = mine.filter((l) => l.status === 'approved');
+    const usedIn = (a, b) => appr.filter((l) => l.start_date >= a && l.start_date < b).reduce((x, l) => x + (+l.days || 0), 0);
+    let credit = 0, lost = 0;
+    let blk = e && Number(e.carry_expire_days) > 0 && e.carry_expire_date ? { amt: Number(e.carry_expire_days), dl: e.carry_expire_date, st: od } : null;
+    const close = () => { lost += Math.max(0, blk.amt - usedIn(blk.st, blk.dl)); blk = null; };
     if (e && e.hire_date) {
       const [hy, hm, hd] = e.hire_date.split('-').map(Number);
       for (let n = 1; n <= 80; n++) {
-        const dt = new Date(hy + n, hm - 1, hd);
-        const ds = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-        if (ds > on) break;
-        if (ds > od) credit += per;
+        const a = iso(new Date(hy + n, hm - 1, hd));
+        if (blk && blk.dl <= (a < on ? a : on) && blk.dl > od) close();
+        if (a > on) break;
+        if (a > od) {
+          const before = open + credit - lost - usedIn(od, a);
+          if (before > 0) blk = { amt: before, dl: plus3m(a), st: a };
+          credit += per;
+        }
       }
     }
-    const mine = (S.data.leaves || []).filter((l) => l.employee_id === empId && HR.kindDeducts(l.kind) && l.id !== excludeId && l.start_date >= od);
-    const appr = mine.filter((l) => l.status === 'approved');
-    const used = appr.reduce((a, l) => a + (+l.days || 0), 0);
-    const pending = mine.filter((l) => l.status.startsWith('pending')).reduce((a, l) => a + (+l.days || 0), 0);
-    let lost = 0;
-    if (e && Number(e.carry_expire_days) > 0 && e.carry_expire_date && on >= e.carry_expire_date) {
-      const before = appr.filter((l) => l.start_date < e.carry_expire_date).reduce((a, l) => a + (+l.days || 0), 0);
-      lost = Math.max(0, Number(e.carry_expire_days) - before);
-    }
-    return { open, od, credit, lost, used, pending, ent: credit, carry: open - lost, available: open + credit - lost - used };
+    if (blk && blk.dl <= on) close();
+    const used = appr.reduce((x, l) => x + (+l.days || 0), 0);
+    const pending = mine.filter((l) => l.status.startsWith('pending')).reduce((x, l) => x + (+l.days || 0), 0);
+    const carryLeft = blk ? Math.max(0, blk.amt - usedIn(blk.st, blk.dl)) : 0;
+    return { open, od, credit, lost, used, pending, ent: credit, carry: open - lost, carryLeft, carryDeadline: carryLeft ? blk.dl : null, available: open + credit - lost - used };
   };
   HR.leaveBalance = (e) => (e ? HR.balanceInfo(e.id).available : 0);
   HR.leaveUsed = (empId) => HR.balanceInfo(empId).used;

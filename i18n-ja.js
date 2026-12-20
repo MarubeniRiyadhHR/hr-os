@@ -197,12 +197,13 @@ window.HR_I18N.ja = {
   lv_opening_date: '期首残の基準日',
   lv_per_year: '毎年の付与日数',
   lv_per_year_hint: '入社記念日ごとに付与',
-  lv_carry_exp: '失効する繰越日数',
+  lv_carry_exp: '繰越日数（前の休暇年度から）',
   lv_carry_exp_date: '使用期限',
-  lv_carry_exp_hint: 'この日までに使わなかった分は失効します',
+  lv_carry_exp_hint: '休暇年度開始から3か月間使用可能、その後失効。翌年以降は自動計算。',
   bal_title: '年次休暇残高',
   bal_opening: '期首残（{d}）',
   bal_credited: '新規付与',
   bal_lost: '繰越失効',
-  bal_taken: 'その後の取得'
+  bal_taken: 'その後の取得',
+  bal_carry_left: '繰越 {n} 日は {d} までに使用'
 };

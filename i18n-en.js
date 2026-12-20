@@ -216,12 +216,13 @@ window.HR_I18N.en = {
   lv_opening_date: 'Opening balance date',
   lv_per_year: 'Days credited each year',
   lv_per_year_hint: 'Added on every joining anniversary',
-  lv_carry_exp: 'Carry-over days that expire',
+  lv_carry_exp: 'Carried-over days (from the last leave year)',
   lv_carry_exp_date: 'Must be used before',
-  lv_carry_exp_hint: 'Unused days of this block are lost on this date',
+  lv_carry_exp_hint: 'Usable for 3 months after the leave year starts, then lost. New years are handled automatically.',
   bal_title: 'Annual leave balance',
   bal_opening: 'Opening balance ({d})',
   bal_credited: 'New leave credited',
   bal_lost: 'Carry-over expired',
-  bal_taken: 'Taken since then'
+  bal_taken: 'Taken since then',
+  bal_carry_left: '{n} carried-over days must be used before {d}'
 };

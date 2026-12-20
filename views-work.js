@@ -220,6 +220,7 @@
       <div class="calc-row"><span>${t('bal_opening', { d: HR.fmtDate(b.od) })}</span><b>${b.open}</b></div>
       ${b.credit ? `<div class="calc-row"><span>${t('bal_credited')}</span><b>+ ${b.credit}</b></div>` : ''}
       ${b.lost ? `<div class="calc-row"><span>${t('bal_lost')}</span><b>- ${b.lost}</b></div>` : ''}
+      ${b.carryLeft ? `<div class="calc-row small" style="color:var(--amber,#B86E00)"><span>${t('bal_carry_left', { n: b.carryLeft, d: HR.fmtDate(b.carryDeadline) })}</span><span></span></div>` : ''}
       <div class="calc-row"><span>${t('bal_taken')}</span><b>- ${b.used}</b></div>
       <div class="calc-row total"><span>${t('balance_before')}</span><b>${before}</b></div>
       <div class="calc-row"><span>${t('this_request')}</span><b>- ${r.days}</b></div>
