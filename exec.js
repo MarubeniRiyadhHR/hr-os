@@ -142,7 +142,7 @@
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
     document.title = `${t('title')} | Marubeni`;
   };
-  const langSel = () => `<div class="lang-sel">${['en', 'ar', 'ja'].map((l) => `<button data-lang="${l}" class="${lang === l ? 'on' : ''}">${{ en: 'EN', ar: 'ع', ja: '日本' }[l]}</button>`).join('')}</div>`;
+  const langSel = () => `<div class="lang-sel">${['en', 'ja', 'ar'].map((l) => `<button data-lang="${l}" class="${lang === l ? 'on' : ''}">${{ en: 'EN', ja: '日本語', ar: 'عربي' }[l]}</button>`).join('')}</div>`;
   const bindLang = (redraw) => $$('[data-lang]').forEach((b) => (b.onclick = () => { setLang(b.dataset.lang); redraw(); }));
   const credit = () => { const c = C.CREDIT || ''; return typeof c === 'string' ? c : c[lang] || c.en || ''; };
   const name = (x) => (lang === 'ar' && x.name_ar ? x.name_ar : x.name_en);

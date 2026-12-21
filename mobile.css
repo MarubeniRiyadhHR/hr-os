@@ -2,6 +2,10 @@
    Developed by Khadijah Kinanah */
 
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* safety sizes so logos and icons never blow up */
+.r-head img{height:24px;width:auto}
+.r-icon svg{width:24px;height:24px}
+.r-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 @media (max-width:860px){img,canvas{max-width:100%}}
 
 @media (max-width:860px){
@@ -36,14 +40,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
   /* ---------- HR OS top bar ---------- */
   .top{height:58px;gap:6px;padding:0 10px}
-  .top h1{font-size:15px;flex:1;min-width:0}
+  .top h1{font-size:14.5px;flex:1;min-width:0;white-space:normal;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .top .icon-btn{width:36px;height:36px}
-  .lang-sel{position:relative;overflow:visible}
-  .lang-sel button:not(.on){display:none}
-  .lang-sel.open{flex-direction:column;position:relative;z-index:60}
-  .lang-sel.open button{display:block}
-  .lang-sel.open{box-shadow:0 10px 30px rgba(0,0,0,.15);background:#fff;border-radius:10px}
-  .lang-sel button{padding:7px 10px;min-width:38px}
+  .lang-sel{flex:none}
+  .lang-sel button{padding:6px 7px;font-size:12.5px;white-space:nowrap}
 
   /* page body */
   #view{padding:14px 12px 60px!important}
@@ -119,4 +119,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   table.t.mcards tr{margin:8px 6px;padding:4px 12px}
   .r-seg button,.x-seg button{font-size:12.5px}
   .x-kpis{grid-template-columns:1fr 1fr}
+}
+
+/* small phones: keep the top bar on one tidy line with all three languages visible */
+@media (max-width:430px){
+  .top{gap:4px!important;padding:0 8px!important}
+  .top .icon-btn,.top .burger{width:32px!important;height:32px!important}
+  .top .btn.sm{width:32px;height:32px;min-height:32px;padding:0;justify-content:center}
+  .user-chip .avatar{width:30px;height:30px}
+  .lang-sel button{padding:5px 6px!important;font-size:12px}
+  .top h1{font-size:13.5px!important}
+  .r-head img{height:20px!important;max-width:46%;object-fit:contain;object-position:left center}
+  html[dir="rtl"] .r-head img{object-position:right center}
 }

@@ -82,7 +82,7 @@
     document.body.className = 'r-body';
     document.body.innerHTML = `
       <div class="r-wrap">
-        <div class="r-head"><img src="marubeni-logo.png" alt="Marubeni"><div class="lang-sel">${['en', 'ar', 'ja'].map((l) => `<button data-lang="${l}" class="${lang === l ? 'on' : ''}">${{ en: 'EN', ar: 'ع', ja: '日本' }[l]}</button>`).join('')}</div></div>
+        <div class="r-head"><img src="marubeni-logo.png" alt="Marubeni"><div class="lang-sel">${['en', 'ja', 'ar'].map((l) => `<button data-lang="${l}" class="${lang === l ? 'on' : ''}">${{ en: 'EN', ja: '日本語', ar: 'عربي' }[l]}</button>`).join('')}</div></div>
         <div class="r-card">${inner}</div>
         <div class="x-foot">${esc(credit())}</div>
       </div>`;

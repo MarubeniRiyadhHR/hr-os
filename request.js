@@ -90,7 +90,7 @@
     document.body.className = 'r-body';
     document.body.innerHTML = `
       <div class="r-wrap">
-        <div class="r-head"><img src="marubeni-logo.png" alt="Marubeni"><div class="lang-sel">${['en', 'ar', 'ja'].map((l) => `<button data-lang="${l}" class="${lang === l ? 'on' : ''}">${{ en: 'EN', ar: 'ع', ja: '日本' }[l]}</button>`).join('')}</div></div>
+        <div class="r-head"><img src="marubeni-logo.png" alt="Marubeni"><div class="lang-sel">${['en', 'ja', 'ar'].map((l) => `<button data-lang="${l}" class="${lang === l ? 'on' : ''}">${{ en: 'EN', ja: '日本語', ar: 'عربي' }[l]}</button>`).join('')}</div></div>
         <div class="r-card">
           <div class="r-icon">${ic.cal}</div>
           <h1>${t('title')}</h1><p class="muted">${t('sub')}</p>
@@ -116,18 +116,13 @@
     if (!pickKind) return;
     const nm = (x) => (lang === 'ar' && x.name_ar ? x.name_ar : x.name_en);
     const step2 = () => `<h3 class="r-q">${t('q_name')}</h3>
-      <input class="input" id="nsearch" placeholder="${t('search_name')}" autocomplete="off">
-      <select class="select input mt" id="nsel" size="6" style="height:auto;min-height:0">${(emps || []).map((x) => `<option value="${x.id}" ${x.id === pickEmp ? 'selected' : ''}>${esc(nm(x))}</option>`).join('')}</select>
+      <select class="select input r-name" id="nsel"><option value="">${t('q_name')}</option>${(emps || []).slice().sort((a, b) => nm(a).localeCompare(nm(b))).map((x) => `<option value="${x.id}" ${x.id === pickEmp ? 'selected' : ''}>${esc(nm(x))}</option>`).join('')}</select>
       <div id="r3"></div>`;
     const box = $('#r2');
     const draw2 = () => {
       box.innerHTML = step2();
       const sel = $('#nsel');
-      $('#nsearch').oninput = (e) => {
-        const q = e.target.value.toLowerCase();
-        sel.innerHTML = (emps || []).filter((x) => (x.name_en + ' ' + (x.name_ar || '')).toLowerCase().includes(q)).map((x) => `<option value="${x.id}" ${x.id === pickEmp ? 'selected' : ''}>${esc(nm(x))}</option>`).join('');
-      };
-      sel.onchange = () => { pickEmp = sel.value; $$('.r-stepper span')[1].className = 'done'; $$('.r-stepper span')[2].className = 'now'; draw3(); };
+      sel.onchange = () => { if (!sel.value) return; pickEmp = sel.value; $$('.r-stepper span')[1].className = 'done'; $$('.r-stepper span')[2].className = 'now'; draw3(); };
       if (pickEmp) draw3();
     };
     const draw3 = () => {

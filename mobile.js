@@ -1,8 +1,6 @@
-/* Mobile layer: turns wide tables into cards and folds the language switch.
+/* Mobile layer: turns wide tables into cards.
    Developed by Khadijah Kinanah */
 (function () {
-  var NARROW = '(max-width:860px)';
-  function narrow() { return window.matchMedia(NARROW).matches; }
 
   // keep everything in one cell on the value side, so text and badges stack neatly
   function wrapCell(td) {
@@ -55,21 +53,6 @@
     });
   }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(scan); } }
-
-  // language switch: on phones show only the current language, tap to open
-  document.addEventListener('click', function (e) {
-    var open = document.querySelectorAll('.lang-sel.open');
-    var sel = e.target.closest && e.target.closest('.lang-sel');
-    Array.prototype.forEach.call(open, function (s) { if (s !== sel) s.classList.remove('open'); });
-    if (!sel || !narrow()) return;
-    if (!sel.classList.contains('open')) {
-      e.preventDefault();
-      e.stopPropagation();
-      sel.classList.add('open');
-    } else {
-      sel.classList.remove('open');
-    }
-  }, true);
 
   function start() {
     scan();

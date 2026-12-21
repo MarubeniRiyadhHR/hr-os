@@ -551,7 +551,7 @@
     document.title = `${C.APP_NAME || 'HR OS'} | Marubeni`;
   };
   const langSwitch = (cls) =>
-    `<div class="${cls}">${['en', 'ar', 'ja'].map((l) => `<button data-lang="${l}" class="${S.lang === l ? 'on' : ''}">${{ en: 'EN', ar: 'ع', ja: '日本' }[l]}</button>`).join('')}</div>`;
+    `<div class="${cls}">${['en', 'ja', 'ar'].map((l) => `<button data-lang="${l}" class="${S.lang === l ? 'on' : ''}">${{ en: 'EN', ja: '日本語', ar: 'عربي' }[l]}</button>`).join('')}</div>`;
 
   // ---------------------------------------------------------------- login
   function renderLogin(msg) {
