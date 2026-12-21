@@ -91,8 +91,8 @@
           <tr><td class="lb" colspan="2">ADVANCE BY COMPANY（前金）</td><td class="r">${mny(M.advTotal)}</td><td colspan="2"></td></tr>
         </table>
         <table class="f">
-          <tr><td class="lb" rowspan="2" style="width:14%">ACCOUNT\n（費用負担）</td><td style="width:26%">OWN A/C（RYD）</td><td class="c">RYD</td><td class="c">${tp.account === 'transfer' ? '0%' : '100%'}</td></tr>
-          <tr><td>TRANSFER (SEC. CODE)</td><td class="c">${tp.account === 'transfer' ? esc(tp.sec || '') : ''}</td><td class="c">${tp.account === 'transfer' ? '100%' : '0%'}</td></tr>
+          <tr><td class="lb" rowspan="2" style="width:14%">ACCOUNT\n（費用負担）</td><td style="width:26%">OWN A/C（RYD）</td><td class="c">RYD</td><td class="c">${tp.account === 'transfer' ? '0%' : '100%'}</td><td class="c">XXXXXXX</td><td class="c">0%</td></tr>
+          <tr><td>TRANSFER (SEC. CODE)</td><td class="c">${tp.account === 'transfer' ? esc(tp.sec || '') : ''}</td><td class="c">${tp.account === 'transfer' ? '100%' : '0%'}</td><td class="c">XXXXXXX</td><td class="c">0%</td></tr>
         </table>
         <table class="f">
           <tr><td class="lb" rowspan="6" style="width:14%">PAYMENT\n（支払）</td><th style="width:26%"></th><th>TO（宛先）</th><th>AMOUNT（金額）</th><th>REMARKS（注記）</th></tr>
@@ -158,8 +158,8 @@
         ${hotels.map((h) => `<tr>${h ? `<td class="c">${dmy(h.cin) || '-'}</td><td class="c">${dmy(h.cout) || '-'}</td><td>${dash(h.name)}</td><td class="c">${dash(h.tel)}</td>` : '<td class="c">-</td>'.repeat(4)}</tr>`).join('')}
       </table>
       <table class="f">
-        <tr><td class="lb" rowspan="2" style="width:14%">ACCOUNT\n（費用負担）</td><td style="width:26%">OWN A/C（RYD）</td><td class="c" style="width:14%">RYD</td><td class="c" style="width:10%">${tp.account === 'transfer' ? '0%' : '100%'}</td><td></td></tr>
-        <tr><td>TRANSFER (SEC. CODE)</td><td class="c">${tp.account === 'transfer' ? esc(tp.sec || '') : ''}</td><td class="c">${tp.account === 'transfer' ? '100%' : '0%'}</td><td></td></tr>
+        <tr><td class="lb" rowspan="2" style="width:14%">ACCOUNT\n（費用負担）</td><td style="width:26%">OWN A/C（RYD）</td><td class="c" style="width:14%">RYD</td><td class="c" style="width:10%">${tp.account === 'transfer' ? '0%' : '100%'}</td><td class="c" style="width:16%">XXXXXXX</td><td class="c" style="width:10%">0%</td></tr>
+        <tr><td>TRANSFER (SEC. CODE)</td><td class="c">${tp.account === 'transfer' ? esc(tp.sec || '') : ''}</td><td class="c">${tp.account === 'transfer' ? '100%' : '0%'}</td><td class="c">XXXXXXX</td><td class="c">0%</td></tr>
       </table>
       <table class="f">
         <tr><td class="lb" style="width:14%">REMARKS\n（補足説明）</td><td style="height:56px;vertical-align:top">EXP. RYD Branch${r.notes ? `<br>${esc(r.notes)}` : ''}${r.tracking_code ? `<br><span style="color:#777">Ref: ${esc(String(r.tracking_code).toUpperCase())}</span>` : ''}</td></tr>
