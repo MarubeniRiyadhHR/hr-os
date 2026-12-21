@@ -18,6 +18,9 @@
     ot_p_cycle: 'Pay cycle', ot_p_week: 'Week', ot_p_custom: 'From - To', ot_week_of: 'Week of', ot_print: 'Print', ot_pdf: 'Download PDF', ot_dup: 'Duplicate', ot_dups: '{n} duplicate(s)',
     ot_dup_note: 'Rows marked Duplicate are exact copies of an earlier entry (same driver, day, times and destination). They are not counted twice in the hours.',
     ot_s_cycle: 'Pay cycle starts on day', ot_s_cycle_n: 'Example: 16 means from the 16th of each month to the 15th of the next.', ot_report: 'Overtime Report', ot_period: 'Period', ot_generated: 'Generated', ot_k_dups: 'Duplicates',
+    ql_btn: 'Links', ql_title: 'Links to share', ql_hint: 'Copy a link and send it on WhatsApp or email.', ql_req: 'Employees: leave, business trip and carry-over requests', ql_req_d: 'Employees pick their name and submit a leave, business trip or carry-over request. No account needed.',
+    ql_ot: 'Drivers: overtime record', ql_ot_d: 'Drivers sign in with their name and password and log their trips.', ql_copy: 'Copy link', ql_open: 'Open', ql_wa: 'Copy WhatsApp message',
+    ql_msg_req: 'Hello, this is the link for leave, business trip and carry-over requests: {link}', ql_msg_ot: 'Hello, this is the overtime record link: {link}\nSign in with your name and your password.',
     ot_other: 'Other', ot_acc: 'Drivers sign-in', ot_acc_n: 'Each driver signs in with his name and a password. Create a temporary password, send it to him, and he chooses his own on first sign in.',
     ot_st_none: 'No password', ot_st_wait: 'Waiting for first sign in', ot_st_on: 'Active', ot_st_lock: 'Locked for 15 min', ot_last: 'Last sign in', ot_dev: '{n} device(s)',
     ot_mk: 'Create password', ot_reset: 'Reset password', ot_kick: 'Sign out all devices', ot_kick_q: 'Sign {name} out of all phones?', ot_reset_q: 'Create a new temporary password for {name}? His old password and phones will stop working.',
@@ -38,6 +41,9 @@
     ot_p_cycle: 'دورة الرواتب', ot_p_week: 'أسبوع', ot_p_custom: 'من - إلى', ot_week_of: 'أسبوع يوم', ot_print: 'طباعة', ot_pdf: 'تحميل PDF', ot_dup: 'مكرر', ot_dups: '{n} مكرر',
     ot_dup_note: 'السطور اللي عليها "مكرر" نسخة مطابقة لإدخال سابق (نفس السائق واليوم والأوقات والوجهة). وما تنحسب ساعاتها مرتين.',
     ot_s_cycle: 'دورة الرواتب تبدأ يوم', ot_s_cycle_n: 'مثال: 16 يعني من يوم 16 في كل شهر إلى يوم 15 من الشهر اللي بعده.', ot_report: 'تقرير العمل الإضافي', ot_period: 'الفترة', ot_generated: 'تاريخ الإصدار', ot_k_dups: 'مكرر',
+    ql_btn: 'الروابط', ql_title: 'روابط للمشاركة', ql_hint: 'انسخ الرابط وأرسله بالواتساب أو الإيميل.', ql_req: 'الموظفين: طلبات الإجازة والانتداب والترحيل', ql_req_d: 'الموظف يختار اسمه ويقدم طلب إجازة أو انتداب أو ترحيل إجازة، بدون حساب.',
+    ql_ot: 'السائقين: سجل العمل الإضافي', ql_ot_d: 'السائق يدخل باسمه وكلمة المرور ويسجل مشاويره.', ql_copy: 'نسخ الرابط', ql_open: 'فتح', ql_wa: 'نسخ رسالة الواتساب',
+    ql_msg_req: 'هلا، هذا رابط طلبات الإجازة والانتداب وترحيل الإجازة: {link}', ql_msg_ot: 'هلا، هذا رابط سجل العمل الإضافي: {link}\nادخل باسمك وكلمة المرور حقتك.',
     ot_other: 'أخرى', ot_acc: 'دخول السائقين', ot_acc_n: 'كل سائق يدخل باسمه وكلمة مرور. سوّي له كلمة مرور مؤقتة وأرسلها له، وأول ما يدخل يختار كلمة المرور حقته.',
     ot_st_none: 'ما عنده كلمة مرور', ot_st_wait: 'بانتظار أول دخول', ot_st_on: 'مفعّل', ot_st_lock: 'مقفل 15 دقيقة', ot_last: 'آخر دخول', ot_dev: '{n} جهاز',
     ot_mk: 'إنشاء كلمة مرور', ot_reset: 'إعادة تعيين', ot_kick: 'تسجيل خروج من كل الأجهزة', ot_kick_q: 'تسجل خروج {name} من كل الجوالات؟', ot_reset_q: 'تسوي كلمة مرور مؤقتة جديدة لـ {name}؟ كلمة المرور القديمة والجوالات اللي داخل منها بتوقف.',
@@ -58,6 +64,9 @@
     ot_p_cycle: '給与期間', ot_p_week: '週', ot_p_custom: '期間指定', ot_week_of: '週（日付）', ot_print: '印刷', ot_pdf: 'PDFをダウンロード', ot_dup: '重複', ot_dups: '重複{n}件',
     ot_dup_note: '「重複」は以前の記録と完全に同じ内容（同じドライバー・日付・時刻・行き先）です。時間は二重に計算されません。',
     ot_s_cycle: '給与期間の開始日', ot_s_cycle_n: '例：16は毎月16日から翌月15日まで。', ot_report: '残業レポート', ot_period: '期間', ot_generated: '作成日', ot_k_dups: '重複',
+    ql_btn: 'リンク', ql_title: '共有用リンク', ql_hint: 'リンクをコピーしてWhatsAppやメールで送ってください。', ql_req: '社員：休暇・出張・繰越の申請', ql_req_d: '社員が名前を選んで休暇・出張・繰越を申請します。アカウント不要。',
+    ql_ot: 'ドライバー：残業記録', ql_ot_d: 'ドライバーが名前とパスワードでサインインして運転を記録します。', ql_copy: 'リンクをコピー', ql_open: '開く', ql_wa: 'WhatsAppメッセージをコピー',
+    ql_msg_req: '休暇・出張・繰越の申請リンクです：{link}', ql_msg_ot: '残業記録のリンクです：{link}\n名前とパスワードでサインインしてください。',
     ot_other: 'その他', ot_acc: 'ドライバーのサインイン', ot_acc_n: '各ドライバーは名前とパスワードでサインインします。仮パスワードを作成して送ると、初回サインイン時に本人が自分のパスワードを決めます。',
     ot_st_none: 'パスワード未設定', ot_st_wait: '初回サインイン待ち', ot_st_on: '有効', ot_st_lock: '15分ロック中', ot_last: '最終サインイン', ot_dev: '{n}台',
     ot_mk: 'パスワード作成', ot_reset: 'リセット', ot_kick: '全端末からサインアウト', ot_kick_q: '{name}さんを全端末からサインアウトしますか？', ot_reset_q: '{name}さんの仮パスワードを新しく作成しますか？以前のパスワードと端末は使えなくなります。',
@@ -132,6 +141,43 @@
     return dup;
   };
   const rangeLabel = (a, b) => `${HR.fmtDate(a, { day: 'numeric', month: 'short' })} - ${HR.fmtDate(b, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+
+  // ---------------------------------------------------------------- quick links (top bar, HR only)
+  HR.openLinks = () => {
+    const base = location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '');
+    const items = [
+      { k: 'req', icon: 'calendar', link: base + 'request.html' },
+      ...(HR.modOn('overtime') ? [{ k: 'ot', icon: 'clock', link: base + 'overtime.html' }] : [])
+    ];
+    const m = HR.modal({
+      title: t('ql_title'),
+      body: `<p class="muted" style="margin-top:0">${t('ql_hint')}</p>${items.map((x) => `<div class="card" style="margin-bottom:12px;box-shadow:none"><div class="card-b">
+        <div class="flex" style="align-items:flex-start;flex-wrap:nowrap;gap:12px"><div class="kpi red" style="padding:0;flex:none;overflow:visible"><div class="ic" style="position:static">${ic(x.icon)}</div></div>
+        <div style="min-width:0;flex:1"><b style="display:block;line-height:1.45">${t('ql_' + x.k)}</b><span class="small muted" style="line-height:1.5">${t('ql_' + x.k + '_d')}</span></div></div>
+        <input class="input mt" value="${esc(x.link)}" readonly dir="ltr" style="margin-top:12px" data-sel>
+        <div class="flex" style="margin-top:10px"><button class="btn sm primary" data-cp="${esc(x.link)}">${ic('link')}${t('ql_copy')}</button><button class="btn sm" data-wa="${x.k}" data-l="${esc(x.link)}">${ic('chat')}${t('ql_wa')}</button><a class="btn sm ghost" style="text-decoration:none" href="${esc(x.link)}" target="_blank" rel="noopener">${ic('eye')}${t('ql_open')}</a></div>
+      </div></div>`).join('')}`,
+      foot: `<button class="btn" data-n>${t('close')}</button>`
+    });
+    $('[data-n]', m.el).onclick = m.close;
+    const copy = async (txt) => { try { await navigator.clipboard.writeText(txt); HR.toast(t('copied'), 'ok'); } catch (e) { /* ignore */ } };
+    $$('[data-sel]', m.el).forEach((i) => (i.onclick = () => i.select()));
+    $$('[data-cp]', m.el).forEach((b) => (b.onclick = () => copy(b.dataset.cp)));
+    $$('[data-wa]', m.el).forEach((b) => (b.onclick = () => copy(t('ql_msg_' + b.dataset.wa, { link: b.dataset.l }))));
+  };
+  const mountLinks = () => {
+    const bell = document.getElementById('bell');
+    if (!bell || document.getElementById('qlinks') || !HR.can || !HR.can.hr()) return;
+    const b = document.createElement('button');
+    b.id = 'qlinks';
+    b.className = 'btn sm';
+    b.title = t('ql_title');
+    b.innerHTML = `${ic('link')}<span>${esc(t('ql_btn'))}</span>`;
+    b.onclick = (e) => { e.stopPropagation(); HR.openLinks(); };
+    bell.parentNode.insertBefore(b, bell);
+    if (!document.getElementById('qlstyle')) { const st = document.createElement('style'); st.id = 'qlstyle'; st.textContent = '@media(max-width:700px){#qlinks span{display:none}#qlinks{padding:5px 8px}}'; document.head.appendChild(st); }
+  };
+  new MutationObserver(mountLinks).observe(document.documentElement, { childList: true, subtree: true });
 
   // ---------------------------------------------------------------- view
   HR.views.overtime = async (v) => {
