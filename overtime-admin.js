@@ -17,7 +17,12 @@
     ot_rule: 'Working days: overtime ×{lo}, night hours ({ns} to {ne}) ×{hi}. Weekend: ×{hi}.', ot_h: 'h',
     ot_p_cycle: 'Pay cycle', ot_p_week: 'Week', ot_p_custom: 'From - To', ot_week_of: 'Week of', ot_print: 'Print', ot_pdf: 'Download PDF', ot_dup: 'Duplicate', ot_dups: '{n} duplicate(s)',
     ot_dup_note: 'Rows marked Duplicate are exact copies of an earlier entry (same driver, day, times and destination). They are not counted twice in the hours.',
-    ot_s_cycle: 'Pay cycle starts on day', ot_s_cycle_n: 'Example: 16 means from the 16th of each month to the 15th of the next.', ot_report: 'Overtime Report', ot_period: 'Period', ot_generated: 'Generated', ot_k_dups: 'Duplicates'
+    ot_s_cycle: 'Pay cycle starts on day', ot_s_cycle_n: 'Example: 16 means from the 16th of each month to the 15th of the next.', ot_report: 'Overtime Report', ot_period: 'Period', ot_generated: 'Generated', ot_k_dups: 'Duplicates',
+    ot_other: 'Other', ot_acc: 'Drivers sign-in', ot_acc_n: 'Each driver signs in with his name and a password. Create a temporary password, send it to him, and he chooses his own on first sign in.',
+    ot_st_none: 'No password', ot_st_wait: 'Waiting for first sign in', ot_st_on: 'Active', ot_st_lock: 'Locked for 15 min', ot_last: 'Last sign in', ot_dev: '{n} device(s)',
+    ot_mk: 'Create password', ot_reset: 'Reset password', ot_kick: 'Sign out all devices', ot_kick_q: 'Sign {name} out of all phones?', ot_reset_q: 'Create a new temporary password for {name}? His old password and phones will stop working.',
+    ot_tmp_t: 'Temporary password for {name}', ot_tmp_n: 'Send this to the driver. He uses it once, then chooses his own password. It is shown only now.', ot_copy_msg: 'Copy WhatsApp message',
+    ot_msg: 'Hello {name}, this is your overtime record link: {link}\nYour name: {name}\nTemporary password: {pw}\nOn first sign in you will choose your own password.'
   });
   Object.assign(L.ar = L.ar || {}, {
     nav_overtime: 'العمل الإضافي', mod_overtime: 'السائقين يسجلون مشاويرهم من الجوال، مع ملخص شهري للإضافي والمعاملات.',
@@ -32,7 +37,12 @@
     ot_rule: 'أيام العمل: الإضافي ×{lo}، والساعات الليلية ({ns} إلى {ne}) ×{hi}. الويكند: ×{hi}.', ot_h: 'س',
     ot_p_cycle: 'دورة الرواتب', ot_p_week: 'أسبوع', ot_p_custom: 'من - إلى', ot_week_of: 'أسبوع يوم', ot_print: 'طباعة', ot_pdf: 'تحميل PDF', ot_dup: 'مكرر', ot_dups: '{n} مكرر',
     ot_dup_note: 'السطور اللي عليها "مكرر" نسخة مطابقة لإدخال سابق (نفس السائق واليوم والأوقات والوجهة). وما تنحسب ساعاتها مرتين.',
-    ot_s_cycle: 'دورة الرواتب تبدأ يوم', ot_s_cycle_n: 'مثال: 16 يعني من يوم 16 في كل شهر إلى يوم 15 من الشهر اللي بعده.', ot_report: 'تقرير العمل الإضافي', ot_period: 'الفترة', ot_generated: 'تاريخ الإصدار', ot_k_dups: 'مكرر'
+    ot_s_cycle: 'دورة الرواتب تبدأ يوم', ot_s_cycle_n: 'مثال: 16 يعني من يوم 16 في كل شهر إلى يوم 15 من الشهر اللي بعده.', ot_report: 'تقرير العمل الإضافي', ot_period: 'الفترة', ot_generated: 'تاريخ الإصدار', ot_k_dups: 'مكرر',
+    ot_other: 'أخرى', ot_acc: 'دخول السائقين', ot_acc_n: 'كل سائق يدخل باسمه وكلمة مرور. سوّي له كلمة مرور مؤقتة وأرسلها له، وأول ما يدخل يختار كلمة المرور حقته.',
+    ot_st_none: 'ما عنده كلمة مرور', ot_st_wait: 'بانتظار أول دخول', ot_st_on: 'مفعّل', ot_st_lock: 'مقفل 15 دقيقة', ot_last: 'آخر دخول', ot_dev: '{n} جهاز',
+    ot_mk: 'إنشاء كلمة مرور', ot_reset: 'إعادة تعيين', ot_kick: 'تسجيل خروج من كل الأجهزة', ot_kick_q: 'تسجل خروج {name} من كل الجوالات؟', ot_reset_q: 'تسوي كلمة مرور مؤقتة جديدة لـ {name}؟ كلمة المرور القديمة والجوالات اللي داخل منها بتوقف.',
+    ot_tmp_t: 'كلمة المرور المؤقتة لـ {name}', ot_tmp_n: 'أرسلها للسائق. يستخدمها مرة وحدة وبعدها يختار كلمة المرور حقته. ما تطلع إلا الحين.', ot_copy_msg: 'نسخ رسالة الواتساب',
+    ot_msg: 'هلا {name}، هذا رابط سجل العمل الإضافي: {link}\nاسمك: {name}\nكلمة المرور المؤقتة: {pw}\nأول ما تدخل بتختار كلمة المرور حقتك.'
   });
   Object.assign(L.ja = L.ja || {}, {
     nav_overtime: '残業', mod_overtime: 'ドライバーがスマホで運転を記録。割増率付きの月次残業集計。',
@@ -47,7 +57,12 @@
     ot_rule: '平日：残業 ×{lo}、深夜（{ns}〜{ne}）×{hi}。週末：×{hi}。', ot_h: '時間',
     ot_p_cycle: '給与期間', ot_p_week: '週', ot_p_custom: '期間指定', ot_week_of: '週（日付）', ot_print: '印刷', ot_pdf: 'PDFをダウンロード', ot_dup: '重複', ot_dups: '重複{n}件',
     ot_dup_note: '「重複」は以前の記録と完全に同じ内容（同じドライバー・日付・時刻・行き先）です。時間は二重に計算されません。',
-    ot_s_cycle: '給与期間の開始日', ot_s_cycle_n: '例：16は毎月16日から翌月15日まで。', ot_report: '残業レポート', ot_period: '期間', ot_generated: '作成日', ot_k_dups: '重複'
+    ot_s_cycle: '給与期間の開始日', ot_s_cycle_n: '例：16は毎月16日から翌月15日まで。', ot_report: '残業レポート', ot_period: '期間', ot_generated: '作成日', ot_k_dups: '重複',
+    ot_other: 'その他', ot_acc: 'ドライバーのサインイン', ot_acc_n: '各ドライバーは名前とパスワードでサインインします。仮パスワードを作成して送ると、初回サインイン時に本人が自分のパスワードを決めます。',
+    ot_st_none: 'パスワード未設定', ot_st_wait: '初回サインイン待ち', ot_st_on: '有効', ot_st_lock: '15分ロック中', ot_last: '最終サインイン', ot_dev: '{n}台',
+    ot_mk: 'パスワード作成', ot_reset: 'リセット', ot_kick: '全端末からサインアウト', ot_kick_q: '{name}さんを全端末からサインアウトしますか？', ot_reset_q: '{name}さんの仮パスワードを新しく作成しますか？以前のパスワードと端末は使えなくなります。',
+    ot_tmp_t: '{name}さんの仮パスワード', ot_tmp_n: 'ドライバーに送ってください。一度だけ使い、その後本人がパスワードを決めます。表示は今だけです。', ot_copy_msg: 'WhatsAppメッセージをコピー',
+    ot_msg: '{name}さん、残業記録のリンクです：{link}\n名前：{name}\n仮パスワード：{pw}\n初回サインイン時に自分のパスワードを決めてください。'
   });
 
   // ---------------------------------------------------------------- settings + calc
@@ -63,7 +78,7 @@
   const isWk = (d) => cfg().weekend.includes(HR.parse(d).getDay());
   const dec = (m) => Math.round((m / 60) * 100) / 100;
   const fmtH = (m) => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? `${h}:${HR.pad(r)}` : `0:${HR.pad(r)}`; };
-  const routeLabel = (en) => { const r = cfg().routes.find((x) => x.en === en); return r ? (S.lang === 'ar' ? r.ar || r.en : r.en) : en; };
+  const routeLabel = (en) => { const r = cfg().routes.find((x) => x.en === en); return r ? (S.lang === 'ar' ? r.ar || r.en : r.en) : String(en).startsWith('Other: ') ? `${t('ot_other')}: ${String(en).slice(7)}` : en; };
 
   // one driver, one day: merge overlapping trips, gaps between trips do not count
   HR.otDay = (date, rows) => {
@@ -239,7 +254,8 @@
       ed = ed || JSON.parse(JSON.stringify(cfg()));
       const chips = (arr, key, lab) => arr.map((x, i) => `<span class="tag" style="display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;font-size:13px">${esc(lab(x))}<button class="btn sm ghost" style="min-height:22px;padding:0 4px" data-rk="${key}" data-ri="${i}">${ic('x')}</button></span>`).join(' ');
       const box = (title, inner) => `<div class="card"><div class="card-h"><h3>${title}</h3></div><div class="card-b">${inner}</div></div>`;
-      body.innerHTML = `<div class="grid g2">
+      body.innerHTML = `<div class="card" style="margin-bottom:16px"><div class="card-h"><h3>${t('ot_acc')}</h3></div><div class="card-b"><p class="small muted" style="margin-top:0">${t('ot_acc_n')}</p><div id="oacc">${HR.spinner()}</div></div></div>
+      <div class="grid g2">
         ${box(t('ot_s_hours'), `<div class="flex" style="gap:10px;align-items:center"><span>${t('ot_from')}</span><input class="input" type="time" id="sRs" value="${ed.regStart}" style="width:auto"><span>${t('ot_to')}</span><input class="input" type="time" id="sRe" value="${ed.regEnd}" style="width:auto"></div><p class="small muted">${t('ot_s_hours_n')}</p>
           <div class="form mt"><div class="field"><label>${t('ot_s_cycle')}</label><input class="input" type="number" min="1" max="28" id="sCy" value="${ed.cycleStart}"><span class="hint">${t('ot_s_cycle_n')}</span></div>
           <div class="field"><label>${t('ot_s_edit')}</label><input class="input" type="number" min="0" max="60" id="sEd" value="${ed.editDays}"></div></div>`)}
@@ -262,10 +278,41 @@
         else { const v2 = $(k === 'drivers' ? '#nDr' : '#nPa').value.trim(); if (!v2) return; ed[k].push(k === 'drivers' ? v2.toUpperCase() : v2); }
         drawSettings();
       }));
+      drawAccess();
       $('#sSave').onclick = async () => {
         keep();
         try { await q(HR.sb().from('settings').upsert({ key: 'overtime', value: ed })); S.cfg.overtime = JSON.parse(JSON.stringify(ed)); cyc = HR.otCycle(); HR.toast(t('saved'), 'ok'); } catch (e) { HR.fail(e); }
       };
+    };
+
+    const drawAccess = async () => {
+      const box2 = $('#oacc');
+      if (!box2) return;
+      let st = [];
+      try { st = await q(HR.sb().rpc('ot_admin_status')); } catch (e) { box2.innerHTML = `<div class="alert err">${esc(e.message)}</div>`; return; }
+      const by = {}; (st || []).forEach((x) => (by[x.driver] = x));
+      box2.innerHTML = `<div class="table-wrap"><table class="t" style="min-width:620px"><tbody>${cfg().drivers.map((d) => {
+        const x = by[d];
+        const badge = !x ? HR.badge(t('ot_st_none'), 'grey') : x.locked ? HR.badge(t('ot_st_lock'), 'red') : x.must_change ? HR.badge(t('ot_st_wait'), 'amber') : HR.badge(t('ot_st_on'), 'green');
+        return `<tr><td><b>${esc(d)}</b></td><td>${badge}</td><td class="small muted">${x && x.last_login ? `${t('ot_last')}: ${HR.fmtDT(x.last_login)}` : ''}${x && x.devices ? `<br>${t('ot_dev', { n: x.devices })}` : ''}</td>
+          <td class="right nowrap"><button class="btn sm ${x ? '' : 'primary'}" data-rs="${esc(d)}">${ic('lock')}${x ? t('ot_reset') : t('ot_mk')}</button>${x && x.devices ? ` <button class="btn sm ghost" data-ko="${esc(d)}" title="${esc(t('ot_kick'))}">${ic('logout')}</button>` : ''}</td></tr>`;
+      }).join('')}</tbody></table></div>`;
+      $$('[data-rs]', box2).forEach((b) => (b.onclick = async () => {
+        const d = b.dataset.rs;
+        if (by[d] && !(await HR.confirm(t('ot_reset_q', { name: d }), t('ot_reset')))) return;
+        try {
+          const pw = await q(HR.sb().rpc('ot_admin_reset', { p_driver: d }));
+          const msg = t('ot_msg', { name: d, link: HR.otLink(), pw });
+          const m = HR.modal({ title: t('ot_tmp_t', { name: d }), size: 'narrow', body: `<p class="muted" style="margin-top:0">${t('ot_tmp_n')}</p><div style="text-align:center;font-size:34px;font-weight:800;letter-spacing:6px;font-family:ui-monospace,Menlo,monospace;background:var(--bg);border:1px dashed #CCD0D8;border-radius:14px;padding:14px;direction:ltr">${esc(pw)}</div>`, foot: `<button class="btn" id="cpw">${t('copy')}</button><button class="btn primary" id="cmsg">${ic('chat')}${t('ot_copy_msg')}</button>` });
+          $('#cpw', m.el).onclick = async () => { try { await navigator.clipboard.writeText(pw); HR.toast(t('copied'), 'ok'); } catch (e) { /* ignore */ } };
+          $('#cmsg', m.el).onclick = async () => { try { await navigator.clipboard.writeText(msg); HR.toast(t('copied'), 'ok'); } catch (e) { /* ignore */ } };
+          drawAccess();
+        } catch (e) { HR.fail(e); }
+      }));
+      $$('[data-ko]', box2).forEach((b) => (b.onclick = async () => {
+        if (!(await HR.confirm(t('ot_kick_q', { name: b.dataset.ko }), t('ot_kick')))) return;
+        try { await q(HR.sb().rpc('ot_admin_signout', { p_driver: b.dataset.ko })); HR.toast(t('saved'), 'ok'); drawAccess(); } catch (e) { HR.fail(e); }
+      }));
     };
 
     // ------------------------------------------------ printable report (print + PDF)
