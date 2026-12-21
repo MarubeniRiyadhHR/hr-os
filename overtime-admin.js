@@ -5,78 +5,78 @@
   // ---------------------------------------------------------------- i18n
   const L = window.HR_I18N = window.HR_I18N || {};
   Object.assign(L.en = L.en || {}, {
-    nav_overtime: 'Overtime', mod_overtime: 'Drivers log their trips from the phone. Monthly overtime summary with rates.',
-    ot_summary: 'Monthly summary', ot_records: 'All records', ot_settings: 'Settings', ot_link: 'Drivers link', ot_link_hint: 'Send this link to the drivers on WhatsApp. They open it on the phone, pick their name and log their trips. No account needed. Tip: they can add it to the home screen.',
-    ot_export: 'Export to Excel', ot_k_drivers: 'Drivers with entries', ot_k_trips: 'Trips', ot_k_worked: 'Hours worked', ot_k_ot: 'Overtime hours', ot_k_pay: 'Payable hours',
-    ot_driver: 'Driver', ot_days: 'Days', ot_trips: 'Trips', ot_worked: 'Worked', ot_total: 'Total OT', ot_pay: 'Payable hours', ot_date: 'Date', ot_start: 'Start', ot_end: 'End',
-    ot_dur: 'Duration', ot_route: 'Destination', ot_pass: 'Passengers', ot_comment: 'Comment', ot_edited: 'Edited by driver', ot_weekend: 'Weekend', ot_all_drivers: 'All drivers',
+    nav_overtime: 'Overtime', mod_overtime: 'Drivers, chef and reception log their overtime from the phone. Monthly summary with rates.',
+    ot_summary: 'Monthly summary', ot_records: 'All records', ot_settings: 'Settings', ot_link: 'Overtime link', ot_link_hint: 'Send this link on WhatsApp to the drivers, the chef and reception. They open it on the phone, sign in with their name and password and log their overtime. Tip: they can add it to the home screen.',
+    ot_export: 'Export to Excel', ot_k_drivers: 'Staff with entries', ot_k_trips: 'Trips', ot_k_worked: 'Hours worked', ot_k_ot: 'Overtime hours', ot_k_pay: 'Payable hours',
+    ot_driver: 'Name', ot_days: 'Days', ot_trips: 'Trips', ot_worked: 'Worked', ot_total: 'Total OT', ot_pay: 'Payable hours', ot_date: 'Date', ot_start: 'Start', ot_end: 'End',
+    ot_dur: 'Duration', ot_route: 'Destination', ot_pass: 'Passengers', ot_comment: 'Comment', ot_edited: 'Edited by staff', ot_weekend: 'Weekend', ot_all_drivers: 'All staff',
     ot_none: 'No entries for this month yet.', ot_details: 'Details', ot_del_q: 'Delete this trip?', ot_sum_row: 'Total',
     ot_s_hours: 'Regular working hours (Sun to Thu)', ot_s_hours_n: 'Time outside these hours counts as overtime. Friday and Saturday count fully as overtime.', ot_from: 'From', ot_to: 'To',
     ot_s_rates: 'Overtime rates', ot_s_low: 'Working days ×', ot_s_high: 'Weekend and night hours ×', ot_s_night: 'Night hours on working days', ot_s_rates_n: 'Payable hours = overtime hours × rate. On working days the night hours use the higher rate.',
-    ot_s_edit: 'Drivers can edit their entries for (days)', ot_s_drivers: 'Drivers', ot_s_routes: 'Destinations', ot_s_pass: 'Passengers', ot_new_name: 'New name', ot_name_en: 'Name in English', ot_name_ar: 'Name in Arabic', ot_add: 'Add', ot_save: 'Save settings',
+    ot_s_edit: 'Staff can edit their entries for (days)', ot_role: 'Role', ot_r_driver: 'Driver', ot_r_chef: 'Chef', ot_r_reception: 'Reception', ot_hours: 'Working hours', ot_hours_n: 'Empty = regular hours', ot_s_drivers: 'Staff (drivers, chef, reception)', ot_s_routes: 'Destinations', ot_s_pass: 'Passengers', ot_new_name: 'New name', ot_name_en: 'Name in English', ot_name_ar: 'Name in Arabic', ot_add: 'Add', ot_save: 'Save settings',
     ot_rule: 'Working days: overtime ×{lo}, night hours ({ns} to {ne}) ×{hi}. Weekend: ×{hi}.', ot_h: 'h',
     ot_p_cycle: 'Pay cycle', ot_p_week: 'Week', ot_p_custom: 'From - To', ot_week_of: 'Week of', ot_print: 'Print', ot_pdf: 'Download PDF', ot_dup: 'Duplicate', ot_dups: '{n} duplicate(s)',
-    ot_dup_note: 'Rows marked Duplicate are exact copies of an earlier entry (same driver, day, times and destination). They are not counted twice in the hours.',
+    ot_dup_note: 'Rows marked Duplicate are exact copies of an earlier entry (same person, day, times and destination). They are not counted twice in the hours.',
     ot_s_cycle: 'Pay cycle starts on day', ot_s_cycle_n: 'Example: 16 means from the 16th of each month to the 15th of the next.', ot_report: 'Overtime Report', ot_period: 'Period', ot_generated: 'Generated', ot_k_dups: 'Duplicates',
     ql_btn: 'Links', ql_title: 'Links to share', ql_hint: 'Copy a link and send it on WhatsApp or email.', ql_req: 'Employees: leave, business trip and carry-over requests', ql_req_d: 'Employees pick their name and submit a leave, business trip or carry-over request. No account needed.',
-    ql_ot: 'Drivers: overtime record', ql_ot_d: 'Drivers sign in with their name and password and log their trips.', ql_copy: 'Copy link', ql_open: 'Open', ql_wa: 'Copy WhatsApp message',
+    ql_ot: 'Overtime: drivers, chef and reception', ql_ot_d: 'They sign in with their name and password and log their overtime.', ql_copy: 'Copy link', ql_open: 'Open', ql_wa: 'Copy WhatsApp message',
     ql_msg_req: 'Hello, this is the link for leave, business trip and carry-over requests: {link}', ql_msg_ot: 'Hello, this is the overtime record link: {link}\nSign in with your name and your password.',
-    ot_other: 'Other', ot_acc: 'Drivers sign-in', ot_acc_n: 'Each driver signs in with his name and a password. Create a temporary password, send it to him, and he chooses his own on first sign in.',
+    ot_other: 'Other', ot_acc: 'Sign-in', ot_acc_n: 'Each person signs in with his name and a password. Create a temporary password, send it to him, and he chooses his own on first sign in.',
     ot_st_none: 'No password', ot_st_wait: 'Waiting for first sign in', ot_st_on: 'Active', ot_st_lock: 'Locked for 15 min', ot_last: 'Last sign in', ot_dev: '{n} device(s)',
     ot_mk: 'Create password', ot_reset: 'Reset password', ot_kick: 'Sign out all devices', ot_kick_q: 'Sign {name} out of all phones?', ot_reset_q: 'Create a new temporary password for {name}? His old password and phones will stop working.',
-    ot_tmp_t: 'Temporary password for {name}', ot_tmp_n: 'Send this to the driver. He uses it once, then chooses his own password. It is shown only now.', ot_copy_msg: 'Copy WhatsApp message',
+    ot_tmp_t: 'Temporary password for {name}', ot_tmp_n: 'Send this to him. He uses it once, then chooses his own password. It is shown only now.', ot_copy_msg: 'Copy WhatsApp message',
     ot_msg: 'Hello {name}, this is your overtime record link: {link}\nYour name: {name}\nTemporary password: {pw}\nOn first sign in you will choose your own password.'
   });
   Object.assign(L.ar = L.ar || {}, {
-    nav_overtime: 'العمل الإضافي', mod_overtime: 'السائقين يسجلون مشاويرهم من الجوال، مع ملخص شهري للإضافي والمعاملات.',
-    ot_summary: 'الملخص الشهري', ot_records: 'كل السجلات', ot_settings: 'الإعدادات', ot_link: 'رابط السائقين', ot_link_hint: 'أرسل هذا الرابط للسائقين بالواتساب. يفتحونه من الجوال ويختارون أسماءهم ويسجلون مشاويرهم، بدون حساب. ويقدرون يضيفونه للشاشة الرئيسية.',
-    ot_export: 'تصدير Excel', ot_k_drivers: 'سائقين سجلوا', ot_k_trips: 'المشاوير', ot_k_worked: 'ساعات العمل', ot_k_ot: 'ساعات الإضافي', ot_k_pay: 'الساعات المستحقة',
-    ot_driver: 'السائق', ot_days: 'الأيام', ot_trips: 'المشاوير', ot_worked: 'ساعات العمل', ot_total: 'إجمالي الإضافي', ot_pay: 'الساعات المستحقة', ot_date: 'التاريخ', ot_start: 'البداية', ot_end: 'النهاية',
-    ot_dur: 'المدة', ot_route: 'الوجهة', ot_pass: 'الركاب', ot_comment: 'ملاحظة', ot_edited: 'عدّله السائق', ot_weekend: 'ويكند', ot_all_drivers: 'كل السائقين',
+    nav_overtime: 'العمل الإضافي', mod_overtime: 'السواقين والطباخ والاستقبال يسجلون العمل الإضافي من الجوال، مع ملخص شهري بالمعاملات.',
+    ot_summary: 'الملخص الشهري', ot_records: 'كل السجلات', ot_settings: 'الإعدادات', ot_link: 'رابط العمل الإضافي', ot_link_hint: 'أرسل هذا الرابط بالواتساب للسواقين والطباخ والاستقبال. يفتحونه من الجوال ويدخلون بأسماءهم وكلمة المرور ويسجلون العمل الإضافي. ويقدرون يضيفونه للشاشة الرئيسية.',
+    ot_export: 'تصدير Excel', ot_k_drivers: 'موظفين سجلوا', ot_k_trips: 'المشاوير', ot_k_worked: 'ساعات العمل', ot_k_ot: 'ساعات الإضافي', ot_k_pay: 'الساعات المستحقة',
+    ot_driver: 'الاسم', ot_days: 'الأيام', ot_trips: 'المشاوير', ot_worked: 'ساعات العمل', ot_total: 'إجمالي الإضافي', ot_pay: 'الساعات المستحقة', ot_date: 'التاريخ', ot_start: 'البداية', ot_end: 'النهاية',
+    ot_dur: 'المدة', ot_route: 'الوجهة', ot_pass: 'الركاب', ot_comment: 'ملاحظة', ot_edited: 'معدّل من صاحبه', ot_weekend: 'ويكند', ot_all_drivers: 'الكل',
     ot_none: 'ما فيه سجلات لهذا الشهر.', ot_details: 'التفاصيل', ot_del_q: 'تحذف هذا المشوار؟', ot_sum_row: 'المجموع',
     ot_s_hours: 'ساعات الدوام الرسمي (الأحد إلى الخميس)', ot_s_hours_n: 'أي وقت برا هذي الساعات ينحسب إضافي. الجمعة والسبت تنحسب كلها إضافي.', ot_from: 'من', ot_to: 'إلى',
     ot_s_rates: 'معاملات الإضافي', ot_s_low: 'أيام العمل ×', ot_s_high: 'الويكند والساعات الليلية ×', ot_s_night: 'الساعات الليلية في أيام العمل', ot_s_rates_n: 'الساعات المستحقة = ساعات الإضافي × المعامل. في أيام العمل الساعات الليلية تنحسب بالمعامل الأعلى.',
-    ot_s_edit: 'السائق يقدر يعدل مشاويره خلال (أيام)', ot_s_drivers: 'السائقين', ot_s_routes: 'الوجهات', ot_s_pass: 'الركاب', ot_new_name: 'اسم جديد', ot_name_en: 'الاسم بالإنجليزي', ot_name_ar: 'الاسم بالعربي', ot_add: 'إضافة', ot_save: 'حفظ الإعدادات',
+    ot_s_edit: 'يقدرون يعدلون إدخالاتهم خلال (أيام)', ot_role: 'الوظيفة', ot_r_driver: 'سائق', ot_r_chef: 'طباخ', ot_r_reception: 'استقبال', ot_hours: 'ساعات الدوام', ot_hours_n: 'فاضي = الدوام الرسمي', ot_s_drivers: 'الموظفين (سواقين، طباخ، استقبال)', ot_s_routes: 'الوجهات', ot_s_pass: 'الركاب', ot_new_name: 'اسم جديد', ot_name_en: 'الاسم بالإنجليزي', ot_name_ar: 'الاسم بالعربي', ot_add: 'إضافة', ot_save: 'حفظ الإعدادات',
     ot_rule: 'أيام العمل: الإضافي ×{lo}، والساعات الليلية ({ns} إلى {ne}) ×{hi}. الويكند: ×{hi}.', ot_h: 'س',
     ot_p_cycle: 'دورة الرواتب', ot_p_week: 'أسبوع', ot_p_custom: 'من - إلى', ot_week_of: 'أسبوع يوم', ot_print: 'طباعة', ot_pdf: 'تحميل PDF', ot_dup: 'مكرر', ot_dups: '{n} مكرر',
-    ot_dup_note: 'السطور اللي عليها "مكرر" نسخة مطابقة لإدخال سابق (نفس السائق واليوم والأوقات والوجهة). وما تنحسب ساعاتها مرتين.',
+    ot_dup_note: 'السطور اللي عليها "مكرر" نسخة مطابقة لإدخال سابق (نفس الشخص واليوم والأوقات والوجهة). وما تنحسب ساعاتها مرتين.',
     ot_s_cycle: 'دورة الرواتب تبدأ يوم', ot_s_cycle_n: 'مثال: 16 يعني من يوم 16 في كل شهر إلى يوم 15 من الشهر اللي بعده.', ot_report: 'تقرير العمل الإضافي', ot_period: 'الفترة', ot_generated: 'تاريخ الإصدار', ot_k_dups: 'مكرر',
     ql_btn: 'الروابط', ql_title: 'روابط للمشاركة', ql_hint: 'انسخ الرابط وأرسله بالواتساب أو الإيميل.', ql_req: 'الموظفين: طلبات الإجازة والانتداب والترحيل', ql_req_d: 'الموظف يختار اسمه ويقدم طلب إجازة أو انتداب أو ترحيل إجازة، بدون حساب.',
-    ql_ot: 'السائقين: سجل العمل الإضافي', ql_ot_d: 'السائق يدخل باسمه وكلمة المرور ويسجل مشاويره.', ql_copy: 'نسخ الرابط', ql_open: 'فتح', ql_wa: 'نسخ رسالة الواتساب',
+    ql_ot: 'العمل الإضافي: السواقين والطباخ والاستقبال', ql_ot_d: 'يدخلون بأسماءهم وكلمة المرور ويسجلون العمل الإضافي.', ql_copy: 'نسخ الرابط', ql_open: 'فتح', ql_wa: 'نسخ رسالة الواتساب',
     ql_msg_req: 'هلا، هذا رابط طلبات الإجازة والانتداب وترحيل الإجازة: {link}', ql_msg_ot: 'هلا، هذا رابط سجل العمل الإضافي: {link}\nادخل باسمك وكلمة المرور حقتك.',
-    ot_other: 'أخرى', ot_acc: 'دخول السائقين', ot_acc_n: 'كل سائق يدخل باسمه وكلمة مرور. سوّي له كلمة مرور مؤقتة وأرسلها له، وأول ما يدخل يختار كلمة المرور حقته.',
+    ot_other: 'أخرى', ot_acc: 'الدخول وكلمات المرور', ot_acc_n: 'كل واحد يدخل باسمه وكلمة مرور. سوّي له كلمة مرور مؤقتة وأرسلها له، وأول ما يدخل يختار كلمة المرور حقته.',
     ot_st_none: 'ما عنده كلمة مرور', ot_st_wait: 'بانتظار أول دخول', ot_st_on: 'مفعّل', ot_st_lock: 'مقفل 15 دقيقة', ot_last: 'آخر دخول', ot_dev: '{n} جهاز',
     ot_mk: 'إنشاء كلمة مرور', ot_reset: 'إعادة تعيين', ot_kick: 'تسجيل خروج من كل الأجهزة', ot_kick_q: 'تسجل خروج {name} من كل الجوالات؟', ot_reset_q: 'تسوي كلمة مرور مؤقتة جديدة لـ {name}؟ كلمة المرور القديمة والجوالات اللي داخل منها بتوقف.',
-    ot_tmp_t: 'كلمة المرور المؤقتة لـ {name}', ot_tmp_n: 'أرسلها للسائق. يستخدمها مرة وحدة وبعدها يختار كلمة المرور حقته. ما تطلع إلا الحين.', ot_copy_msg: 'نسخ رسالة الواتساب',
+    ot_tmp_t: 'كلمة المرور المؤقتة لـ {name}', ot_tmp_n: 'أرسلها له. يستخدمها مرة وحدة وبعدها يختار كلمة المرور حقته. ما تطلع إلا الحين.', ot_copy_msg: 'نسخ رسالة الواتساب',
     ot_msg: 'هلا {name}، هذا رابط سجل العمل الإضافي: {link}\nاسمك: {name}\nكلمة المرور المؤقتة: {pw}\nأول ما تدخل بتختار كلمة المرور حقتك.'
   });
   Object.assign(L.ja = L.ja || {}, {
-    nav_overtime: '残業', mod_overtime: 'ドライバーがスマホで運転を記録。割増率付きの月次残業集計。',
-    ot_summary: '月次集計', ot_records: '全記録', ot_settings: '設定', ot_link: 'ドライバー用リンク', ot_link_hint: 'このリンクをWhatsAppでドライバーに送ってください。スマホで開き、名前を選んで運転を記録します。アカウントは不要です。ホーム画面に追加できます。',
-    ot_export: 'Excelに出力', ot_k_drivers: '記録のあるドライバー', ot_k_trips: '運転数', ot_k_worked: '勤務時間', ot_k_ot: '残業時間', ot_k_pay: '支給対象時間',
-    ot_driver: 'ドライバー', ot_days: '日数', ot_trips: '運転数', ot_worked: '勤務時間', ot_total: '残業合計', ot_pay: '支給対象時間', ot_date: '日付', ot_start: '開始', ot_end: '終了',
-    ot_dur: '時間', ot_route: '行き先', ot_pass: '同乗者', ot_comment: 'コメント', ot_edited: 'ドライバーが編集', ot_weekend: '週末', ot_all_drivers: '全ドライバー',
+    nav_overtime: '残業', mod_overtime: 'スタッフがスマホで運転を記録。割増率付きの月次残業集計。',
+    ot_summary: '月次集計', ot_records: '全記録', ot_settings: '設定', ot_link: '残業記録リンク', ot_link_hint: 'このリンクをWhatsAppでスタッフに送ってください。スマホで開き、名前を選んで運転を記録します。アカウントは不要です。ホーム画面に追加できます。',
+    ot_export: 'Excelに出力', ot_k_drivers: '記録のあるスタッフ', ot_k_trips: '運転数', ot_k_worked: '勤務時間', ot_k_ot: '残業時間', ot_k_pay: '支給対象時間',
+    ot_driver: '名前', ot_days: '日数', ot_trips: '運転数', ot_worked: '勤務時間', ot_total: '残業合計', ot_pay: '支給対象時間', ot_date: '日付', ot_start: '開始', ot_end: '終了',
+    ot_dur: '時間', ot_route: '行き先', ot_pass: '同乗者', ot_comment: 'コメント', ot_edited: 'スタッフが編集', ot_weekend: '週末', ot_all_drivers: '全員',
     ot_none: '今月の記録はまだありません。', ot_details: '詳細', ot_del_q: 'この運転を削除しますか？', ot_sum_row: '合計',
     ot_s_hours: '所定勤務時間（日〜木）', ot_s_hours_n: 'この時間外は残業になります。金曜・土曜はすべて残業です。', ot_from: '開始', ot_to: '終了',
     ot_s_rates: '割増率', ot_s_low: '平日 ×', ot_s_high: '週末・深夜 ×', ot_s_night: '平日の深夜時間帯', ot_s_rates_n: '支給対象時間 = 残業時間 × 割増率。平日の深夜時間帯は高い方の率です。',
-    ot_s_edit: 'ドライバーが編集できる日数', ot_s_drivers: 'ドライバー', ot_s_routes: '行き先', ot_s_pass: '同乗者', ot_new_name: '新しい名前', ot_name_en: '英語名', ot_name_ar: 'アラビア語名', ot_add: '追加', ot_save: '設定を保存',
+    ot_s_edit: 'ドライバーが編集できる日数', ot_role: '役割', ot_r_driver: 'ドライバー', ot_r_chef: '料理人', ot_r_reception: '受付', ot_hours: '勤務時間', ot_hours_n: '空欄 = 所定時間', ot_s_drivers: 'スタッフ（ドライバー・料理人・受付）', ot_s_routes: '行き先', ot_s_pass: '同乗者', ot_new_name: '新しい名前', ot_name_en: '英語名', ot_name_ar: 'アラビア語名', ot_add: '追加', ot_save: '設定を保存',
     ot_rule: '平日：残業 ×{lo}、深夜（{ns}〜{ne}）×{hi}。週末：×{hi}。', ot_h: '時間',
     ot_p_cycle: '給与期間', ot_p_week: '週', ot_p_custom: '期間指定', ot_week_of: '週（日付）', ot_print: '印刷', ot_pdf: 'PDFをダウンロード', ot_dup: '重複', ot_dups: '重複{n}件',
-    ot_dup_note: '「重複」は以前の記録と完全に同じ内容（同じドライバー・日付・時刻・行き先）です。時間は二重に計算されません。',
+    ot_dup_note: '「重複」は以前の記録と完全に同じ内容（同じスタッフ・日付・時刻・行き先）です。時間は二重に計算されません。',
     ot_s_cycle: '給与期間の開始日', ot_s_cycle_n: '例：16は毎月16日から翌月15日まで。', ot_report: '残業レポート', ot_period: '期間', ot_generated: '作成日', ot_k_dups: '重複',
     ql_btn: 'リンク', ql_title: '共有用リンク', ql_hint: 'リンクをコピーしてWhatsAppやメールで送ってください。', ql_req: '社員：休暇・出張・繰越の申請', ql_req_d: '社員が名前を選んで休暇・出張・繰越を申請します。アカウント不要。',
-    ql_ot: 'ドライバー：残業記録', ql_ot_d: 'ドライバーが名前とパスワードでサインインして運転を記録します。', ql_copy: 'リンクをコピー', ql_open: '開く', ql_wa: 'WhatsAppメッセージをコピー',
+    ql_ot: '残業記録：スタッフ・料理人・受付', ql_ot_d: 'スタッフが名前とパスワードでサインインして運転を記録します。', ql_copy: 'リンクをコピー', ql_open: '開く', ql_wa: 'WhatsAppメッセージをコピー',
     ql_msg_req: '休暇・出張・繰越の申請リンクです：{link}', ql_msg_ot: '残業記録のリンクです：{link}\n名前とパスワードでサインインしてください。',
-    ot_other: 'その他', ot_acc: 'ドライバーのサインイン', ot_acc_n: '各ドライバーは名前とパスワードでサインインします。仮パスワードを作成して送ると、初回サインイン時に本人が自分のパスワードを決めます。',
+    ot_other: 'その他', ot_acc: 'サインイン', ot_acc_n: '各スタッフは名前とパスワードでサインインします。仮パスワードを作成して送ると、初回サインイン時に本人が自分のパスワードを決めます。',
     ot_st_none: 'パスワード未設定', ot_st_wait: '初回サインイン待ち', ot_st_on: '有効', ot_st_lock: '15分ロック中', ot_last: '最終サインイン', ot_dev: '{n}台',
     ot_mk: 'パスワード作成', ot_reset: 'リセット', ot_kick: '全端末からサインアウト', ot_kick_q: '{name}さんを全端末からサインアウトしますか？', ot_reset_q: '{name}さんの仮パスワードを新しく作成しますか？以前のパスワードと端末は使えなくなります。',
-    ot_tmp_t: '{name}さんの仮パスワード', ot_tmp_n: 'ドライバーに送ってください。一度だけ使い、その後本人がパスワードを決めます。表示は今だけです。', ot_copy_msg: 'WhatsAppメッセージをコピー',
+    ot_tmp_t: '{name}さんの仮パスワード', ot_tmp_n: 'スタッフに送ってください。一度だけ使い、その後本人がパスワードを決めます。表示は今だけです。', ot_copy_msg: 'WhatsAppメッセージをコピー',
     ot_msg: '{name}さん、残業記録のリンクです：{link}\n名前：{name}\n仮パスワード：{pw}\n初回サインイン時に自分のパスワードを決めてください。'
   });
 
   // ---------------------------------------------------------------- settings + calc
   const DEF = {
-    regStart: '07:40', regEnd: '17:30', rateLow: 1.5, rateHigh: 2, nightStart: '00:00', nightEnd: '06:00', weekend: [5, 6], editDays: 7, cycleStart: 16,
+    regStart: '07:40', regEnd: '17:30', rateLow: 1.5, rateHigh: 2, nightStart: '00:00', nightEnd: '06:00', weekend: [5, 6], editDays: 7, cycleStart: 16, staff: { MAURICIO: { role: 'chef', regStart: '08:00', regEnd: '17:00' }, ANAMUL: { role: 'reception' } },
     drivers: ['ADNAN', 'MITHAQ', 'RASHEED', 'ANAMUL', 'MAURICIO'],
     routes: [{ en: 'Office', ar: 'المكتب' }, { en: 'GM KAFD', ar: 'كافد' }, { en: 'Nakhla', ar: 'النخلة' }, { en: 'Bank', ar: 'البنك' }, { en: 'Airport', ar: 'المطار' }, { en: 'Mauri', ar: 'موري الطباخ' }, { en: 'Hotel', ar: 'الفندق' }, { en: 'Shopping', ar: 'تسوق' }],
     passengers: ['Toyoda-san', 'Mizunoya-san', 'Anamul-san', 'A.Razzak-san', 'Alsalem-san', 'Lama-san', 'Khadijah-san', 'Yasser-san', 'Jehad-san', 'Kita-san']
@@ -99,7 +99,8 @@
     const ov = (x, y) => mg.reduce((s, [a, b]) => s + Math.max(0, Math.min(b, y) - Math.max(a, x)), 0);
     const lo = +c.rateLow || 1.5, hi = +c.rateHigh || 2;
     if (isWk(date)) return { worked, ot: worked, otLo: 0, otHi: worked, pay: worked * hi, wk: true };
-    const ot = worked - ov(mins(c.regStart), mins(c.regEnd));
+    const sf = ((c.staff || {})[rows[0] && rows[0].driver] || {});
+    const ot = worked - ov(mins(sf.regStart || c.regStart), mins(sf.regEnd || c.regEnd));
     let ns = mins(c.nightStart), ne = mins(c.nightEnd);
     if (ne <= ns) ne += 1440;
     const night = Math.min(ot, ov(ns, ne) + ov(ns + 1440, ne + 1440));
@@ -310,12 +311,19 @@
           <div class="field"><label>${t('ot_s_high')}</label><input class="input" type="number" step="0.25" min="1" id="sHi" value="${ed.rateHigh}"></div>
           <div class="field"><label>${t('ot_s_night')}: ${t('ot_from')}</label><input class="input" type="time" id="sNs" value="${ed.nightStart}"></div>
           <div class="field"><label>${t('ot_to')}</label><input class="input" type="time" id="sNe" value="${ed.nightEnd}"></div></div><p class="small muted">${t('ot_s_rates_n')}</p>`)}
-        ${box(t('ot_s_drivers'), `<div style="margin-bottom:10px">${chips(ed.drivers, 'drivers', (x) => x)}</div><div class="flex" style="gap:8px;flex-wrap:nowrap"><input class="input" id="nDr" placeholder="${esc(t('ot_new_name'))}"><button class="btn" data-add="drivers">${ic('plus')}${t('ot_add')}</button></div>`)}
+        ${box(t('ot_s_drivers'), `<div class="table-wrap"><table class="t" style="min-width:520px"><thead><tr><th></th><th>${t('ot_role')}</th><th>${t('ot_hours')}</th><th></th></tr></thead><tbody>${ed.drivers.map((d, i) => { const sf = (ed.staff || {})[d] || {}; return `<tr><td><b>${esc(d)}</b></td>
+          <td><select class="select input" data-role="${esc(d)}" style="width:auto">${['driver', 'chef', 'reception'].map((r) => `<option value="${r}" ${(sf.role || 'driver') === r ? 'selected' : ''}>${{ driver: '🚗', chef: '👨‍🍳', reception: '🛎️' }[r]} ${t('ot_r_' + r)}</option>`).join('')}</select></td>
+          <td class="nowrap"><input class="input" type="time" data-hs="${esc(d)}" value="${sf.regStart || ''}" style="width:auto"> - <input class="input" type="time" data-he="${esc(d)}" value="${sf.regEnd || ''}" style="width:auto"></td>
+          <td class="right"><button class="btn sm ghost" data-rk="drivers" data-ri="${i}">${ic('x')}</button></td></tr>`; }).join('')}</tbody></table></div>
+          <p class="small muted">${t('ot_hours_n')}: ${ed.regStart} - ${ed.regEnd}</p><div class="flex" style="gap:8px;flex-wrap:nowrap"><input class="input" id="nDr" placeholder="${esc(t('ot_new_name'))}"><button class="btn" data-add="drivers">${ic('plus')}${t('ot_add')}</button></div>`)}
         ${box(t('ot_s_pass'), `<div style="margin-bottom:10px">${chips(ed.passengers, 'passengers', (x) => x)}</div><div class="flex" style="gap:8px;flex-wrap:nowrap"><input class="input" id="nPa" placeholder="${esc(t('ot_new_name'))}"><button class="btn" data-add="passengers">${ic('plus')}${t('ot_add')}</button></div>`)}
         ${box(t('ot_s_routes'), `<div style="margin-bottom:10px">${chips(ed.routes, 'routes', (x) => (x.ar ? `${x.en} . ${x.ar}` : x.en))}</div><div class="flex" style="gap:8px"><input class="input" id="nRe" placeholder="${esc(t('ot_name_en'))}" style="flex:1;min-width:140px"><input class="input" id="nRa" dir="rtl" placeholder="${esc(t('ot_name_ar'))}" style="flex:1;min-width:140px"><button class="btn" data-add="routes">${ic('plus')}${t('ot_add')}</button></div>`)}
       </div>
       <div class="mt"><button class="btn primary" id="sSave">${ic('check')}${t('ot_save')}</button></div>`;
-      const keep = () => { ed.regStart = $('#sRs').value || DEF.regStart; ed.regEnd = $('#sRe').value || DEF.regEnd; ed.editDays = $('#sEd').value === '' ? DEF.editDays : Math.max(0, +$('#sEd').value); ed.cycleStart = Math.min(28, Math.max(1, +$('#sCy').value || DEF.cycleStart)); ed.rateLow = +$('#sLo').value || DEF.rateLow; ed.rateHigh = +$('#sHi').value || DEF.rateHigh; ed.nightStart = $('#sNs').value || DEF.nightStart; ed.nightEnd = $('#sNe').value || DEF.nightEnd; };
+      const keep = () => {
+        ed.staff = ed.staff || {};
+        $$('[data-role]', body).forEach((x) => { const d = x.dataset.role, hs = $(`[data-hs="${d}"]`, body).value, he = $(`[data-he="${d}"]`, body).value; const o = { role: x.value }; if (hs && he) { o.regStart = hs; o.regEnd = he; } if (o.role === 'driver' && !o.regStart) delete ed.staff[d]; else ed.staff[d] = o; });
+        ed.regStart = $('#sRs').value || DEF.regStart; ed.regEnd = $('#sRe').value || DEF.regEnd; ed.editDays = $('#sEd').value === '' ? DEF.editDays : Math.max(0, +$('#sEd').value); ed.cycleStart = Math.min(28, Math.max(1, +$('#sCy').value || DEF.cycleStart)); ed.rateLow = +$('#sLo').value || DEF.rateLow; ed.rateHigh = +$('#sHi').value || DEF.rateHigh; ed.nightStart = $('#sNs').value || DEF.nightStart; ed.nightEnd = $('#sNe').value || DEF.nightEnd; };
       $$('[data-rk]', body).forEach((b) => (b.onclick = () => { keep(); ed[b.dataset.rk].splice(+b.dataset.ri, 1); drawSettings(); }));
       $$('[data-add]', body).forEach((b) => (b.onclick = () => {
         keep();
@@ -426,11 +434,11 @@
         if (!window.XLSX) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         const X = window.XLSX, c = cfg(), list = view(), sum = summarize(list), [a, b] = period();
         const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-        const s1 = [['Driver', 'Days', 'Trips', 'Hours worked', `OT x${c.rateLow} (h)`, `OT x${c.rateHigh} (h)`, 'Total OT (h)', 'Payable hours']];
+        const s1 = [['Name', 'Days', 'Trips', 'Hours worked', `OT x${c.rateLow} (h)`, `OT x${c.rateHigh} (h)`, 'Total OT (h)', 'Payable hours']];
         sum.forEach((s) => s1.push([s.driver, s.days, s.trips, dec(s.worked), dec(s.otLo), dec(s.otHi), dec(s.ot), dec(s.pay)]));
-        const s2 = [['Driver', 'Date', 'Day', 'Weekend', 'Hours worked', `OT x${c.rateLow} (h)`, `OT x${c.rateHigh} (h)`, 'Total OT (h)', 'Payable hours']];
+        const s2 = [['Name', 'Date', 'Day', 'Weekend', 'Hours worked', `OT x${c.rateLow} (h)`, `OT x${c.rateHigh} (h)`, 'Total OT (h)', 'Payable hours']];
         sum.forEach((s) => s.dayList.forEach((d) => s2.push([s.driver, d.date, days[HR.parse(d.date).getDay()], d.wk ? 'Yes' : '', dec(d.worked), dec(d.otLo), dec(d.otHi), dec(d.ot), dec(d.pay)])));
-        const s3 = [['Date', 'Day', 'Weekend', 'Driver', 'Start', 'End', 'Duration (h)', 'Destination', 'Passengers', 'Comment', 'Edited', 'Duplicate']];
+        const s3 = [['Date', 'Day', 'Weekend', 'Name', 'Start', 'End', 'Duration (h)', 'Destination', 'Passengers', 'Comment', 'Edited', 'Duplicate']];
         [...list].sort((x, y) => (x.driver + x.work_date + x.start_time < y.driver + y.work_date + y.start_time ? -1 : 1)).forEach((r) => {
           const sp = span(r.start_time, r.end_time), ro = c.routes.find((x) => x.en === r.route);
           s3.push([r.work_date, days[HR.parse(r.work_date).getDay()], isWk(r.work_date) ? 'Yes' : '', r.driver, HR.time(r.start_time), HR.time(r.end_time), sp ? dec(sp[1] - sp[0]) : '', ro && ro.ar ? `${r.route} / ${ro.ar}` : r.route, (r.passengers || []).join(', '), r.comment || '', r.updated_at ? 'Yes' : '', dup.has(r.id) ? 'Yes' : '']);

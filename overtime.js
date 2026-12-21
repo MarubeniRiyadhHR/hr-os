@@ -92,7 +92,9 @@
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>'
   };
   const HUES = [[200, 16, 46], [122, 79, 209], [15, 138, 95], [31, 95, 191], [184, 110, 0], [224, 64, 95], [60, 90, 160]];
-  const avatar = (name, size) => { let h = 0; for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const c = HUES[h % HUES.length]; const ini = String(name).trim().slice(0, 2).toUpperCase(); return `<span class="ot-av" style="--c:${c.join(',')};${size ? `width:${size}px;height:${size}px;font-size:${Math.round(size * 0.36)}px` : ''}">${esc(ini)}</span>`; };
+  const ROLE = { driver: { e: '🚗', c: [31, 95, 191] }, chef: { e: '👨‍🍳', c: [184, 110, 0] }, reception: { e: '🛎️', c: [122, 79, 209] } };
+  const roleOf = (name) => ((S.staff || {})[name] || {}).role || 'driver';
+  const avatar = (name, size) => { const r = ROLE[roleOf(name)] || ROLE.driver; return `<span class="ot-av" style="--c:${r.c.join(',')};${size ? `width:${size}px;height:${size}px;font-size:${Math.round(size * 0.5)}px` : ''}">${r.e}</span>`; };
 
   let sb = null, S = {}, sess = null, pick = '', screen = 'who', tab = 'new';
   let day = ymd(new Date()), trips = [], editing = null, done = null, hcyc = null, force = false, recRows = [];
