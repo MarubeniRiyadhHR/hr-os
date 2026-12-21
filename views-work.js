@@ -236,6 +236,8 @@
 
   // the branch's own Leave Request Form, filled from the request
   HR.printLeaveForm = (r) => {
+    if (r.kind === 'business_trip' && r.form_data && r.form_data.trip && HR.printTripForm) return HR.printTripForm(r);
+    if (r.kind === 'carry_over' && HR.printCarryForm) return HR.printCarryForm(r);
     const e = HR.emp(r.employee_id) || {};
     const trip = r.kind === 'business_trip';
     const fdx = r.form_data || {};
@@ -318,7 +320,7 @@
         <tr>${lab('Remaining Leave Balance:')}<td>${deducts ? (r.status === 'rejected' || r.status === 'cancelled' ? before : after) + ' days' : ''}</td></tr>
         <tr>${lab('Validated By:')}<td>${hr ? esc(hr.by || '') + ' . ' + new Date(hr.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</td></tr>
       </table>
-      </div><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+      </div>${HR.formTools ? HR.formTools(`${trip ? 'Business_Trip' : r.kind === 'carry_over' ? 'Carry_Over' : 'Leave'}_Request_${(e.full_name_en || 'Employee').replace(/[^A-Za-z0-9]+/g, '_')}_${String(r.start_date || '').slice(0, 10)}.pdf`) : '<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>'}</body></html>`);
     w.document.close();
   };
 

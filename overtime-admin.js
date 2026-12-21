@@ -5,7 +5,7 @@
   // ---------------------------------------------------------------- i18n
   const L = window.HR_I18N = window.HR_I18N || {};
   Object.assign(L.en = L.en || {}, {
-    nav_overtime: 'Overtime', mod_overtime: 'Drivers, chef and reception log their overtime from the phone. Monthly summary with rates.',
+    print_form: 'Form (print / PDF)', nav_overtime: 'Overtime', mod_overtime: 'Drivers, chef and reception log their overtime from the phone. Monthly summary with rates.',
     ot_summary: 'Monthly summary', ot_records: 'All records', ot_settings: 'Settings', ot_link: 'Overtime link', ot_link_hint: 'Send this link on WhatsApp to the drivers, the chef and reception. They open it on the phone, sign in with their name and password and log their overtime. Tip: they can add it to the home screen.',
     ot_export: 'Export to Excel', ot_k_drivers: 'Staff with entries', ot_k_trips: 'Trips', ot_k_worked: 'Hours worked', ot_k_ot: 'Overtime hours', ot_k_pay: 'Payable hours',
     ot_driver: 'Name', ot_days: 'Days', ot_trips: 'Trips', ot_worked: 'Worked', ot_total: 'Total OT', ot_pay: 'Payable hours', ot_date: 'Date', ot_start: 'Start', ot_end: 'End',
@@ -28,7 +28,7 @@
     ot_msg: 'Hello {name}, this is your overtime record link: {link}\nYour name: {name}\nTemporary password: {pw}\nOn first sign in you will choose your own password.'
   });
   Object.assign(L.ar = L.ar || {}, {
-    nav_overtime: 'العمل الإضافي', mod_overtime: 'السواقين والطباخ والاستقبال يسجلون العمل الإضافي من الجوال، مع ملخص شهري بالمعاملات.',
+    print_form: 'النموذج (طباعة / PDF)', nav_overtime: 'العمل الإضافي', mod_overtime: 'السواقين والطباخ والاستقبال يسجلون العمل الإضافي من الجوال، مع ملخص شهري بالمعاملات.',
     ot_summary: 'الملخص الشهري', ot_records: 'كل السجلات', ot_settings: 'الإعدادات', ot_link: 'رابط العمل الإضافي', ot_link_hint: 'أرسل هذا الرابط بالواتساب للسواقين والطباخ والاستقبال. يفتحونه من الجوال ويدخلون بأسماءهم وكلمة المرور ويسجلون العمل الإضافي. ويقدرون يضيفونه للشاشة الرئيسية.',
     ot_export: 'تصدير Excel', ot_k_drivers: 'موظفين سجلوا', ot_k_trips: 'المشاوير', ot_k_worked: 'ساعات العمل', ot_k_ot: 'ساعات الإضافي', ot_k_pay: 'الساعات المستحقة',
     ot_driver: 'الاسم', ot_days: 'الأيام', ot_trips: 'المشاوير', ot_worked: 'ساعات العمل', ot_total: 'إجمالي الإضافي', ot_pay: 'الساعات المستحقة', ot_date: 'التاريخ', ot_start: 'البداية', ot_end: 'النهاية',
@@ -51,7 +51,7 @@
     ot_msg: 'هلا {name}، هذا رابط سجل العمل الإضافي: {link}\nاسمك: {name}\nكلمة المرور المؤقتة: {pw}\nأول ما تدخل بتختار كلمة المرور حقتك.'
   });
   Object.assign(L.ja = L.ja || {}, {
-    nav_overtime: '残業', mod_overtime: 'スタッフがスマホで運転を記録。割増率付きの月次残業集計。',
+    print_form: '申請書（印刷 / PDF）', nav_overtime: '残業', mod_overtime: 'スタッフがスマホで運転を記録。割増率付きの月次残業集計。',
     ot_summary: '月次集計', ot_records: '全記録', ot_settings: '設定', ot_link: '残業記録リンク', ot_link_hint: 'このリンクをWhatsAppでスタッフに送ってください。スマホで開き、名前を選んで運転を記録します。アカウントは不要です。ホーム画面に追加できます。',
     ot_export: 'Excelに出力', ot_k_drivers: '記録のあるスタッフ', ot_k_trips: '運転数', ot_k_worked: '勤務時間', ot_k_ot: '残業時間', ot_k_pay: '支給対象時間',
     ot_driver: '名前', ot_days: '日数', ot_trips: '運転数', ot_worked: '勤務時間', ot_total: '残業合計', ot_pay: '支給対象時間', ot_date: '日付', ot_start: '開始', ot_end: '終了',

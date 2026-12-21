@@ -3,6 +3,8 @@
   const C = window.HR_CONFIG || {};
   const T = {
     en: {
+      q1: 'What is the trip for?', q2: 'How will you travel?', q3: 'Going', q4: 'Coming back', q5: 'Do you need a hotel?', q6: 'Who pays for the trip?', tp_from: 'From', tp_to: 'To', tp_dtime: 'Leaves at', tp_atime: 'Arrives at', tp_back_same: 'I come back the same way', tp_one_way: 'One way only', yes: 'Yes', no: 'No', tp_extra: '+ Add another stop', tp_stop: 'Stop', tp_ph_purpose: 'Example: visit to Jubail plant', tp_riyadh: 'Riyadh', tp_optional: 'optional',
+      tp_title: 'Application for Travel', tp_dept: 'Position / department', tp_purpose: 'Purpose of the trip', tp_legs: 'Flight / car details', tp_mode: 'By', m_car: 'Car', m_flight: 'Flight', m_train: 'Train', m_bus: 'Bus', tp_fno: 'Flight no.', tp_dep: 'Departure', tp_arr: 'Arrival', tp_date: 'Date', tp_time: 'Time', tp_place: 'Place', tp_add_leg: '+ Add another trip leg', tp_hotel: 'Hotel', tp_hotel_need: 'I need a hotel', tp_cin: 'Check in', tp_cout: 'Check out', tp_hname: 'Hotel name', tp_htel: 'Hotel phone', tp_add_hotel: '+ Add another hotel', tp_acc: 'Account (cost)', tp_own: 'Own A/C (RYD)', tp_tr: 'Transfer (section code)', tp_sec: 'Section code', tp_leg: 'Leg', remove: 'Remove', e_need_purpose: 'Please write the purpose of the trip.', e_need_leg: 'Please choose how you travel and fill the going date, from and to.',
       carry: 'Carry-over', carry_sub: 'Keep unused days for 3 more months', carry_days: 'Days to carry over', carry_hint: 'Unused annual leave you want to keep. If approved, you can use them within 3 months after your new leave year starts.', ok_carry: 'Thank you {name}. Your carry-over request for {days} days has been sent to HR.', form_how: 'Leave form', mode_fill: 'Fill it here', mode_upload: 'Upload the form', in_out: 'IN / OUT', inside: 'Inside KSA', outside: 'Outside KSA', contact: 'Contact during leave', sign_name: 'Your full name (as signature)', sign_draw: 'Draw your signature', optional: 'optional', clear: 'Clear', agree: 'I confirm the information above is correct.', e_need_name: 'Please type your full name.', e_need_agree: 'Please tick the confirmation box.', e_bad_carry: 'Please enter the number of days to carry over.',
       q_kind: 'What would you like to request?', leave: 'Leave', leave_sub: 'Annual, sick or other', trip_sub: 'Domestic or international', q_name: 'Choose your name', search_name: 'Search your name...', upload_form: 'Upload the approved request form', upload_hint: 'Drop the Word or PDF form here, or tap to choose', dates_hint: 'Same dates as in your form. HR will check them.', ok_email: 'You will get an email with the final decision.', e_need_file: 'Please attach the filled request form.', e_upload: 'The file could not be uploaded. Please try again.', title: 'Leave & Business Trip Request', sub: 'Submit your leave or business trip request.', new_tab: 'New request', track_tab: 'Track a request',
       emp_no: 'Employee no.', email: 'Your registered email', who_hint: 'We use these to confirm it is you. They must match HR records.',
@@ -17,6 +19,8 @@
       waiting_at: 'Waiting at: {stage}', approved_msg: 'Your request has been approved. Enjoy your time.', rejected_msg: 'Not approved at the {stage} step.', reason: 'Reason', days: 'days', hello: 'Hello {name}', bal_before: 'Balance before', this_req: 'This request', bal_after: 'Balance after approval', bal_now: 'Remaining balance', not_set: 'This page is not set up yet.'
     },
     ar: {
+      q1: 'وش الغرض من الانتداب؟', q2: 'كيف بتسافر؟', q3: 'الذهاب', q4: 'العودة', q5: 'تحتاج فندق؟', q6: 'مين يتحمل التكلفة؟', tp_from: 'من', tp_to: 'إلى', tp_dtime: 'وقت المغادرة', tp_atime: 'وقت الوصول', tp_back_same: 'برجع بنفس الطريقة', tp_one_way: 'ذهاب بس', yes: 'نعم', no: 'لا', tp_extra: '+ أضف محطة ثانية', tp_stop: 'محطة', tp_ph_purpose: 'مثال: زيارة مصنع الجبيل', tp_riyadh: 'Riyadh', tp_optional: 'اختياري',
+      tp_title: 'طلب الانتداب (Application for Travel)', tp_dept: 'الوظيفة / القسم', tp_purpose: 'الغرض من الانتداب', tp_legs: 'بيانات الطيران أو السيارة', tp_mode: 'الوسيلة', m_car: 'سيارة', m_flight: 'طيران', m_train: 'قطار', m_bus: 'باص', tp_fno: 'رقم الرحلة', tp_dep: 'المغادرة', tp_arr: 'الوصول', tp_date: 'التاريخ', tp_time: 'الوقت', tp_place: 'المكان', tp_add_leg: '+ أضف رحلة ثانية', tp_hotel: 'الفندق', tp_hotel_need: 'أحتاج فندق', tp_cin: 'تاريخ الدخول', tp_cout: 'تاريخ الخروج', tp_hname: 'اسم الفندق', tp_htel: 'رقم الفندق', tp_add_hotel: '+ أضف فندق ثاني', tp_acc: 'جهة التكلفة', tp_own: 'حساب الفرع (RYD)', tp_tr: 'تحويل (رمز القسم)', tp_sec: 'رمز القسم', tp_leg: 'رحلة', remove: 'حذف', e_need_purpose: 'اكتب الغرض من الانتداب.', e_need_leg: 'اختر وسيلة السفر وعبّي تاريخ الذهاب ومن وين وإلى وين.',
       carry: 'ترحيل إجازة', carry_sub: 'تحتفظ بالأيام المتبقية 3 أشهر إضافية', carry_days: 'عدد الأيام المطلوب ترحيلها', carry_hint: 'أيام الإجازة السنوية اللي ما استخدمتها وتبي تحتفظ فيها. إذا انعتمد الطلب تقدر تستخدمها خلال 3 أشهر من بداية سنة إجازتك الجديدة.', ok_carry: 'شكرا {name}. وصل طلب ترحيل {days} يوم إلى الموارد البشرية.', form_how: 'نموذج الإجازة', mode_fill: 'تعبئة هنا', mode_upload: 'رفع النموذج', in_out: 'داخل / خارج', inside: 'داخل المملكة', outside: 'خارج المملكة', contact: 'رقم التواصل أثناء الإجازة', sign_name: 'اسمك الكامل (كتوقيع)', sign_draw: 'ارسم توقيعك', optional: 'اختياري', clear: 'مسح', agree: 'أقر بأن البيانات أعلاه صحيحة.', e_need_name: 'اكتب اسمك الكامل.', e_need_agree: 'أشّر على مربع الإقرار.', e_bad_carry: 'اكتب عدد الأيام المطلوب ترحيلها.',
       q_kind: 'وش تبي تطلب؟', leave: 'إجازة', leave_sub: 'سنوية أو مرضية أو غيرها', trip_sub: 'داخلي أو خارجي', q_name: 'اختر اسمك', search_name: 'ابحث عن اسمك...', upload_form: 'ارفع نموذج الطلب المعتمد', upload_hint: 'اسحب نموذج Word أو PDF هنا، أو اضغط للاختيار', dates_hint: 'نفس التواريخ المكتوبة في النموذج، والموارد البشرية بتراجعها.', ok_email: 'بيوصلك إيميل بالقرار النهائي.', e_need_file: 'أرفق نموذج الطلب المعبأ.', e_upload: 'تعذر رفع الملف. حاول مرة أخرى.', title: 'طلب إجازة أو انتداب', sub: 'قدّم طلب الإجازة أو الانتداب.', new_tab: 'طلب جديد', track_tab: 'متابعة طلب',
       emp_no: 'الرقم الوظيفي', email: 'بريدك المسجل', who_hint: 'نستخدمها للتأكد من هويتك، ولازم تطابق سجلات الموارد البشرية.',
@@ -31,6 +35,8 @@
       waiting_at: 'الطلب الآن عند: {stage}', approved_msg: 'تم اعتماد طلبك. نتمنى لك وقتا طيبا.', rejected_msg: 'لم يعتمد الطلب في مرحلة {stage}.', reason: 'السبب', days: 'يوم', hello: 'أهلا {name}', bal_before: 'الرصيد قبل الطلب', this_req: 'هذا الطلب', bal_after: 'الرصيد بعد الاعتماد', bal_now: 'الرصيد المتبقي', not_set: 'هذه الصفحة غير مهيأة بعد.'
     },
     ja: {
+      q1: '出張の目的は？', q2: '移動手段は？', q3: '往路', q4: '復路', q5: 'ホテルは必要ですか？', q6: '費用負担', tp_from: '出発地', tp_to: '到着地', tp_dtime: '出発時刻', tp_atime: '到着時刻', tp_back_same: '同じ手段で戻る', tp_one_way: '片道のみ', yes: 'はい', no: 'いいえ', tp_extra: '+ 経由地を追加', tp_stop: '区間', tp_ph_purpose: '例：ジュベイル工場訪問', tp_riyadh: 'Riyadh', tp_optional: '任意',
+      tp_title: '出張申請書', tp_dept: '役職 / 部署', tp_purpose: '出張目的', tp_legs: 'フライト・車の情報', tp_mode: '手段', m_car: '車', m_flight: '飛行機', m_train: '電車', m_bus: 'バス', tp_fno: '便名', tp_dep: '出発', tp_arr: '到着', tp_date: '日付', tp_time: '時刻', tp_place: '場所', tp_add_leg: '+ 区間を追加', tp_hotel: '宿泊', tp_hotel_need: 'ホテルが必要', tp_cin: 'チェックイン', tp_cout: 'チェックアウト', tp_hname: 'ホテル名', tp_htel: 'ホテル電話番号', tp_add_hotel: '+ ホテルを追加', tp_acc: '費用負担', tp_own: '自部署（RYD）', tp_tr: '付替（部署コード）', tp_sec: '部署コード', tp_leg: '区間', remove: '削除', e_need_purpose: '出張目的を入力してください。', e_need_leg: '出発日と出発地を含む区間を1つ以上入力してください。',
       carry: '休暇繰越', carry_sub: '未使用日数をさらに3か月保持', carry_days: '繰越する日数', carry_hint: '使い切れなかった年次休暇です。承認されると、新しい休暇年度の開始から3か月以内に使えます。', ok_carry: '{name}さん、ありがとうございます。{days}日の繰越申請を人事に送信しました。', form_how: '休暇申請書', mode_fill: 'ここで記入', mode_upload: '申請書をアップロード', in_out: '国内 / 国外', inside: 'サウジ国内', outside: 'サウジ国外', contact: '休暇中の連絡先', sign_name: '氏名（署名として）', sign_draw: '署名を描く', optional: '任意', clear: 'クリア', agree: '上記の内容に相違ありません。', e_need_name: '氏名を入力してください。', e_need_agree: '確認欄にチェックしてください。', e_bad_carry: '繰越日数を入力してください。',
       q_kind: '申請の種類を選んでください', leave: '休暇', leave_sub: '年次、病気、その他', trip_sub: '国内または海外', q_name: 'お名前を選んでください', search_name: '名前を検索...', upload_form: '承認済み申請書をアップロード', upload_hint: 'WordまたはPDFの申請書をここにドロップ、またはタップして選択', dates_hint: '申請書と同じ日付を入力してください。人事が確認します。', ok_email: '最終結果はメールでお知らせします。', e_need_file: '記入済みの申請書を添付してください。', e_upload: 'ファイルをアップロードできませんでした。もう一度お試しください。', title: '休暇・出張申請', sub: '休暇または出張の申請を提出します。', new_tab: '新規申請', track_tab: '申請状況の確認',
       emp_no: '社員番号', email: '登録メールアドレス', who_hint: 'ご本人確認に使用します。人事の登録情報と一致している必要があります。',
@@ -123,7 +129,7 @@
       const carry = pickKind === 'carry_over';
       $('#r3').innerHTML = `<div class="r-who">${t('hello', { name: esc(nm(who).split(' ')[0]) })} 👋</div>
         <form class="form" id="rf">
-          <div class="field full"><label>${t('form_how')}</label><div class="r-seg"><button type="button" data-mode="fill" class="on">${t('mode_fill')}</button><button type="button" data-mode="upload">${t('mode_upload')}</button></div></div>
+          <div class="field full"><label>${pickKind === 'business_trip' ? t('tp_title') : t('form_how')}</label><div class="r-seg"><button type="button" data-mode="fill" class="on">${t('mode_fill')}</button><button type="button" data-mode="upload">${t('mode_upload')}</button></div></div>
           <div class="field full hidden" id="upbox"><label>${t('upload_form')} *</label><label class="drop" id="dz" style="padding:20px">${ic.up}<b id="fn">${t('upload_hint')}</b><small class="muted" id="fs">${t('attach_hint')}</small><input type="file" name="file" class="hidden" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label></div>
           ${pickKind === 'leave' ? `<div class="field full"><label>${t('type')}</label><select class="select input" name="kind">${(ltypes || []).filter((x) => x.code !== 'business_trip' && x.code !== 'carry_over').map((x) => `<option value="${esc(x.code)}">${esc(x[lang] || x.en)}</option>`).join('')}</select></div>` : `<input type="hidden" name="kind" value="${pickKind}">`}
           ${carry ? `<div class="field full"><label>${t('carry_days')} *</label><input class="input" type="number" name="cdays" min="0.5" step="0.5" required><span class="hint">${t('carry_hint')}</span></div>` : `
@@ -132,18 +138,78 @@
           <div class="full hint muted small" style="margin-top:-6px">${t('dates_hint')}</div>`}
           ${pickKind === 'business_trip' ? `<div class="field"><label>${t('scope')}</label><select class="select input" name="scope"><option value="domestic">${t('domestic')}</option><option value="international">${t('international')}</option></select></div><div class="field"><label>${t('destination')} *</label><input class="input" name="destination" required></div>` : ''}
           <div class="full" id="fillbox"><div class="form">
+            ${pickKind === 'business_trip' ? '<div class="full" id="tripbox"></div>' : ''}
             ${pickKind === 'leave' ? `<div class="field"><label>${t('in_out')}</label><select class="select input" name="inout"><option value="">-</option><option value="Inside KSA">${t('inside')}</option><option value="Outside KSA">${t('outside')}</option></select></div>
             <div class="field"><label>${t('contact')}</label><input class="input" name="contact" inputmode="tel"></div>` : ''}
             <div class="field full"><label>${t('sign_name')} *</label><input class="input" name="signed_name" value="${esc(who ? who.name_en || '' : '')}"></div>
             <div class="field full"><label>${t('sign_draw')} <span class="muted small">(${t('optional')})</span></label><canvas id="sig" class="r-sig" width="600" height="160"></canvas><button type="button" class="btn ghost sm" id="sigclr" style="margin-top:6px">${t('clear')}</button></div>
             <label class="full r-check"><input type="checkbox" name="agree"> <span>${t('agree')}</span></label>
           </div></div>
-          <div class="field full"><label>${t('notes')}</label><textarea class="input" name="notes" style="min-height:70px"></textarea></div>
+          <div class="field full"><label>${carry ? t('reason') : t('notes')}</label><textarea class="input" name="notes" style="min-height:70px"></textarea></div>
           <div class="full" id="rerr"></div>
           <div class="full"><button class="btn primary block" type="submit">${t('submit')}</button></div>
         </form>`;
       const f = $('#rf');
       let mode = 'fill';
+      const TR = { purpose: '', mode: '', go: { d: '', t: '', at: '', from: 'Riyadh', to: '', fno: '' }, back: true, ret: { d: '', t: '', at: '', fno: '' }, extra: [], hotel: null, h: { cin: '', cout: '', name: '', tel: '' }, acc: 'own', sec: '' };
+      const legsOf = () => {
+        const g = TR.go, out = [{ mode: TR.mode, fno: g.fno, dd: g.d, dt: g.t, dp: g.from, ad: g.d, at: g.at, ap: g.to }];
+        TR.extra.forEach((x) => out.push({ mode: TR.mode, fno: x.fno, dd: x.d, dt: x.t, dp: x.from, ad: x.d, at: x.at, ap: x.to }));
+        if (TR.back) { const last = out[out.length - 1]; out.push({ mode: TR.mode, fno: TR.ret.fno, dd: TR.ret.d, dt: TR.ret.t, dp: last.ap, ad: TR.ret.d, at: TR.ret.at, ap: g.from }); }
+        return out.filter((l) => l.dd || l.dp || l.ap);
+      };
+      const drawTrip = () => {
+        const tb = $('#tripbox');
+        if (!tb) return;
+        if (!document.getElementById('rtripcss')) { const st = document.createElement('style'); st.id = 'rtripcss'; st.textContent = '@keyframes rtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.r-trip{border:1px solid var(--line);border-radius:16px;padding:16px;background:#FCFCFE}.r-trip-h{font-weight:800;font-size:15px;margin-bottom:6px;line-height:1.4}.r-q2{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin:16px 0 8px;line-height:1.4}.r-q2 i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;display:grid;place-items:center;flex:none}.r-sec{animation:rtIn .25s ease both}.r-sec.hidden{display:none}.r-chips{display:flex;flex-wrap:wrap;gap:8px}.r-chip{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 16px;font:inherit;font-size:14px;cursor:pointer;line-height:1.35}.r-chip.on{background:var(--red);border-color:var(--red);color:#fff}.r-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.r-g2 .field label{font-size:12px}.r-leg{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;margin-top:8px}.r-leg-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;line-height:1.4}.r-addrow{width:100%;border:1.5px dashed #D8CFE6;background:#fff;border-radius:12px;padding:9px;font:inherit;font-size:13px;font-weight:700;color:var(--red);cursor:pointer;margin-top:8px}'; document.head.appendChild(st); }
+        const modes = ['car', 'flight', 'train', 'bus'];
+        const fl = TR.mode === 'flight';
+        const legBox = (o, key, withFrom) => `<div class="r-g2">
+          ${withFrom ? `<div class="field"><label>${t('tp_from')}</label><input class="input" data-o="${key}" data-k="from" value="${esc(o.from)}"></div><div class="field"><label>${t('tp_to')}</label><input class="input" data-o="${key}" data-k="to" value="${esc(o.to)}"></div>` : ''}
+          <div class="field"><label>${t('tp_date')}</label><input class="input" type="date" data-o="${key}" data-k="d" value="${o.d}"></div>
+          <div class="field"><label>${t('tp_dtime')}</label><input class="input" type="time" data-o="${key}" data-k="t" value="${o.t}"></div>
+          <div class="field"><label>${t('tp_atime')} <span class="muted small">(${t('tp_optional')})</span></label><input class="input" type="time" data-o="${key}" data-k="at" value="${o.at}"></div>
+          ${fl ? `<div class="field"><label>${t('tp_fno')}</label><input class="input" data-o="${key}" data-k="fno" value="${esc(o.fno)}" dir="ltr"></div>` : ''}
+        </div>`;
+        tb.innerHTML = `<div class="r-trip">
+          <div class="r-trip-h">${t('tp_title')}</div>
+          <div class="r-q2"><i>1</i>${t('q1')}</div>
+          <textarea class="input" data-tr="purpose" style="min-height:54px" placeholder="${esc(t('tp_ph_purpose'))}">${esc(TR.purpose)}</textarea>
+          <div class="r-sec" id="s2"><div class="r-q2"><i>2</i>${t('q2')}</div><div class="r-chips">${modes.map((m) => `<button type="button" class="r-chip ${TR.mode === m ? 'on' : ''}" data-mode2="${m}">${{ car: '🚗', flight: '✈️', train: '🚆', bus: '🚌' }[m]} ${t('m_' + m)}</button>`).join('')}</div></div>
+          <div class="r-sec" id="s3"><div class="r-q2"><i>3</i>${t('q3')}</div>${legBox(TR.go, 'go', true)}
+            ${TR.extra.map((x, i) => `<div class="r-leg"><div class="r-leg-h"><b>${t('tp_stop')} ${i + 2}</b><button type="button" class="btn ghost sm" data-xrm="${i}">${t('remove')}</button></div>${legBox(x, 'x' + i, true)}</div>`).join('')}
+            ${TR.extra.length < 5 ? `<button type="button" class="r-addrow" data-xadd>${t('tp_extra')}</button>` : ''}</div>
+          <div class="r-sec" id="s4"><div class="r-q2"><i>4</i>${t('q4')}</div><div class="r-chips"><button type="button" class="r-chip ${TR.back ? 'on' : ''}" data-back="1">${t('tp_back_same')}</button><button type="button" class="r-chip ${!TR.back ? 'on' : ''}" data-back="0">${t('tp_one_way')}</button></div>
+            ${TR.back ? `<div style="margin-top:8px">${legBox(TR.ret, 'ret', false)}</div>` : ''}</div>
+          <div class="r-sec" id="s5"><div class="r-q2"><i>5</i>${t('q5')}</div><div class="r-chips"><button type="button" class="r-chip ${TR.hotel === true ? 'on' : ''}" data-hotel="1">🏨 ${t('yes')}</button><button type="button" class="r-chip ${TR.hotel === false ? 'on' : ''}" data-hotel="0">${t('no')}</button></div>
+            ${TR.hotel ? `<div class="r-g2" style="margin-top:8px"><div class="field" style="grid-column:1/-1"><label>${t('tp_hname')}</label><input class="input" data-hh="name" value="${esc(TR.h.name)}"></div><div class="field"><label>${t('tp_cin')}</label><input class="input" type="date" data-hh="cin" value="${TR.h.cin}"></div><div class="field"><label>${t('tp_cout')}</label><input class="input" type="date" data-hh="cout" value="${TR.h.cout}"></div><div class="field" style="grid-column:1/-1"><label>${t('tp_htel')} <span class="muted small">(${t('tp_optional')})</span></label><input class="input" data-hh="tel" value="${esc(TR.h.tel)}" inputmode="tel" dir="ltr"></div></div>` : ''}</div>
+          <div class="r-sec" id="s6"><div class="r-q2"><i>6</i>${t('q6')}</div><div class="r-chips"><button type="button" class="r-chip ${TR.acc === 'own' ? 'on' : ''}" data-acc="own">${t('tp_own')}</button><button type="button" class="r-chip ${TR.acc === 'transfer' ? 'on' : ''}" data-acc="transfer">${t('tp_tr')}</button></div>
+            ${TR.acc === 'transfer' ? `<input class="input" style="margin-top:8px" data-tr="sec" value="${esc(TR.sec)}" placeholder="${esc(t('tp_sec'))}">` : ''}</div>
+        </div>`;
+        const obj = (k) => (k === 'go' ? TR.go : k === 'ret' ? TR.ret : TR.extra[+k.slice(1)]);
+        $$('[data-tr]', tb).forEach((x) => (x.oninput = () => { TR[x.dataset.tr] = x.value; reveal(); }));
+        $$('[data-o]', tb).forEach((x) => (x.oninput = () => { obj(x.dataset.o)[x.dataset.k] = x.value; reveal(); }));
+        $$('[data-hh]', tb).forEach((x) => (x.oninput = () => { TR.h[x.dataset.hh] = x.value; }));
+        $$('[data-mode2]', tb).forEach((b) => (b.onclick = () => { TR.mode = b.dataset.mode2; drawTrip(); }));
+        $$('[data-back]', tb).forEach((b) => (b.onclick = () => { TR.back = b.dataset.back === '1'; drawTrip(); }));
+        $$('[data-hotel]', tb).forEach((b) => (b.onclick = () => { TR.hotel = b.dataset.hotel === '1'; if (TR.hotel) { TR.h.cin = TR.h.cin || TR.go.d; TR.h.cout = TR.h.cout || TR.ret.d || (f.end && f.end.value) || ''; } drawTrip(); }));
+        $$('[data-acc]', tb).forEach((b) => (b.onclick = () => { TR.acc = b.dataset.acc; drawTrip(); }));
+        $$('[data-xrm]', tb).forEach((b) => (b.onclick = () => { TR.extra.splice(+b.dataset.xrm, 1); drawTrip(); }));
+        const xa = $('[data-xadd]', tb);
+        if (xa) xa.onclick = () => { const p = TR.extra.length ? TR.extra[TR.extra.length - 1] : TR.go; TR.extra.push({ d: p.d, t: '', at: '', from: p.to, to: '', fno: '' }); drawTrip(); };
+        reveal();
+      };
+      const reveal = () => {
+        const on = (id, v) => { const el = $('#' + id); if (el) el.classList.toggle('hidden', !v); };
+        const a = !!TR.purpose.trim(), b = a && !!TR.mode, c = b && !!(TR.go.d && TR.go.from.trim() && TR.go.to.trim());
+        on('s2', a); on('s3', b); on('s4', c); on('s5', c); on('s6', c && TR.hotel !== null);
+      };
+      drawTrip();
+      if (pickKind === 'business_trip' && f.start) {
+        f.start.addEventListener('change', () => { if (!TR.go.d) { TR.go.d = f.start.value; drawTrip(); } });
+        f.end.addEventListener('change', () => { if (!TR.ret.d) { TR.ret.d = f.end.value; drawTrip(); } });
+        if (f.destination) f.destination.addEventListener('input', () => { if (!TR.go.to || TR.go.to === TR._lastDest) { TR.go.to = f.destination.value; TR._lastDest = f.destination.value; const el = $('[data-o="go"][data-k="to"]'); if (el) el.value = TR.go.to; reveal(); } });
+      }
       $$('[data-mode]', f).forEach((b) => (b.onclick = () => { mode = b.dataset.mode; $$('[data-mode]', f).forEach((x) => x.classList.toggle('on', x === b)); $('#upbox').classList.toggle('hidden', mode !== 'upload'); $('#fillbox').classList.toggle('hidden', mode !== 'fill'); }));
       const cv = $('#sig'); const cx = cv.getContext('2d'); let drawing = false, signed = false;
       cx.lineWidth = 2.6; cx.lineCap = 'round'; cx.strokeStyle = '#1F2937';
@@ -172,7 +238,12 @@
         } else {
           if (!f.signed_name.value.trim()) return err('e_need_name');
           if (!f.agree.checked) return err('e_need_agree');
+          if (pickKind === 'business_trip') {
+            if (!TR.purpose.trim()) return err('e_need_purpose');
+            if (!TR.mode || !TR.go.d || !TR.go.from.trim() || !TR.go.to.trim()) return err('e_need_leg');
+          }
           form = { signed_name: f.signed_name.value.trim(), in_out: f.inout ? f.inout.value : null, contact: f.contact ? f.contact.value.trim() : null, signature: signed ? cv.toDataURL('image/png') : null, signed_at: new Date().toISOString() };
+          if (pickKind === 'business_trip') form.trip = { purpose: TR.purpose.trim(), legs: legsOf(), hotels: TR.hotel ? [TR.h] : [], account: TR.acc, sec: TR.acc === 'transfer' ? TR.sec.trim() : '' };
         }
         btn.disabled = true;
         btn.textContent = t('sending');
