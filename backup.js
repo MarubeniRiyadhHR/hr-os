@@ -76,6 +76,7 @@
   const TABLES = [
     ['employees', 'Employees', 'full_name_en'],
     ['leave_requests', 'Leave & Trips', 'start_date'],
+    ['ot_entries', 'Overtime', 'work_date'],
     ['attendance', 'Attendance', 'work_date'],
     ['violations', 'Violations', 'date_from'],
     ['violation_types', 'Violation Types', 'code'],

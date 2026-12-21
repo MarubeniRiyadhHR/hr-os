@@ -943,7 +943,7 @@
     const body = $('#sbody');
     const views = {
       modules: () => {
-        const MODS = [['leave', 'calendar'], ['exec', 'chart'], ['dash', 'home'], ['manager', 'inbox'], ['attendance', 'clock'], ['letters', 'file'], ['documents', 'folder'], ['automation', 'zap'], ['portal', 'portal'], ['regs', 'book'], ['assistant', 'sparkle']];
+        const MODS = [['leave', 'calendar'], ['overtime', 'clock'], ['exec', 'chart'], ['dash', 'home'], ['manager', 'inbox'], ['attendance', 'clock'], ['letters', 'file'], ['documents', 'folder'], ['automation', 'zap'], ['portal', 'portal'], ['regs', 'book'], ['assistant', 'sparkle']];
         const cur = S.cfg.modules || {};
         body.innerHTML = `<div class="alert info">${ic('info')}<div>${t('modules_hint')}</div></div>
           <div class="grid g2">${MODS.map(([k, icn]) => `<div class="rule"><div class="em">${ic(icn)}</div><div class="tx"><b>${t(k === 'assistant' ? 'bot_name' : 'nav_' + k)}</b><span>${t('mod_' + k)}</span></div>${k === 'leave' ? HR.badge(t('always_on'), 'green') : `<label class="check"><input type="checkbox" data-mod="${k}" ${cur[k] !== false ? 'checked' : ''} ${HR.can.admin() ? '' : 'disabled'}> ${t('enabled')}</label>`}</div>`).join('')}</div>`;

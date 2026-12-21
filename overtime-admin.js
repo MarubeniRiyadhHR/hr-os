@@ -1,0 +1,356 @@
+(function () {
+  'use strict';
+  const HR = window.HR, S = HR.S, t = HR.t, esc = HR.esc, $ = HR.$, $$ = HR.$$, ic = HR.ic, q = HR.q;
+
+  // ---------------------------------------------------------------- i18n
+  const L = window.HR_I18N = window.HR_I18N || {};
+  Object.assign(L.en = L.en || {}, {
+    nav_overtime: 'Overtime', mod_overtime: 'Drivers log their trips from the phone. Monthly overtime summary with rates.',
+    ot_summary: 'Monthly summary', ot_records: 'All records', ot_settings: 'Settings', ot_link: 'Drivers link', ot_link_hint: 'Send this link to the drivers on WhatsApp. They open it on the phone, pick their name and log their trips. No account needed. Tip: they can add it to the home screen.',
+    ot_export: 'Export to Excel', ot_k_drivers: 'Drivers with entries', ot_k_trips: 'Trips', ot_k_worked: 'Hours worked', ot_k_ot: 'Overtime hours', ot_k_pay: 'Payable hours',
+    ot_driver: 'Driver', ot_days: 'Days', ot_trips: 'Trips', ot_worked: 'Worked', ot_total: 'Total OT', ot_pay: 'Payable hours', ot_date: 'Date', ot_start: 'Start', ot_end: 'End',
+    ot_dur: 'Duration', ot_route: 'Destination', ot_pass: 'Passengers', ot_comment: 'Comment', ot_edited: 'Edited by driver', ot_weekend: 'Weekend', ot_all_drivers: 'All drivers',
+    ot_none: 'No entries for this month yet.', ot_details: 'Details', ot_del_q: 'Delete this trip?', ot_sum_row: 'Total',
+    ot_s_hours: 'Regular working hours (Sun to Thu)', ot_s_hours_n: 'Time outside these hours counts as overtime. Friday and Saturday count fully as overtime.', ot_from: 'From', ot_to: 'To',
+    ot_s_rates: 'Overtime rates', ot_s_low: 'Working days ×', ot_s_high: 'Weekend and night hours ×', ot_s_night: 'Night hours on working days', ot_s_rates_n: 'Payable hours = overtime hours × rate. On working days the night hours use the higher rate.',
+    ot_s_edit: 'Drivers can edit their entries for (days)', ot_s_drivers: 'Drivers', ot_s_routes: 'Destinations', ot_s_pass: 'Passengers', ot_new_name: 'New name', ot_name_en: 'Name in English', ot_name_ar: 'Name in Arabic', ot_add: 'Add', ot_save: 'Save settings',
+    ot_rule: 'Working days: overtime ×{lo}, night hours ({ns} to {ne}) ×{hi}. Weekend: ×{hi}.', ot_h: 'h',
+    ot_p_cycle: 'Pay cycle', ot_p_week: 'Week', ot_p_custom: 'From - To', ot_week_of: 'Week of', ot_print: 'Print', ot_pdf: 'Download PDF', ot_dup: 'Duplicate', ot_dups: '{n} duplicate(s)',
+    ot_dup_note: 'Rows marked Duplicate are exact copies of an earlier entry (same driver, day, times and destination). They are not counted twice in the hours.',
+    ot_s_cycle: 'Pay cycle starts on day', ot_s_cycle_n: 'Example: 16 means from the 16th of each month to the 15th of the next.', ot_report: 'Overtime Report', ot_period: 'Period', ot_generated: 'Generated', ot_k_dups: 'Duplicates'
+  });
+  Object.assign(L.ar = L.ar || {}, {
+    nav_overtime: 'العمل الإضافي', mod_overtime: 'السائقين يسجلون مشاويرهم من الجوال، مع ملخص شهري للإضافي والمعاملات.',
+    ot_summary: 'الملخص الشهري', ot_records: 'كل السجلات', ot_settings: 'الإعدادات', ot_link: 'رابط السائقين', ot_link_hint: 'أرسل هذا الرابط للسائقين بالواتساب. يفتحونه من الجوال ويختارون أسماءهم ويسجلون مشاويرهم، بدون حساب. ويقدرون يضيفونه للشاشة الرئيسية.',
+    ot_export: 'تصدير Excel', ot_k_drivers: 'سائقين سجلوا', ot_k_trips: 'المشاوير', ot_k_worked: 'ساعات العمل', ot_k_ot: 'ساعات الإضافي', ot_k_pay: 'الساعات المستحقة',
+    ot_driver: 'السائق', ot_days: 'الأيام', ot_trips: 'المشاوير', ot_worked: 'ساعات العمل', ot_total: 'إجمالي الإضافي', ot_pay: 'الساعات المستحقة', ot_date: 'التاريخ', ot_start: 'البداية', ot_end: 'النهاية',
+    ot_dur: 'المدة', ot_route: 'الوجهة', ot_pass: 'الركاب', ot_comment: 'ملاحظة', ot_edited: 'عدّله السائق', ot_weekend: 'ويكند', ot_all_drivers: 'كل السائقين',
+    ot_none: 'ما فيه سجلات لهذا الشهر.', ot_details: 'التفاصيل', ot_del_q: 'تحذف هذا المشوار؟', ot_sum_row: 'المجموع',
+    ot_s_hours: 'ساعات الدوام الرسمي (الأحد إلى الخميس)', ot_s_hours_n: 'أي وقت برا هذي الساعات ينحسب إضافي. الجمعة والسبت تنحسب كلها إضافي.', ot_from: 'من', ot_to: 'إلى',
+    ot_s_rates: 'معاملات الإضافي', ot_s_low: 'أيام العمل ×', ot_s_high: 'الويكند والساعات الليلية ×', ot_s_night: 'الساعات الليلية في أيام العمل', ot_s_rates_n: 'الساعات المستحقة = ساعات الإضافي × المعامل. في أيام العمل الساعات الليلية تنحسب بالمعامل الأعلى.',
+    ot_s_edit: 'السائق يقدر يعدل مشاويره خلال (أيام)', ot_s_drivers: 'السائقين', ot_s_routes: 'الوجهات', ot_s_pass: 'الركاب', ot_new_name: 'اسم جديد', ot_name_en: 'الاسم بالإنجليزي', ot_name_ar: 'الاسم بالعربي', ot_add: 'إضافة', ot_save: 'حفظ الإعدادات',
+    ot_rule: 'أيام العمل: الإضافي ×{lo}، والساعات الليلية ({ns} إلى {ne}) ×{hi}. الويكند: ×{hi}.', ot_h: 'س',
+    ot_p_cycle: 'دورة الرواتب', ot_p_week: 'أسبوع', ot_p_custom: 'من - إلى', ot_week_of: 'أسبوع يوم', ot_print: 'طباعة', ot_pdf: 'تحميل PDF', ot_dup: 'مكرر', ot_dups: '{n} مكرر',
+    ot_dup_note: 'السطور اللي عليها "مكرر" نسخة مطابقة لإدخال سابق (نفس السائق واليوم والأوقات والوجهة). وما تنحسب ساعاتها مرتين.',
+    ot_s_cycle: 'دورة الرواتب تبدأ يوم', ot_s_cycle_n: 'مثال: 16 يعني من يوم 16 في كل شهر إلى يوم 15 من الشهر اللي بعده.', ot_report: 'تقرير العمل الإضافي', ot_period: 'الفترة', ot_generated: 'تاريخ الإصدار', ot_k_dups: 'مكرر'
+  });
+  Object.assign(L.ja = L.ja || {}, {
+    nav_overtime: '残業', mod_overtime: 'ドライバーがスマホで運転を記録。割増率付きの月次残業集計。',
+    ot_summary: '月次集計', ot_records: '全記録', ot_settings: '設定', ot_link: 'ドライバー用リンク', ot_link_hint: 'このリンクをWhatsAppでドライバーに送ってください。スマホで開き、名前を選んで運転を記録します。アカウントは不要です。ホーム画面に追加できます。',
+    ot_export: 'Excelに出力', ot_k_drivers: '記録のあるドライバー', ot_k_trips: '運転数', ot_k_worked: '勤務時間', ot_k_ot: '残業時間', ot_k_pay: '支給対象時間',
+    ot_driver: 'ドライバー', ot_days: '日数', ot_trips: '運転数', ot_worked: '勤務時間', ot_total: '残業合計', ot_pay: '支給対象時間', ot_date: '日付', ot_start: '開始', ot_end: '終了',
+    ot_dur: '時間', ot_route: '行き先', ot_pass: '同乗者', ot_comment: 'コメント', ot_edited: 'ドライバーが編集', ot_weekend: '週末', ot_all_drivers: '全ドライバー',
+    ot_none: '今月の記録はまだありません。', ot_details: '詳細', ot_del_q: 'この運転を削除しますか？', ot_sum_row: '合計',
+    ot_s_hours: '所定勤務時間（日〜木）', ot_s_hours_n: 'この時間外は残業になります。金曜・土曜はすべて残業です。', ot_from: '開始', ot_to: '終了',
+    ot_s_rates: '割増率', ot_s_low: '平日 ×', ot_s_high: '週末・深夜 ×', ot_s_night: '平日の深夜時間帯', ot_s_rates_n: '支給対象時間 = 残業時間 × 割増率。平日の深夜時間帯は高い方の率です。',
+    ot_s_edit: 'ドライバーが編集できる日数', ot_s_drivers: 'ドライバー', ot_s_routes: '行き先', ot_s_pass: '同乗者', ot_new_name: '新しい名前', ot_name_en: '英語名', ot_name_ar: 'アラビア語名', ot_add: '追加', ot_save: '設定を保存',
+    ot_rule: '平日：残業 ×{lo}、深夜（{ns}〜{ne}）×{hi}。週末：×{hi}。', ot_h: '時間',
+    ot_p_cycle: '給与期間', ot_p_week: '週', ot_p_custom: '期間指定', ot_week_of: '週（日付）', ot_print: '印刷', ot_pdf: 'PDFをダウンロード', ot_dup: '重複', ot_dups: '重複{n}件',
+    ot_dup_note: '「重複」は以前の記録と完全に同じ内容（同じドライバー・日付・時刻・行き先）です。時間は二重に計算されません。',
+    ot_s_cycle: '給与期間の開始日', ot_s_cycle_n: '例：16は毎月16日から翌月15日まで。', ot_report: '残業レポート', ot_period: '期間', ot_generated: '作成日', ot_k_dups: '重複'
+  });
+
+  // ---------------------------------------------------------------- settings + calc
+  const DEF = {
+    regStart: '07:40', regEnd: '17:30', rateLow: 1.5, rateHigh: 2, nightStart: '00:00', nightEnd: '06:00', weekend: [5, 6], editDays: 7, cycleStart: 16,
+    drivers: ['ADNAN', 'MITHAQ', 'RASHEED', 'ANAMUL', 'MAURICIO'],
+    routes: [{ en: 'Office', ar: 'المكتب' }, { en: 'GM KAFD', ar: 'كافد' }, { en: 'Nakhla', ar: 'النخلة' }, { en: 'Bank', ar: 'البنك' }, { en: 'Airport', ar: 'المطار' }, { en: 'Mauri', ar: 'موري الطباخ' }, { en: 'Hotel', ar: 'الفندق' }, { en: 'Shopping', ar: 'تسوق' }],
+    passengers: ['Toyoda-san', 'Mizunoya-san', 'Anamul-san', 'A.Razzak-san', 'Alsalem-san', 'Lama-san', 'Khadijah-san', 'Yasser-san', 'Jehad-san', 'Kita-san']
+  };
+  const cfg = () => Object.assign({}, DEF, S.cfg.overtime || {});
+  const mins = (s) => { if (!s) return null; const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); };
+  const span = (a, b) => { const x = mins(a), y0 = mins(b); if (x == null || y0 == null) return null; let y = y0; if (y <= x) y += 1440; return [x, y]; };
+  const isWk = (d) => cfg().weekend.includes(HR.parse(d).getDay());
+  const dec = (m) => Math.round((m / 60) * 100) / 100;
+  const fmtH = (m) => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? `${h}:${HR.pad(r)}` : `0:${HR.pad(r)}`; };
+  const routeLabel = (en) => { const r = cfg().routes.find((x) => x.en === en); return r ? (S.lang === 'ar' ? r.ar || r.en : r.en) : en; };
+
+  // one driver, one day: merge overlapping trips, gaps between trips do not count
+  HR.otDay = (date, rows) => {
+    const c = cfg();
+    const iv = rows.map((r) => span(r.start_time, r.end_time)).filter(Boolean).sort((a, b) => a[0] - b[0]);
+    const mg = [];
+    iv.forEach((x) => { const l = mg[mg.length - 1]; if (l && x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else mg.push([...x]); });
+    const worked = mg.reduce((s, x) => s + x[1] - x[0], 0);
+    const ov = (x, y) => mg.reduce((s, [a, b]) => s + Math.max(0, Math.min(b, y) - Math.max(a, x)), 0);
+    const lo = +c.rateLow || 1.5, hi = +c.rateHigh || 2;
+    if (isWk(date)) return { worked, ot: worked, otLo: 0, otHi: worked, pay: worked * hi, wk: true };
+    const ot = worked - ov(mins(c.regStart), mins(c.regEnd));
+    let ns = mins(c.nightStart), ne = mins(c.nightEnd);
+    if (ne <= ns) ne += 1440;
+    const night = Math.min(ot, ov(ns, ne) + ov(ns + 1440, ne + 1440));
+    return { worked, ot, otLo: ot - night, otHi: night, pay: (ot - night) * lo + night * hi, wk: false };
+  };
+  const summarize = (rows) => {
+    const by = {};
+    rows.forEach((r) => { by[r.driver] = by[r.driver] || {}; (by[r.driver][r.work_date] = by[r.driver][r.work_date] || []).push(r); });
+    return Object.keys(by).sort().map((d) => {
+      const a = { worked: 0, ot: 0, otLo: 0, otHi: 0, pay: 0 }, dayList = [];
+      let trips = 0;
+      Object.keys(by[d]).sort().forEach((date) => {
+        const c = HR.otDay(date, by[d][date]);
+        Object.keys(a).forEach((k) => (a[k] += c[k]));
+        trips += by[d][date].length;
+        dayList.push({ date, rows: by[d][date].sort((x, y) => (x.start_time < y.start_time ? -1 : 1)), ...c });
+      });
+      return { driver: d, days: dayList.length, trips, ...a, dayList };
+    });
+  };
+  const monthRange = (ym) => { const [y, m] = ym.split('-').map(Number); return [`${ym}-01`, HR.iso(new Date(y, m, 0))]; };
+  HR.otLink = () => location.href.split('#')[0].replace(/[^/]*$/, '') + 'overtime.html';
+
+  // ---------------------------------------------------------------- view
+  // pay cycle: from day N of a month to day N-1 of the next month
+  HR.otCycle = (ds) => {
+    const n = Math.min(28, Math.max(1, +cfg().cycleStart || 16));
+    const d = HR.parse(ds || HR.today());
+    const st = d.getDate() >= n ? new Date(d.getFullYear(), d.getMonth(), n) : new Date(d.getFullYear(), d.getMonth() - 1, n);
+    return { start: HR.iso(st), end: HR.iso(new Date(st.getFullYear(), st.getMonth() + 1, n - 1)) };
+  };
+  // exact duplicates: same driver, day, start, end and destination. The first one is the original.
+  HR.otDupes = (rows) => {
+    const seen = {}, dup = new Set();
+    [...rows].sort((a, b) => (a.created_at < b.created_at ? -1 : 1)).forEach((r) => {
+      const k = [r.driver, r.work_date, HR.time(r.start_time), HR.time(r.end_time), r.route].join('|');
+      if (seen[k]) dup.add(r.id); else seen[k] = 1;
+    });
+    return dup;
+  };
+  const rangeLabel = (a, b) => `${HR.fmtDate(a, { day: 'numeric', month: 'short' })} - ${HR.fmtDate(b, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+
+  // ---------------------------------------------------------------- view
+  HR.views.overtime = async (v) => {
+    let mode = 'cycle', cyc = HR.otCycle(), wkDay = HR.today(), cFrom = cyc.start, cTo = cyc.end;
+    let tab = 'summary', rows = [], drvF = '', dup = new Set();
+    const period = () => {
+      if (mode === 'cycle') return [cyc.start, cyc.end];
+      if (mode === 'week') { const d = HR.parse(wkDay); const s0 = HR.addDays(wkDay, -d.getDay()); return [s0, HR.addDays(s0, 6)]; }
+      return cFrom <= cTo ? [cFrom, cTo] : [cTo, cFrom];
+    };
+    v.innerHTML = `
+      <div class="ptabs" id="otabs">${['summary', 'records', 'settings'].map((k) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${t('ot_' + k)}</button>`).join('')}</div>
+      <div id="otools">
+        <div class="filters">
+          <div class="r-seg" id="pmode" style="flex:none">${['cycle', 'week', 'custom'].map((k) => `<button type="button" data-m="${k}" class="${k === mode ? 'on' : ''}" style="padding:7px 12px">${t('ot_p_' + k)}</button>`).join('')}</div>
+          <div id="pctl" class="flex"></div>
+          <select class="select input" id="odrv" style="width:auto"></select>
+          <div class="grow"></div>
+        </div>
+        <div class="toolbar">
+          <span class="small muted" id="orule"></span>
+          <div class="grow"></div>
+          <button class="btn" id="oprint">${ic('printer')}${t('ot_print')}</button>
+          <button class="btn" id="opdf">${ic('download')}${t('ot_pdf')}</button>
+          <button class="btn" id="oexp">${ic('download')}${t('ot_export')}</button>
+          <button class="btn primary" id="olink">${ic('link')}${t('ot_link')}</button>
+        </div>
+      </div>
+      <div id="obody"></div>`;
+    const body = $('#obody');
+    const drawCtl = () => {
+      const [a, b] = period();
+      if (mode === 'cycle') $('#pctl').innerHTML = `<button class="btn sm" id="pprev">${ic(S.lang === 'ar' ? 'right' : 'left')}</button><b class="small" style="min-width:170px;text-align:center">${rangeLabel(a, b)}</b><button class="btn sm" id="pnext">${ic(S.lang === 'ar' ? 'left' : 'right')}</button>`;
+      if (mode === 'week') $('#pctl').innerHTML = `<label class="fdate"><span>${t('ot_week_of')}</span><input class="input" type="date" id="pwk" value="${wkDay}"></label><span class="small muted">${rangeLabel(a, b)}</span>`;
+      if (mode === 'custom') $('#pctl').innerHTML = `<label class="fdate"><span>${t('ms_from')}</span><input class="input" type="date" id="pf" value="${cFrom}"></label><label class="fdate"><span>${t('ms_to')}</span><input class="input" type="date" id="pt" value="${cTo}"></label>`;
+      const mv = (n) => { const d = HR.parse(cyc.start); cyc = HR.otCycle(HR.iso(new Date(d.getFullYear(), d.getMonth() + n, d.getDate()))); drawCtl(); load(); };
+      if ($('#pprev')) { $('#pprev').onclick = () => mv(-1); $('#pnext').onclick = () => mv(1); }
+      if ($('#pwk')) $('#pwk').onchange = (e) => { if (e.target.value) { wkDay = e.target.value; drawCtl(); load(); } };
+      if ($('#pf')) { $('#pf').onchange = (e) => { if (e.target.value) { cFrom = e.target.value; load(); } }; $('#pt').onchange = (e) => { if (e.target.value) { cTo = e.target.value; load(); } }; }
+    };
+    const drawDrv = () => {
+      const drivers = [...new Set([...cfg().drivers, ...rows.map((r) => r.driver)])];
+      $('#odrv').innerHTML = [`<option value="">${t('ot_all_drivers')}</option>`, ...drivers.map((d) => `<option ${d === drvF ? 'selected' : ''}>${esc(d)}</option>`)].join('');
+    };
+    $('#odrv').onchange = (e) => { drvF = e.target.value; draw(); };
+    $$('#pmode button').forEach((b) => (b.onclick = () => { mode = b.dataset.m; $$('#pmode button').forEach((x) => x.classList.toggle('on', x === b)); drawCtl(); load(); }));
+    const view = () => rows.filter((r) => !drvF || r.driver === drvF);
+    const load = async () => {
+      body.innerHTML = HR.spinner();
+      const [a, b] = period();
+      rows = await q(HR.sb().from('ot_entries').select('*').gte('work_date', a).lte('work_date', b).order('work_date').order('start_time'));
+      dup = HR.otDupes(rows);
+      drawDrv();
+      draw();
+    };
+    const draw = () => {
+      const c = cfg();
+      $('#orule').textContent = t('ot_rule', { lo: c.rateLow, hi: c.rateHigh, ns: c.nightStart, ne: c.nightEnd });
+      $('#otools').classList.toggle('hidden', tab === 'settings');
+      if (tab === 'summary') drawSummary();
+      if (tab === 'records') drawRecords();
+      if (tab === 'settings') drawSettings();
+    };
+    const dupBadge = (r) => (dup.has(r.id) ? ' ' + HR.badge(t('ot_dup'), 'red') : '');
+    const dupStyle = (r) => (dup.has(r.id) ? ' style="background:#FDECEE"' : '');
+
+    const drawSummary = () => {
+      const list = view(), sum = summarize(list), c = cfg();
+      const tot = { trips: 0, days: 0, worked: 0, ot: 0, otLo: 0, otHi: 0, pay: 0 };
+      sum.forEach((s) => Object.keys(tot).forEach((k) => (tot[k] += s[k])));
+      const nd = list.filter((r) => dup.has(r.id)).length;
+      const unit = `<span class="unit"> ${t('ot_h')}</span>`;
+      body.innerHTML = `
+        ${nd ? `<div class="alert err">${ic('alert')}<div><b>${t('ot_dups', { n: nd })}</b>. ${t('ot_dup_note')}</div></div>` : ''}
+        <div class="grid g4">
+          ${HR.kpi(t('ot_k_trips'), HR.int(tot.trips), `${sum.length} ${esc(t('ot_k_drivers'))}`, 'briefcase', 'blue')}
+          ${HR.kpi(t('ot_k_worked'), fmtH(tot.worked) + unit, '', 'clock', 'green')}
+          ${HR.kpi(t('ot_k_ot'), fmtH(tot.ot) + unit, `×${c.rateLow} ${fmtH(tot.otLo)} . ×${c.rateHigh} ${fmtH(tot.otHi)}`, 'trend', 'amber')}
+          ${HR.kpi(t('ot_k_pay'), dec(tot.pay) + unit, '', 'check', 'red')}
+        </div>
+        <div class="card mt"><div class="table-wrap">${sum.length ? `<table class="t" style="min-width:760px"><thead><tr>
+          <th>${t('ot_driver')}</th><th class="num">${t('ot_days')}</th><th class="num">${t('ot_trips')}</th><th class="num">${t('ot_worked')}</th><th class="num">OT ×${c.rateLow}</th><th class="num">OT ×${c.rateHigh}</th><th class="num">${t('ot_total')}</th><th class="num">${t('ot_pay')}</th></tr></thead><tbody>
+          ${sum.map((s) => { const n = list.filter((r) => r.driver === s.driver && dup.has(r.id)).length; return `<tr class="click" data-drv="${esc(s.driver)}"><td><b>${esc(s.driver)}</b>${n ? ' ' + HR.badge(t('ot_dups', { n }), 'red') : ''}</td><td class="num">${s.days}</td><td class="num">${s.trips}</td><td class="num">${fmtH(s.worked)}</td><td class="num">${fmtH(s.otLo)}</td><td class="num">${fmtH(s.otHi)}</td><td class="num">${fmtH(s.ot)}</td><td class="num">${HR.badge(dec(s.pay) + ' ' + t('ot_h'), 'red')}</td></tr>`; }).join('')}
+          <tr><td><b>${t('ot_sum_row')}</b></td><td class="num"><b>${tot.days}</b></td><td class="num"><b>${tot.trips}</b></td><td class="num"><b>${fmtH(tot.worked)}</b></td><td class="num"><b>${fmtH(tot.otLo)}</b></td><td class="num"><b>${fmtH(tot.otHi)}</b></td><td class="num"><b>${fmtH(tot.ot)}</b></td><td class="num"><b>${dec(tot.pay)} ${t('ot_h')}</b></td></tr>
+          </tbody></table>` : HR.empty(t('ot_none'), 'clock')}</div></div>
+        <div id="odet"></div>`;
+      $$('[data-drv]', body).forEach((tr) => (tr.onclick = () => detail(sum.find((s) => s.driver === tr.dataset.drv))));
+      if (drvF && sum.length === 1) detail(sum[0], true);
+    };
+    const detail = (s, quiet) => {
+      const c = cfg();
+      $('#odet').innerHTML = `<div class="card mt"><div class="card-h"><h3>${esc(s.driver)} . ${t('ot_details')}</h3><button class="btn sm ghost" id="odx">${ic('x')}</button></div><div class="table-wrap"><table class="t" style="min-width:880px"><thead><tr>
+        <th>${t('ot_date')}</th><th>${t('ot_start')}</th><th>${t('ot_end')}</th><th>${t('ot_route')}</th><th>${t('ot_pass')}</th><th>${t('ot_comment')}</th><th class="num">${t('ot_worked')}</th><th class="num">OT ×${c.rateLow}</th><th class="num">OT ×${c.rateHigh}</th><th class="num">${t('ot_pay')}</th></tr></thead><tbody>
+        ${s.dayList.map((d) => d.rows.map((r, j) => `<tr${dupStyle(r)}>
+          ${j === 0 ? `<td rowspan="${d.rows.length}" class="nowrap" style="background:#fff"><b>${HR.fmtDay(d.date)}</b>${d.wk ? `<div>${HR.badge(t('ot_weekend'), 'amber')}</div>` : ''}</td>` : ''}
+          <td class="nowrap">${HR.time(r.start_time)}</td><td class="nowrap">${HR.time(r.end_time)}</td><td>${esc(routeLabel(r.route))}${dupBadge(r)}</td><td>${esc((r.passengers || []).join(', '))}</td><td>${esc(r.comment || '')}${r.updated_at ? ` ${HR.badge(t('ot_edited'), 'blue')}` : ''}</td>
+          ${j === 0 ? `<td rowspan="${d.rows.length}" class="num" style="background:#fff">${fmtH(d.worked)}</td><td rowspan="${d.rows.length}" class="num" style="background:#fff">${fmtH(d.otLo)}</td><td rowspan="${d.rows.length}" class="num" style="background:#fff">${fmtH(d.otHi)}</td><td rowspan="${d.rows.length}" class="num" style="background:#fff"><b>${dec(d.pay)}</b></td>` : ''}
+        </tr>`).join('')).join('')}</tbody></table></div></div>`;
+      $('#odx').onclick = () => ($('#odet').innerHTML = '');
+      if (!quiet) $('#odet').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    const drawRecords = () => {
+      const list = view();
+      const nd = list.filter((r) => dup.has(r.id)).length;
+      body.innerHTML = `${nd ? `<div class="alert err">${ic('alert')}<div><b>${t('ot_dups', { n: nd })}</b>. ${t('ot_dup_note')}</div></div>` : ''}
+        <div class="card"><div class="table-wrap">${list.length ? `<table class="t" style="min-width:880px"><thead><tr><th>${t('ot_date')}</th><th>${t('ot_driver')}</th><th>${t('ot_start')}</th><th>${t('ot_end')}</th><th class="num">${t('ot_dur')}</th><th>${t('ot_route')}</th><th>${t('ot_pass')}</th><th>${t('ot_comment')}</th><th></th></tr></thead><tbody>
+          ${list.map((r) => { const sp = span(r.start_time, r.end_time); return `<tr${dupStyle(r)}><td class="nowrap">${HR.fmtDay(r.work_date)}${isWk(r.work_date) ? ' ' + HR.badge(t('ot_weekend'), 'amber') : ''}</td><td><b>${esc(r.driver)}</b>${dupBadge(r)}${r.updated_at ? `<div>${HR.badge(t('ot_edited'), 'blue')}</div>` : ''}</td>
+            <td class="nowrap">${HR.time(r.start_time)}</td><td class="nowrap">${HR.time(r.end_time)}</td><td class="num">${sp ? fmtH(sp[1] - sp[0]) : ''}</td><td>${esc(routeLabel(r.route))}</td><td>${esc((r.passengers || []).join(', '))}</td><td>${esc(r.comment || '')}</td>
+            <td class="right"><button class="btn sm ghost" data-del="${r.id}" title="${esc(t('ot_del_q'))}">${ic('trash')}</button></td></tr>`; }).join('')}
+          </tbody></table>` : HR.empty(t('ot_none'), 'clock')}</div></div>`;
+      $$('[data-del]', body).forEach((b) => (b.onclick = async () => {
+        if (!(await HR.confirm(t('ot_del_q'), t('delete')))) return;
+        try { await q(HR.sb().from('ot_entries').delete().eq('id', b.dataset.del)); rows = rows.filter((r) => r.id !== b.dataset.del); dup = HR.otDupes(rows); drawRecords(); HR.toast(t('saved'), 'ok'); } catch (e) { HR.fail(e); }
+      }));
+    };
+
+    let ed = null;
+    const drawSettings = () => {
+      ed = ed || JSON.parse(JSON.stringify(cfg()));
+      const chips = (arr, key, lab) => arr.map((x, i) => `<span class="tag" style="display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;font-size:13px">${esc(lab(x))}<button class="btn sm ghost" style="min-height:22px;padding:0 4px" data-rk="${key}" data-ri="${i}">${ic('x')}</button></span>`).join(' ');
+      const box = (title, inner) => `<div class="card"><div class="card-h"><h3>${title}</h3></div><div class="card-b">${inner}</div></div>`;
+      body.innerHTML = `<div class="grid g2">
+        ${box(t('ot_s_hours'), `<div class="flex" style="gap:10px;align-items:center"><span>${t('ot_from')}</span><input class="input" type="time" id="sRs" value="${ed.regStart}" style="width:auto"><span>${t('ot_to')}</span><input class="input" type="time" id="sRe" value="${ed.regEnd}" style="width:auto"></div><p class="small muted">${t('ot_s_hours_n')}</p>
+          <div class="form mt"><div class="field"><label>${t('ot_s_cycle')}</label><input class="input" type="number" min="1" max="28" id="sCy" value="${ed.cycleStart}"><span class="hint">${t('ot_s_cycle_n')}</span></div>
+          <div class="field"><label>${t('ot_s_edit')}</label><input class="input" type="number" min="0" max="60" id="sEd" value="${ed.editDays}"></div></div>`)}
+        ${box(t('ot_s_rates'), `<div class="form">
+          <div class="field"><label>${t('ot_s_low')}</label><input class="input" type="number" step="0.25" min="1" id="sLo" value="${ed.rateLow}"></div>
+          <div class="field"><label>${t('ot_s_high')}</label><input class="input" type="number" step="0.25" min="1" id="sHi" value="${ed.rateHigh}"></div>
+          <div class="field"><label>${t('ot_s_night')}: ${t('ot_from')}</label><input class="input" type="time" id="sNs" value="${ed.nightStart}"></div>
+          <div class="field"><label>${t('ot_to')}</label><input class="input" type="time" id="sNe" value="${ed.nightEnd}"></div></div><p class="small muted">${t('ot_s_rates_n')}</p>`)}
+        ${box(t('ot_s_drivers'), `<div style="margin-bottom:10px">${chips(ed.drivers, 'drivers', (x) => x)}</div><div class="flex" style="gap:8px;flex-wrap:nowrap"><input class="input" id="nDr" placeholder="${esc(t('ot_new_name'))}"><button class="btn" data-add="drivers">${ic('plus')}${t('ot_add')}</button></div>`)}
+        ${box(t('ot_s_pass'), `<div style="margin-bottom:10px">${chips(ed.passengers, 'passengers', (x) => x)}</div><div class="flex" style="gap:8px;flex-wrap:nowrap"><input class="input" id="nPa" placeholder="${esc(t('ot_new_name'))}"><button class="btn" data-add="passengers">${ic('plus')}${t('ot_add')}</button></div>`)}
+        ${box(t('ot_s_routes'), `<div style="margin-bottom:10px">${chips(ed.routes, 'routes', (x) => (x.ar ? `${x.en} . ${x.ar}` : x.en))}</div><div class="flex" style="gap:8px"><input class="input" id="nRe" placeholder="${esc(t('ot_name_en'))}" style="flex:1;min-width:140px"><input class="input" id="nRa" dir="rtl" placeholder="${esc(t('ot_name_ar'))}" style="flex:1;min-width:140px"><button class="btn" data-add="routes">${ic('plus')}${t('ot_add')}</button></div>`)}
+      </div>
+      <div class="mt"><button class="btn primary" id="sSave">${ic('check')}${t('ot_save')}</button></div>`;
+      const keep = () => { ed.regStart = $('#sRs').value || DEF.regStart; ed.regEnd = $('#sRe').value || DEF.regEnd; ed.editDays = $('#sEd').value === '' ? DEF.editDays : Math.max(0, +$('#sEd').value); ed.cycleStart = Math.min(28, Math.max(1, +$('#sCy').value || DEF.cycleStart)); ed.rateLow = +$('#sLo').value || DEF.rateLow; ed.rateHigh = +$('#sHi').value || DEF.rateHigh; ed.nightStart = $('#sNs').value || DEF.nightStart; ed.nightEnd = $('#sNe').value || DEF.nightEnd; };
+      $$('[data-rk]', body).forEach((b) => (b.onclick = () => { keep(); ed[b.dataset.rk].splice(+b.dataset.ri, 1); drawSettings(); }));
+      $$('[data-add]', body).forEach((b) => (b.onclick = () => {
+        keep();
+        const k = b.dataset.add;
+        if (k === 'routes') { const en = $('#nRe').value.trim(), ar = $('#nRa').value.trim(); if (!en && !ar) return; ed.routes.push({ en: en || ar, ar }); }
+        else { const v2 = $(k === 'drivers' ? '#nDr' : '#nPa').value.trim(); if (!v2) return; ed[k].push(k === 'drivers' ? v2.toUpperCase() : v2); }
+        drawSettings();
+      }));
+      $('#sSave').onclick = async () => {
+        keep();
+        try { await q(HR.sb().from('settings').upsert({ key: 'overtime', value: ed })); S.cfg.overtime = JSON.parse(JSON.stringify(ed)); cyc = HR.otCycle(); HR.toast(t('saved'), 'ok'); } catch (e) { HR.fail(e); }
+      };
+    };
+
+    // ------------------------------------------------ printable report (print + PDF)
+    const report = () => {
+      const c = cfg(), list = view(), sum = summarize(list), [a, b] = period();
+      const ar = S.lang === 'ar';
+      const tot = { trips: 0, worked: 0, ot: 0, otLo: 0, otHi: 0, pay: 0 };
+      sum.forEach((s) => Object.keys(tot).forEach((k) => (tot[k] += s[k])));
+      const logo = location.href.split('#')[0].replace(/[^/]*$/, '') + 'marubeni-logo.png';
+      const th = (x, n) => `<th${n ? ' class="n"' : ''}>${x}</th>`;
+      return `<div class="otr" dir="${ar ? 'rtl' : 'ltr'}" lang="${S.lang}">
+        <div class="otr-h"><img src="${logo}" alt="Marubeni"><div><h1>${t('ot_report')}</h1><p>${t('ot_period')}: <b>${rangeLabel(a, b)}</b> . ${t('ot_driver')}: <b>${esc(drvF || t('ot_all_drivers'))}</b></p><p class="m">${t('ot_rule', { lo: c.rateLow, hi: c.rateHigh, ns: c.nightStart, ne: c.nightEnd })}</p></div></div>
+        ${sum.length ? `<table><thead><tr>${th(t('ot_driver'))}${th(t('ot_days'), 1)}${th(t('ot_trips'), 1)}${th(t('ot_worked'), 1)}${th('OT ×' + c.rateLow, 1)}${th('OT ×' + c.rateHigh, 1)}${th(t('ot_total'), 1)}${th(t('ot_pay'), 1)}</tr></thead><tbody>
+          ${sum.map((s) => `<tr><td><b>${esc(s.driver)}</b></td><td class="n">${s.days}</td><td class="n">${s.trips}</td><td class="n">${fmtH(s.worked)}</td><td class="n">${fmtH(s.otLo)}</td><td class="n">${fmtH(s.otHi)}</td><td class="n">${fmtH(s.ot)}</td><td class="n"><b>${dec(s.pay)}</b></td></tr>`).join('')}
+          ${sum.length > 1 ? `<tr class="tot"><td>${t('ot_sum_row')}</td><td></td><td class="n">${tot.trips}</td><td class="n">${fmtH(tot.worked)}</td><td class="n">${fmtH(tot.otLo)}</td><td class="n">${fmtH(tot.otHi)}</td><td class="n">${fmtH(tot.ot)}</td><td class="n">${dec(tot.pay)}</td></tr>` : ''}
+        </tbody></table>
+        ${sum.map((s) => `<div class="otr-d"><h2>${esc(s.driver)}</h2><table><thead><tr>${th(t('ot_date'))}${th(t('ot_start'))}${th(t('ot_end'))}${th(t('ot_route'))}${th(t('ot_pass'))}${th(t('ot_comment'))}${th(t('ot_worked'), 1)}${th('×' + c.rateLow, 1)}${th('×' + c.rateHigh, 1)}${th(t('ot_pay'), 1)}</tr></thead><tbody>
+          ${s.dayList.map((d) => d.rows.map((r, j) => `<tr${dup.has(r.id) ? ' class="dup"' : ''}>${j === 0 ? `<td rowspan="${d.rows.length}" class="d"><b>${HR.fmtDay(d.date)}</b>${d.wk ? `<br><span class="wk">${t('ot_weekend')}</span>` : ''}</td>` : ''}<td>${HR.time(r.start_time)}</td><td>${HR.time(r.end_time)}</td><td>${esc(routeLabel(r.route))}${dup.has(r.id) ? ` <span class="dp">${t('ot_dup')}</span>` : ''}</td><td>${esc((r.passengers || []).join(', '))}</td><td>${esc(r.comment || '')}</td>${j === 0 ? `<td rowspan="${d.rows.length}" class="n d">${fmtH(d.worked)}</td><td rowspan="${d.rows.length}" class="n d">${fmtH(d.otLo)}</td><td rowspan="${d.rows.length}" class="n d">${fmtH(d.otHi)}</td><td rowspan="${d.rows.length}" class="n d"><b>${dec(d.pay)}</b></td>` : ''}</tr>`).join('')).join('')}
+          <tr class="tot"><td colspan="6">${t('ot_sum_row')}</td><td class="n">${fmtH(s.worked)}</td><td class="n">${fmtH(s.otLo)}</td><td class="n">${fmtH(s.otHi)}</td><td class="n">${dec(s.pay)}</td></tr>
+        </tbody></table></div>`).join('')}` : `<p>${t('ot_none')}</p>`}
+        ${list.some((r) => dup.has(r.id)) ? `<p class="m">${t('ot_dup_note')}</p>` : ''}
+        <div class="otr-f">${t('ot_generated')}: ${HR.fmtDT(new Date().toISOString())} . ${esc(HR.credit())}</div>
+      </div>`;
+    };
+    const RCSS = `.otr{font-family:Inter,"IBM Plex Sans Arabic","Noto Sans JP",Arial,sans-serif;color:#15171C;font-size:11px;line-height:1.45;background:#fff;padding:6px}
+      .otr-h{display:flex;gap:18px;align-items:flex-start;border-bottom:3px solid #C8102E;padding-bottom:10px;margin-bottom:14px}.otr-h img{height:26px;margin-top:4px}
+      .otr h1{margin:0 0 2px;font-size:18px}.otr p{margin:2px 0}.otr .m{color:#6B7280;font-size:10px}
+      .otr h2{font-size:13px;margin:18px 0 6px;color:#C8102E}.otr table{width:100%;border-collapse:collapse;margin-bottom:6px}
+      .otr th{background:#F3F4F6;text-align:start;font-size:9.5px;color:#4B5563;padding:5px 6px;border:1px solid #E5E7EB}
+      .otr td{padding:5px 6px;border:1px solid #E5E7EB;vertical-align:top}.otr .n{text-align:end;white-space:nowrap}.otr td.d{background:#fff}
+      .otr tr.dup td{background:#FDECEE}.otr .dp{background:#C8102E;color:#fff;border-radius:4px;padding:0 5px;font-size:9px}
+      .otr .wk{color:#B86E00;font-size:9.5px}.otr tr.tot td{font-weight:700;background:#FAFAFB}.otr-d{page-break-inside:auto}.otr tr{page-break-inside:avoid}
+      .otr-f{margin-top:16px;color:#9AA0AA;font-size:9px;text-align:center}`;
+    $('#oprint').onclick = () => {
+      const w = window.open('', '_blank');
+      if (!w) return HR.toast(t('popup_blocked'), 'err');
+      w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${t('ot_report')}</title><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><style>@page{size:A4 landscape;margin:12mm}body{margin:0}${RCSS}</style></head><body>${report()}<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>`);
+      w.document.close();
+    };
+    $('#opdf').onclick = async () => {
+      const btn = $('#opdf');
+      btn.disabled = true;
+      try {
+        if (!window.html2pdf) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        const host = document.createElement('div');
+        host.style.cssText = 'position:fixed;left:-10000px;top:0;width:1060px';
+        host.innerHTML = `<style>${RCSS}</style>${report()}`;
+        document.body.appendChild(host);
+        const [a, b] = period();
+        await window.html2pdf().set({ margin: [8, 8, 8, 8], filename: `Overtime_${drvF || 'All'}_${a}_${b}.pdf`, image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }, pagebreak: { mode: ['css', 'legacy'], avoid: 'tr' } }).from(host.querySelector('.otr')).save();
+        host.remove();
+      } catch (e) { HR.fail(e); }
+      btn.disabled = false;
+    };
+
+    $$('#otabs button').forEach((b) => (b.onclick = () => { tab = b.dataset.t; $$('#otabs button').forEach((x) => x.classList.toggle('on', x === b)); if (tab !== 'settings') ed = null; draw(); }));
+    $('#olink').onclick = () => {
+      const link = HR.otLink();
+      const m = HR.modal({ title: t('ot_link'), size: 'narrow', body: `<p class="muted" style="margin-top:0">${t('ot_link_hint')}</p><div class="flex"><input class="input" value="${esc(link)}" readonly dir="ltr" style="flex:1"><button class="btn primary" id="cpo">${t('copy')}</button></div>`, foot: `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${t('open_link')}</a><button class="btn" data-n>${t('close')}</button>` });
+      $('[data-n]', m.el).onclick = m.close;
+      $('#cpo', m.el).onclick = async () => { try { await navigator.clipboard.writeText(link); HR.toast(t('copied'), 'ok'); } catch (e) { /* ignore */ } };
+    };
+    $('#oexp').onclick = async () => {
+      try {
+        if (!window.XLSX) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        const X = window.XLSX, c = cfg(), list = view(), sum = summarize(list), [a, b] = period();
+        const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const s1 = [['Driver', 'Days', 'Trips', 'Hours worked', `OT x${c.rateLow} (h)`, `OT x${c.rateHigh} (h)`, 'Total OT (h)', 'Payable hours']];
+        sum.forEach((s) => s1.push([s.driver, s.days, s.trips, dec(s.worked), dec(s.otLo), dec(s.otHi), dec(s.ot), dec(s.pay)]));
+        const s2 = [['Driver', 'Date', 'Day', 'Weekend', 'Hours worked', `OT x${c.rateLow} (h)`, `OT x${c.rateHigh} (h)`, 'Total OT (h)', 'Payable hours']];
+        sum.forEach((s) => s.dayList.forEach((d) => s2.push([s.driver, d.date, days[HR.parse(d.date).getDay()], d.wk ? 'Yes' : '', dec(d.worked), dec(d.otLo), dec(d.otHi), dec(d.ot), dec(d.pay)])));
+        const s3 = [['Date', 'Day', 'Weekend', 'Driver', 'Start', 'End', 'Duration (h)', 'Destination', 'Passengers', 'Comment', 'Edited', 'Duplicate']];
+        [...list].sort((x, y) => (x.driver + x.work_date + x.start_time < y.driver + y.work_date + y.start_time ? -1 : 1)).forEach((r) => {
+          const sp = span(r.start_time, r.end_time), ro = c.routes.find((x) => x.en === r.route);
+          s3.push([r.work_date, days[HR.parse(r.work_date).getDay()], isWk(r.work_date) ? 'Yes' : '', r.driver, HR.time(r.start_time), HR.time(r.end_time), sp ? dec(sp[1] - sp[0]) : '', ro && ro.ar ? `${r.route} / ${ro.ar}` : r.route, (r.passengers || []).join(', '), r.comment || '', r.updated_at ? 'Yes' : '', dup.has(r.id) ? 'Yes' : '']);
+        });
+        const wb = X.utils.book_new();
+        wb.Props = { Title: `Overtime ${a} to ${b}`, Author: 'Khadijah Kinanah', Company: 'Marubeni Corporation, Riyadh Branch' };
+        [[s1, 'Summary', [14, 8, 8, 14, 13, 13, 13, 15]], [s2, 'Daily', [14, 12, 8, 10, 14, 13, 13, 13, 15]], [s3, 'Trips', [12, 8, 10, 12, 8, 8, 13, 24, 34, 30, 8, 10]]].forEach(([d, n, w]) => {
+          const ws = X.utils.aoa_to_sheet(d); ws['!cols'] = w.map((x) => ({ wch: x })); X.utils.book_append_sheet(wb, ws, n);
+        });
+        X.writeFile(wb, `Overtime_${drvF || 'All'}_${a}_${b}.xlsx`);
+      } catch (e) { HR.fail(e); }
+    };
+    drawCtl();
+    await load();
+  };
+})();

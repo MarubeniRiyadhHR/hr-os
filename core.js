@@ -643,6 +643,7 @@
     { id: 'attendance', mod: 'attendance', icon: 'clock', roles: ['admin', 'hr', 'reviewer', 'manager'] },
     { id: 'violations', mod: 'violations', icon: 'alert', roles: ['admin', 'hr', 'reviewer', 'gm'] },
     { id: 'leave', icon: 'calendar', roles: ['admin', 'hr', 'gm', 'reviewer', 'manager', 'employee'] },
+    { id: 'overtime', mod: 'overtime', icon: 'clock', roles: ['admin', 'hr'] },
     { id: 'letters', mod: 'letters', icon: 'file', roles: ['admin', 'hr', 'reviewer', 'gm'] },
     { id: 'documents', mod: 'documents', icon: 'folder', roles: ['admin', 'hr', 'reviewer'] },
     { sep: 'sec_tools' },
