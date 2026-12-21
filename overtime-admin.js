@@ -18,7 +18,7 @@
     ot_p_cycle: 'Pay cycle', ot_p_week: 'Week', ot_p_custom: 'From - To', ot_week_of: 'Week of', ot_print: 'Print', ot_pdf: 'Download PDF', ot_dup: 'Duplicate', ot_dups: '{n} duplicate(s)',
     ot_dup_note: 'Rows marked Duplicate are exact copies of an earlier entry (same person, day, times and destination). They are not counted twice in the hours.',
     ot_s_cycle: 'Pay cycle starts on day', ot_s_cycle_n: 'Example: 16 means from the 16th of each month to the 15th of the next.', ot_report: 'Overtime Report', ot_period: 'Period', ot_generated: 'Generated', ot_k_dups: 'Duplicates',
-    ql_btn: 'Links', ql_title: 'Links to share', ql_hint: 'Copy a link and send it on WhatsApp or email.', ql_req: 'Employees: leave, business trip and carry-over requests', ql_req_d: 'Employees pick their name and submit a leave, business trip or carry-over request. No account needed.',
+    ql_ex: 'Executive summary (live) for the General Manager', ql_ex_d: 'Opens the live summary with no sign in. Share it only with management. You can change it from Settings.', ql_msg_ex: 'Hello, this is the live executive summary of the Riyadh Branch: {link}', ql_email: 'Copy for email', ql_email_ok: 'Copied as a named link. Paste it in the email.', ql_name_req: 'Leave & Business Trip Requests', ql_name_ot: 'Overtime Record', ql_name_ex: 'Executive Summary (Live)', ql_btn: 'Links', ql_title: 'Links to share', ql_hint: 'Copy a link and send it on WhatsApp or email.', ql_req: 'Employees: leave, business trip and carry-over requests', ql_req_d: 'Employees pick their name and submit a leave, business trip or carry-over request. No account needed.',
     ql_ot: 'Overtime: drivers, chef and reception', ql_ot_d: 'They sign in with their name and password and log their overtime.', ql_copy: 'Copy link', ql_open: 'Open', ql_wa: 'Copy WhatsApp message',
     ql_msg_req: 'Hello, this is the link for leave, business trip and carry-over requests: {link}', ql_msg_ot: 'Hello, this is the overtime record link: {link}\nSign in with your name and your password.',
     ot_other: 'Other', ot_acc: 'Sign-in', ot_acc_n: 'Each person signs in with his name and a password. Create a temporary password, send it to him, and he chooses his own on first sign in.',
@@ -41,7 +41,7 @@
     ot_p_cycle: 'دورة الرواتب', ot_p_week: 'أسبوع', ot_p_custom: 'من - إلى', ot_week_of: 'أسبوع يوم', ot_print: 'طباعة', ot_pdf: 'تحميل PDF', ot_dup: 'مكرر', ot_dups: '{n} مكرر',
     ot_dup_note: 'السطور اللي عليها "مكرر" نسخة مطابقة لإدخال سابق (نفس الشخص واليوم والأوقات والوجهة). وما تنحسب ساعاتها مرتين.',
     ot_s_cycle: 'دورة الرواتب تبدأ يوم', ot_s_cycle_n: 'مثال: 16 يعني من يوم 16 في كل شهر إلى يوم 15 من الشهر اللي بعده.', ot_report: 'تقرير العمل الإضافي', ot_period: 'الفترة', ot_generated: 'تاريخ الإصدار', ot_k_dups: 'مكرر',
-    ql_btn: 'الروابط', ql_title: 'روابط للمشاركة', ql_hint: 'انسخ الرابط وأرسله بالواتساب أو الإيميل.', ql_req: 'الموظفين: طلبات الإجازة والانتداب والترحيل', ql_req_d: 'الموظف يختار اسمه ويقدم طلب إجازة أو انتداب أو ترحيل إجازة، بدون حساب.',
+    ql_ex: 'الملخص التنفيذي اللايف للمدير العام', ql_ex_d: 'يفتح الملخص مباشرة بدون تسجيل دخول. شاركيه مع الإدارة فقط، وتقدرين تغيرينه من الإعدادات.', ql_msg_ex: 'السلام عليكم، هذا رابط الملخص التنفيذي المباشر لفرع الرياض: {link}', ql_email: 'نسخ للإيميل', ql_email_ok: 'تم النسخ كرابط باسمه، الصقيه في الإيميل.', ql_name_req: 'طلبات الإجازة والانتداب', ql_name_ot: 'سجل العمل الإضافي', ql_name_ex: 'الملخص التنفيذي المباشر', ql_btn: 'الروابط', ql_title: 'روابط للمشاركة', ql_hint: 'انسخ الرابط وأرسله بالواتساب أو الإيميل.', ql_req: 'الموظفين: طلبات الإجازة والانتداب والترحيل', ql_req_d: 'الموظف يختار اسمه ويقدم طلب إجازة أو انتداب أو ترحيل إجازة، بدون حساب.',
     ql_ot: 'العمل الإضافي: السواقين والطباخ والاستقبال', ql_ot_d: 'يدخلون بأسماءهم وكلمة المرور ويسجلون العمل الإضافي.', ql_copy: 'نسخ الرابط', ql_open: 'فتح', ql_wa: 'نسخ رسالة الواتساب',
     ql_msg_req: 'هلا، هذا رابط طلبات الإجازة والانتداب وترحيل الإجازة: {link}', ql_msg_ot: 'هلا، هذا رابط سجل العمل الإضافي: {link}\nادخل باسمك وكلمة المرور حقتك.',
     ot_other: 'أخرى', ot_acc: 'الدخول وكلمات المرور', ot_acc_n: 'كل واحد يدخل باسمه وكلمة مرور. سوّي له كلمة مرور مؤقتة وأرسلها له، وأول ما يدخل يختار كلمة المرور حقته.',
@@ -64,7 +64,7 @@
     ot_p_cycle: '給与期間', ot_p_week: '週', ot_p_custom: '期間指定', ot_week_of: '週（日付）', ot_print: '印刷', ot_pdf: 'PDFをダウンロード', ot_dup: '重複', ot_dups: '重複{n}件',
     ot_dup_note: '「重複」は以前の記録と完全に同じ内容（同じスタッフ・日付・時刻・行き先）です。時間は二重に計算されません。',
     ot_s_cycle: '給与期間の開始日', ot_s_cycle_n: '例：16は毎月16日から翌月15日まで。', ot_report: '残業レポート', ot_period: '期間', ot_generated: '作成日', ot_k_dups: '重複',
-    ql_btn: 'リンク', ql_title: '共有用リンク', ql_hint: 'リンクをコピーしてWhatsAppやメールで送ってください。', ql_req: '社員：休暇・出張・繰越の申請', ql_req_d: '社員が名前を選んで休暇・出張・繰越を申請します。アカウント不要。',
+    ql_ex: 'GM向けエグゼクティブサマリー（ライブ）', ql_ex_d: 'サインインなしでライブ集計を開きます。経営陣とのみ共有してください。設定から変更できます。', ql_msg_ex: 'リヤド支店のライブ・エグゼクティブサマリーのリンクです：{link}', ql_email: 'メール用にコピー', ql_email_ok: '名前付きリンクとしてコピーしました。メールに貼り付けてください。', ql_name_req: '休暇・出張申請', ql_name_ot: '残業記録', ql_name_ex: 'エグゼクティブサマリー（ライブ）', ql_btn: 'リンク', ql_title: '共有用リンク', ql_hint: 'リンクをコピーしてWhatsAppやメールで送ってください。', ql_req: '社員：休暇・出張・繰越の申請', ql_req_d: '社員が名前を選んで休暇・出張・繰越を申請します。アカウント不要。',
     ql_ot: '残業記録：スタッフ・料理人・受付', ql_ot_d: 'スタッフが名前とパスワードでサインインして運転を記録します。', ql_copy: 'リンクをコピー', ql_open: '開く', ql_wa: 'WhatsAppメッセージをコピー',
     ql_msg_req: '休暇・出張・繰越の申請リンクです：{link}', ql_msg_ot: '残業記録のリンクです：{link}\n名前とパスワードでサインインしてください。',
     ot_other: 'その他', ot_acc: 'サインイン', ot_acc_n: '各スタッフは名前とパスワードでサインインします。仮パスワードを作成して送ると、初回サインイン時に本人が自分のパスワードを決めます。',
@@ -148,7 +148,8 @@
     const base = location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '');
     const items = [
       { k: 'req', icon: 'calendar', link: base + 'request.html' },
-      ...(HR.modOn('overtime') ? [{ k: 'ot', icon: 'clock', link: base + 'overtime.html' }] : [])
+      ...(HR.modOn('overtime') ? [{ k: 'ot', icon: 'clock', link: base + 'overtime.html' }] : []),
+      ...(S.cfg && S.cfg.exec_link_key ? [{ k: 'ex', icon: 'chart', link: base + 'exec.html?k=' + S.cfg.exec_link_key }] : [])
     ];
     const m = HR.modal({
       title: t('ql_title'),
@@ -156,7 +157,7 @@
         <div class="flex" style="align-items:flex-start;flex-wrap:nowrap;gap:12px"><div class="kpi red" style="padding:0;flex:none;overflow:visible"><div class="ic" style="position:static">${ic(x.icon)}</div></div>
         <div style="min-width:0;flex:1"><b style="display:block;line-height:1.45">${t('ql_' + x.k)}</b><span class="small muted" style="line-height:1.5">${t('ql_' + x.k + '_d')}</span></div></div>
         <input class="input mt" value="${esc(x.link)}" readonly dir="ltr" style="margin-top:12px" data-sel>
-        <div class="flex" style="margin-top:10px"><button class="btn sm primary" data-cp="${esc(x.link)}">${ic('link')}${t('ql_copy')}</button><button class="btn sm" data-wa="${x.k}" data-l="${esc(x.link)}">${ic('chat')}${t('ql_wa')}</button><a class="btn sm ghost" style="text-decoration:none" href="${esc(x.link)}" target="_blank" rel="noopener">${ic('eye')}${t('ql_open')}</a></div>
+        <div class="flex" style="margin-top:10px"><button class="btn sm primary" data-cp="${esc(x.link)}">${ic('link')}${t('ql_copy')}</button><button class="btn sm" data-wa="${x.k}" data-l="${esc(x.link)}">${ic('chat')}${t('ql_wa')}</button><button class="btn sm" data-em="${x.k}" data-l="${esc(x.link)}">${ic('mail')}${t('ql_email')}</button><a class="btn sm ghost" style="text-decoration:none" href="${esc(x.link)}" target="_blank" rel="noopener">${ic('eye')}${t('ql_open')}</a></div>
       </div></div>`).join('')}`,
       foot: `<button class="btn" data-n>${t('close')}</button>`
     });
@@ -165,6 +166,15 @@
     $$('[data-sel]', m.el).forEach((i) => (i.onclick = () => i.select()));
     $$('[data-cp]', m.el).forEach((b) => (b.onclick = () => copy(b.dataset.cp)));
     $$('[data-wa]', m.el).forEach((b) => (b.onclick = () => copy(t('ql_msg_' + b.dataset.wa, { link: b.dataset.l }))));
+    // email: copy the link as a named link, so it pastes in Outlook / Gmail as the title, not the long address
+    $$('[data-em]', m.el).forEach((b) => (b.onclick = async () => {
+      const name = t('ql_name_' + b.dataset.em), href = b.dataset.l;
+      const html = `<a href="${esc(href)}" style="color:#C8102E;font-weight:bold">${esc(name)}</a>`;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([name + ': ' + href], { type: 'text/plain' }) })]);
+        HR.toast(t('ql_email_ok'), 'ok');
+      } catch (e) { copy(href); }
+    }));
   };
   const mountLinks = () => {
     const bell = document.getElementById('bell');
