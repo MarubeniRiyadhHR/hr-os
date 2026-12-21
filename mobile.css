@@ -132,3 +132,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .r-head img{height:20px!important;max-width:46%;object-fit:contain;object-position:left center}
   html[dir="rtl"] .r-head img{object-position:right center}
 }
+
+/* iPhone / iPad: date and time boxes must stay inside the card */
+@media (max-width:1024px){
+input[type="date"],input[type="time"],input[type="datetime-local"],input[type="month"]{
+  -webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:44px;background-color:#fff
+}
+input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date-and-time-value{text-align:start;margin:0}
+.field,.r-g2 .field,.fdate{min-width:0}
+.r-g2 > *{min-width:0}
+}
