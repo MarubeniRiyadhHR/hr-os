@@ -3,6 +3,7 @@
   const C = window.HR_CONFIG || {};
   const T = {
     en: {
+      choose: 'Choose', e_need_scope: 'Please choose the trip type (domestic or international).', e_need_inout: 'Please choose inside or outside KSA.',
       choose_type: 'Choose the leave type', e_need_type: 'Please choose the leave type.',
       q1: 'What is the trip for?', q2: 'How will you travel?', q3: 'Going', q4: 'Coming back', q5: 'Do you need a hotel?', q6: 'Who pays for the trip?', tp_from: 'From', tp_to: 'To', tp_dtime: 'Leaves at', tp_atime: 'Arrives at', tp_back_same: 'I come back the same way', tp_one_way: 'One way only', yes: 'Yes', no: 'No', tp_extra: '+ Add another stop', tp_stop: 'Stop', tp_ph_purpose: 'Example: visit to Jubail plant', tp_riyadh: 'Riyadh', tp_optional: 'optional',
       tp_title: 'Application for Travel', tp_dept: 'Position / department', tp_purpose: 'Purpose of the trip', tp_legs: 'Flight / car details', tp_mode: 'By', m_car: 'Car', m_flight: 'Flight', m_train: 'Train', m_bus: 'Bus', tp_fno: 'Flight no.', tp_dep: 'Departure', tp_arr: 'Arrival', tp_date: 'Date', tp_time: 'Time', tp_place: 'Place', tp_add_leg: '+ Add another trip leg', tp_hotel: 'Hotel', tp_hotel_need: 'I need a hotel', tp_cin: 'Check in', tp_cout: 'Check out', tp_hname: 'Hotel name', tp_htel: 'Hotel phone', tp_add_hotel: '+ Add another hotel', tp_acc: 'Account (cost)', tp_own: 'Own A/C (RYD)', tp_tr: 'Transfer (section code)', tp_sec: 'Section code', tp_leg: 'Leg', remove: 'Remove', e_need_purpose: 'Please write the purpose of the trip.', e_need_leg: 'Please choose how you travel and fill the going date, from and to.',
@@ -20,6 +21,7 @@
       waiting_at: 'Waiting at: {stage}', approved_msg: 'Your request has been approved. Enjoy your time.', rejected_msg: 'Not approved at the {stage} step.', reason: 'Reason', days: 'days', hello: 'Hello {name}', bal_before: 'Balance before', this_req: 'This request', bal_after: 'Balance after approval', bal_now: 'Remaining balance', not_set: 'This page is not set up yet.'
     },
     ar: {
+      choose: 'اختر', e_need_scope: 'اختر نوع الانتداب (داخلي أو خارجي).', e_need_inout: 'اختر داخل المملكة أو خارجها.',
       choose_type: 'اختر نوع الإجازة', e_need_type: 'اختر نوع الإجازة.',
       q1: 'وش الغرض من الانتداب؟', q2: 'كيف بتسافر؟', q3: 'الذهاب', q4: 'العودة', q5: 'تحتاج فندق؟', q6: 'مين يتحمل التكلفة؟', tp_from: 'من', tp_to: 'إلى', tp_dtime: 'وقت المغادرة', tp_atime: 'وقت الوصول', tp_back_same: 'برجع بنفس الطريقة', tp_one_way: 'ذهاب بس', yes: 'نعم', no: 'لا', tp_extra: '+ أضف محطة ثانية', tp_stop: 'محطة', tp_ph_purpose: 'مثال: زيارة مصنع الجبيل', tp_riyadh: 'Riyadh', tp_optional: 'اختياري',
       tp_title: 'طلب الانتداب (Application for Travel)', tp_dept: 'الوظيفة / القسم', tp_purpose: 'الغرض من الانتداب', tp_legs: 'بيانات الطيران أو السيارة', tp_mode: 'الوسيلة', m_car: 'سيارة', m_flight: 'طيران', m_train: 'قطار', m_bus: 'باص', tp_fno: 'رقم الرحلة', tp_dep: 'المغادرة', tp_arr: 'الوصول', tp_date: 'التاريخ', tp_time: 'الوقت', tp_place: 'المكان', tp_add_leg: '+ أضف رحلة ثانية', tp_hotel: 'الفندق', tp_hotel_need: 'أحتاج فندق', tp_cin: 'تاريخ الدخول', tp_cout: 'تاريخ الخروج', tp_hname: 'اسم الفندق', tp_htel: 'رقم الفندق', tp_add_hotel: '+ أضف فندق ثاني', tp_acc: 'جهة التكلفة', tp_own: 'حساب الفرع (RYD)', tp_tr: 'تحويل (رمز القسم)', tp_sec: 'رمز القسم', tp_leg: 'رحلة', remove: 'حذف', e_need_purpose: 'اكتب الغرض من الانتداب.', e_need_leg: 'اختر وسيلة السفر وعبّي تاريخ الذهاب ومن وين وإلى وين.',
@@ -37,6 +39,7 @@
       waiting_at: 'الطلب الآن عند: {stage}', approved_msg: 'تم اعتماد طلبك. نتمنى لك وقتا طيبا.', rejected_msg: 'لم يعتمد الطلب في مرحلة {stage}.', reason: 'السبب', days: 'يوم', hello: 'أهلا {name}', bal_before: 'الرصيد قبل الطلب', this_req: 'هذا الطلب', bal_after: 'الرصيد بعد الاعتماد', bal_now: 'الرصيد المتبقي', not_set: 'هذه الصفحة غير مهيأة بعد.'
     },
     ja: {
+      choose: '選択', e_need_scope: '出張区分（国内・海外）を選んでください。', e_need_inout: 'サウジ国内か国外かを選んでください。',
       choose_type: '休暇の種類を選択', e_need_type: '休暇の種類を選んでください。',
       q1: '出張の目的は？', q2: '移動手段は？', q3: '往路', q4: '復路', q5: 'ホテルは必要ですか？', q6: '費用負担', tp_from: '出発地', tp_to: '到着地', tp_dtime: '出発時刻', tp_atime: '到着時刻', tp_back_same: '同じ手段で戻る', tp_one_way: '片道のみ', yes: 'はい', no: 'いいえ', tp_extra: '+ 経由地を追加', tp_stop: '区間', tp_ph_purpose: '例：ジュベイル工場訪問', tp_riyadh: 'Riyadh', tp_optional: '任意',
       tp_title: '出張申請書', tp_dept: '役職 / 部署', tp_purpose: '出張目的', tp_legs: 'フライト・車の情報', tp_mode: '手段', m_car: '車', m_flight: '飛行機', m_train: '電車', m_bus: 'バス', tp_fno: '便名', tp_dep: '出発', tp_arr: '到着', tp_date: '日付', tp_time: '時刻', tp_place: '場所', tp_add_leg: '+ 区間を追加', tp_hotel: '宿泊', tp_hotel_need: 'ホテルが必要', tp_cin: 'チェックイン', tp_cout: 'チェックアウト', tp_hname: 'ホテル名', tp_htel: 'ホテル電話番号', tp_add_hotel: '+ ホテルを追加', tp_acc: '費用負担', tp_own: '自部署（RYD）', tp_tr: '付替（部署コード）', tp_sec: '部署コード', tp_leg: '区間', remove: '削除', e_need_purpose: '出張目的を入力してください。', e_need_leg: '出発日と出発地を含む区間を1つ以上入力してください。',
@@ -139,10 +142,10 @@
           <div class="field"><label>${t('start')} *</label><input class="input" type="date" name="start" required></div>
           <div class="field"><label>${t('end')} *</label><input class="input" type="date" name="end" required></div>
           <div class="full hint muted small" style="margin-top:-6px">${t('dates_hint')}</div>`}
-          ${pickKind === 'business_trip' ? `<div class="field"><label>${t('scope')}</label><select class="select input" name="scope"><option value="domestic">${t('domestic')}</option><option value="international">${t('international')}</option></select></div><div class="field"><label>${t('destination')} *</label><input class="input" name="destination" required></div>` : ''}
+          ${pickKind === 'business_trip' ? `<div class="field"><label>${t('scope')} *</label><select class="select input" name="scope" required><option value="">${t('choose')}</option><option value="domestic">${t('domestic')}</option><option value="international">${t('international')}</option></select></div><div class="field"><label>${t('destination')} *</label><input class="input" name="destination" required></div>` : ''}
           <div class="full" id="fillbox"><div class="form">
             ${pickKind === 'business_trip' ? '<div class="full" id="tripbox"></div>' : ''}
-            ${pickKind === 'leave' ? `<div class="field"><label>${t('in_out')}</label><select class="select input" name="inout"><option value="">-</option><option value="Inside KSA">${t('inside')}</option><option value="Outside KSA">${t('outside')}</option></select></div>
+            ${pickKind === 'leave' ? `<div class="field"><label>${t('in_out')} *</label><select class="select input" name="inout"><option value="">${t('choose')}</option><option value="Inside KSA">${t('inside')}</option><option value="Outside KSA">${t('outside')}</option></select></div>
             <div class="field"><label>${t('contact')}</label><input class="input" name="contact" inputmode="tel"></div>` : ''}
             <div class="field full"><label>${t('sign_name')} *</label><input class="input" name="signed_name" value="${esc(who ? who.name_en || '' : '')}"></div>
             <div class="field full"><label>${t('sign_draw')} <span class="muted small">(${t('optional')})</span></label><canvas id="sig" class="r-sig" width="600" height="160"></canvas><button type="button" class="btn ghost sm" id="sigclr" style="margin-top:6px">${t('clear')}</button></div>
@@ -234,12 +237,14 @@
         const err = (k) => { $('#rerr').innerHTML = `<div class="alert err">${esc(t(k))}</div>`; btn.disabled = false; btn.textContent = t('submit'); };
         let path = null, form = null;
         if (!f.kind.value) return err('e_need_type');
+        if (f.scope && !f.scope.value) return err('e_need_scope');
         if (!carry && f.end.value < f.start.value) return err('e_bad_dates');
         if (mode === 'upload') {
           const file = f.file.files[0];
           if (!file) return err('e_need_file');
           if (file.size > 10 * 1024 * 1024) return err('e_file');
         } else {
+          if (f.inout && !f.inout.value) return err('e_need_inout');
           if (!f.signed_name.value.trim()) return err('e_need_name');
           if (!f.agree.checked) return err('e_need_agree');
           if (pickKind === 'business_trip') {
