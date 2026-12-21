@@ -1004,7 +1004,7 @@
         };
       },
       approvers: () => {
-        const KEYS = ['approvers_hr', 'approvers_review', 'approvers_gm'];
+        const KEYS = ['approvers_hr', 'approvers_review', 'approvers_gm', 'approvers_acc'];
         const list = (k) => (Array.isArray(S.cfg[k]) ? S.cfg[k] : []).map((x) => ({ name: x.name || '', email: x.email || '', backup: !!x.backup, active: x.active !== false }));
         const st = {}; KEYS.forEach((k) => (st[k] = list(k)));
         const rows = (k) => st[k].map((x, i) => `<div class="ap-row ${x.backup && !x.active ? 'off' : ''}">
@@ -1019,6 +1019,7 @@
             ${card('approvers_hr', t('ap_hr'), t('ap_hr_hint'))}
             ${card('approvers_review', t('ap_review'), t('ap_review_hint'))}
             ${card('approvers_gm', t('ap_gm'), t('ap_gm_hint'), `<label class="check"><input type="checkbox" id="gmstep" ${S.cfg.leave_gm_step ? 'checked' : ''}> ${t('ap_gm_on')}</label>`)}
+            ${card('approvers_acc', t('ap_acc'), t('ap_acc_hint'))}
             <div class="flex mt"><button class="btn primary" id="apsave">${t('save')}</button></div>`;
           $$('[data-k]', body).forEach((inp) => {
             const upd = () => {

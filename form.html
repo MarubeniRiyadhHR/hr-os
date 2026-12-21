@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="Khadijah Kinanah">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Business Trip Form | Marubeni</title>
+  <link rel="icon" href="favicon.png">
+  <style>
+    body{margin:0;font-family:Arial,sans-serif;background:#eee;color:#15171C}
+    .msg{max-width:440px;margin:80px auto;background:#fff;border-radius:16px;padding:28px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.08);line-height:1.6}
+    .msg img{height:26px;margin-bottom:14px}
+  </style>
+</head>
+<body>
+  <div class="msg" id="msg"><img src="marubeni-logo.png" alt="Marubeni"><div>Loading the form...</div></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="trip-money.js?v=3"></script>
+  <script>
+    // minimal HR shim so the same printable form is used here and inside HR OS
+    (function () {
+      var C = window.HR_CONFIG || {};
+      var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      var emp = {};
+      window.HR = {
+        S: { lang: 'en' },
+        esc: esc,
+        t: function (k) { return k; },
+        emp: function () { return emp; },
+        setEmp: function (e) { emp = e || {}; },
+        credit: function () { return 'Developed by Khadijah Kinanah'; },
+        toast: function (m) { document.getElementById('msg').lastChild.textContent = m; },
+        fail: function () {}, today: function () { return new Date().toISOString().slice(0, 10); }
+      };
+    })();
+  </script>
+  <script src="trip-form.js?v=3"></script>
+  <script>
+    (async function () {
+      var box = document.getElementById('msg');
+      var say = function (en, ar) { box.innerHTML = '<img src="marubeni-logo.png" alt="Marubeni"><div><b>' + en + '</b><br><span dir="rtl">' + ar + '</span></div>'; };
+      var tk = new URLSearchParams(location.search).get('t');
+      if (!tk) return say('This link is not complete.', 'الرابط غير مكتمل.');
+      try {
+        var C = window.HR_CONFIG || {};
+        var sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
+        var res = await sb.rpc('trip_form_public', { t: tk });
+        if (res.error) throw res.error;
+        var d = res.data || {};
+        if (d.error) return say('This link has expired or is not valid. Please ask HR for a new one.', 'الرابط منتهي أو غير صالح. اطلب رابط جديد من الموارد البشرية.');
+        HR.setEmp(d.employee);
+        // write the printable form into this page instead of a new window
+        window.open = function () {
+          return { document: { write: function (h) { document.open(); document.write(h); }, close: function () { document.close(); } } };
+        };
+        box.remove();
+        HR.printTripForm(d.request);
+        if (d.request.attachment_path) {
+          var b = document.createElement('button');
+          b.textContent = 'Open the uploaded form / فتح النموذج المرفوع';
+          b.style.cssText = 'position:fixed;top:12px;left:12px;z-index:9;font:600 13px Arial,sans-serif;padding:9px 16px;border-radius:10px;border:1px solid #1F5FBF;background:#fff;color:#1F5FBF;cursor:pointer';
+          b.onclick = async function () {
+            var s = await sb.storage.from('leave-forms').createSignedUrl(d.request.attachment_path, 600);
+            if (s.data && s.data.signedUrl) window.location.href = s.data.signedUrl;
+          };
+          document.body.appendChild(b);
+          var st = document.createElement('style'); st.textContent = '@media print{button{display:none!important}}'; document.head.appendChild(st);
+        }
+      } catch (e) {
+        say('Could not load the form. Please try again.', 'تعذر تحميل النموذج، حاول مرة ثانية.');
+      }
+    })();
+  </script>
+</body>
+</html>

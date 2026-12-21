@@ -147,10 +147,19 @@
         <div class="flex"><span class="tag">${t('cycle')}: ${esc(HR.cycleLabel(cyc))}</span><button class="btn" id="xprint">${ic('printer')}${t('print')}</button></div>
       </div>
       ${quick}
-      <div class="grid g3">
+      <div class="grid ${window.tripMoney ? 'g4' : 'g3'}">
         ${kpi(t('k_headcount'), HR.int(active.length), t('k_away_s', { n: away.length }), 'users', 'red')}
         ${attOn ? kpi(t('k_attendance'), rate + '%', t('k_attendance_s'), 'clock', 'blue') : kpi(t('k_trips_month'), HR.int(tripsMonth.length), t('trips_intl_n', { n: tripsMonth.filter((r) => r.trip_scope === 'international').length }), 'briefcase', 'blue')}
         ${kpi(t('k_pending'), HR.int(pendingAll), t('k_pending_s', { n: waitingGM }), 'inbox', 'amber')}
+        ${window.tripMoney ? (() => {
+          const spend = (r) => { const tp = (r.form_data && r.form_data.trip) || {}; const m = window.tripMoney(tp.adv, tp.set, r.trip_scope, r.days); return tp.set ? m.total : m.advTotal; };
+          const yr = td.slice(0, 4);
+          const ok = L.filter((r) => r.kind === 'business_trip' && r.status === 'approved');
+          const mS = ok.filter((r) => r.start_date.slice(0, 7) === mon), yS = ok.filter((r) => r.start_date.slice(0, 4) === yr);
+          const sum = (a) => a.reduce((x, r) => x + spend(r), 0);
+          const f = (v) => (Math.round(v * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
+          return kpi(t('k_trip_spend'), f(sum(mS)) + ' ' + t('sar_short'), t('k_trip_spend_s', { n: mS.length, y: f(sum(yS)), c: yS.length }), 'briefcase', 'green');
+        })() : ''}
       </div>
       <div class="grid g21 mt">
         <div class="card">
@@ -340,11 +349,17 @@
         <div class="field"><label>${t('status')}</label><select class="select input" name="status">${['active', 'on_leave', 'terminated'].map((s) => `<option value="${s}" ${e.status === s ? 'selected' : ''}>${t('es_' + s)}</option>`).join('')}</select></div>
         <div class="field full"><label>${t('notes')}</label><textarea class="input" name="notes">${esc(e.notes || '')}</textarea></div>
       </form>`,
-      foot: `${id ? `<button class="btn ghost" data-del style="color:var(--red)">${ic('trash')}${t('delete')}</button><div class="grow"></div>` : ''}<button class="btn" data-n>${t('cancel')}</button><button class="btn primary" data-y>${t('save')}</button>`
+      foot: `${id && e.status !== 'terminated' ? `<button class="btn ghost" data-arch style="color:var(--red)">${ic('trash')}${t('emp_archive')}</button><div class="grow"></div>` : ''}${id && e.status === 'terminated' ? `<button class="btn green" data-rest>${t('emp_restore')}</button><button class="btn ghost" data-del style="color:var(--red)" title="${esc(t('confirm_delete_emp'))}">${ic('trash')}${t('emp_delete_forever')}</button><div class="grow"></div>` : ''}<button class="btn" data-n>${t('cancel')}</button><button class="btn primary" data-y>${t('save')}</button>`
     });
     const form = $('#ef', m.el);
     $('[data-n]', m.el).onclick = m.close;
-    if (id) $('[data-del]', m.el).onclick = async () => {
+    const setStatus = async (st, msg) => {
+      try { await q(HR.sb().from('employees').update({ status: st }).eq('id', id)); await HR.reloadEmps(); m.close(); $('.drawer-o') && closeDrawer(); HR.route(); HR.toast(msg, 'ok'); }
+      catch (err) { HR.fail(err); }
+    };
+    if ($('[data-arch]', m.el)) $('[data-arch]', m.el).onclick = async () => { if (!(await HR.confirm(t('emp_archive_q'), t('emp_archive')))) return; setStatus('terminated', t('emp_archived')); };
+    if ($('[data-rest]', m.el)) $('[data-rest]', m.el).onclick = () => setStatus('active', t('emp_restored'));
+    if ($('[data-del]', m.el)) $('[data-del]', m.el).onclick = async () => {
       if (!(await HR.confirm(t('confirm_delete_emp'), t('delete')))) return;
       try { await q(HR.sb().from('employees').delete().eq('id', id)); await HR.reloadEmps(); m.close(); $('.drawer-o') && closeDrawer(); HR.route(); HR.toast(t('deleted'), 'ok'); }
       catch (err) { HR.fail(err); }

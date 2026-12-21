@@ -10,7 +10,7 @@
       morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening', overview: 'Riyadh Branch Overview', authorized: 'Authorized access', cycle: 'Cycle',
       headcount: 'Headcount', headcount_s: 'Active staff in branch', on_leave: 'On leave today', on_leave_s: 'Approved leave', on_trip: 'On business trip', on_trip_s: 'Currently traveling', pending: 'Pending approvals', pending_s: '{n} awaiting the GM', attendance: 'Attendance', attendance_s: 'Present on working days this cycle',
       away: "Who's away", away_s: 'Next 30 days', leg_leave: 'Leave', leg_trip: 'Business trip', leg_pending: 'Awaiting approval', nobody: 'Nobody is away in the next 30 days.',
-      trips_month: 'Business trips this month', trips_month_s: 'Destinations', per_diem_total: 'Per diem total', no_trips: 'No business trips this month.', intl: 'international',
+      tm_spend_m: 'Trip spend this month', tm_sar: 'SAR', tm_year: 'This year', tm_month: 'Spend this month', tm_n: '{n} trips', tm_adv: 'Advance', tm_note: 'Spend = settlement total of approved trips, or the advance when the settlement is not in yet.', trips_month: 'Business trips this month', trips_month_s: 'Destinations', per_diem_total: 'Per diem total', no_trips: 'No business trips this month.', intl: 'international',
       pipeline: 'Approvals pipeline', pipeline_s: 'Requests waiting at each step', hr: 'HR', reviewer: 'Review', manager: 'Manager', gm_action: 'GM action', n_pending: '{n} pending',
       contracts: 'Contracts ending in 90 days', contracts_s: '{n} contracts need a decision', no_contracts: 'No contracts ending in the next 90 days.', ends: 'Ends {d}', days_left: '{n} days left',
       dept: 'By department', department: 'Department', head: 'Headcount', leave_now: 'On leave', trips_now: 'On trip', violations: 'Violations (180d)', att: 'Attendance', payroll: 'Payroll',
@@ -25,7 +25,7 @@
       morning: 'صباح الخير', afternoon: 'مساء الخير', evening: 'مساء الخير', overview: 'نظرة عامة على فرع الرياض', authorized: 'وصول مصرح', cycle: 'الدورة',
       headcount: 'عدد الموظفين', headcount_s: 'الموظفون على رأس العمل', on_leave: 'في إجازة اليوم', on_leave_s: 'إجازات معتمدة', on_trip: 'في انتداب', on_trip_s: 'مسافرون حاليا', pending: 'موافقات معلقة', pending_s: '{n} بانتظار المدير العام', attendance: 'الحضور', attendance_s: 'نسبة الحضور في أيام العمل لهذه الدورة',
       away: 'الغائبون', away_s: 'الثلاثون يوما القادمة', leg_leave: 'إجازة', leg_trip: 'انتداب', leg_pending: 'بانتظار الموافقة', nobody: 'لا يوجد غياب خلال الثلاثين يوما القادمة.',
-      trips_month: 'انتدابات هذا الشهر', trips_month_s: 'الوجهات', per_diem_total: 'إجمالي البدلات', no_trips: 'لا توجد انتدابات هذا الشهر.', intl: 'خارجي',
+      tm_spend_m: 'مصروف الانتدابات هذا الشهر', tm_sar: 'ريال', tm_year: 'هذي السنة', tm_month: 'المصروف هذا الشهر', tm_n: '{n} انتداب', tm_adv: 'السلف', tm_note: 'المصروف = إجمالي تسوية الانتدابات المعتمدة، أو السلفة إذا التسوية ما وصلت للحين.', trips_month: 'انتدابات هذا الشهر', trips_month_s: 'الوجهات', per_diem_total: 'إجمالي البدلات', no_trips: 'لا توجد انتدابات هذا الشهر.', intl: 'خارجي',
       pipeline: 'مسار الموافقات', pipeline_s: 'الطلبات المنتظرة في كل مرحلة', hr: 'الموارد البشرية', reviewer: 'المراجعة', manager: 'المدير المباشر', gm_action: 'قرار المدير العام', n_pending: '{n} معلقة',
       contracts: 'عقود تنتهي خلال 90 يوما', contracts_s: '{n} عقود تحتاج قرار', no_contracts: 'لا توجد عقود تنتهي خلال 90 يوما.', ends: 'تنتهي {d}', days_left: 'باقي {n} يوم',
       dept: 'حسب القسم', department: 'القسم', head: 'العدد', leave_now: 'في إجازة', trips_now: 'في انتداب', violations: 'المخالفات (180 يوم)', att: 'الحضور', payroll: 'الرواتب',
@@ -40,7 +40,7 @@
       morning: 'おはようございます', afternoon: 'こんにちは', evening: 'こんばんは', overview: 'リヤド支店の概要', authorized: '認証済みアクセス', cycle: '期間',
       headcount: '従業員数', headcount_s: '在籍中の従業員', on_leave: '本日休暇中', on_leave_s: '承認済み休暇', on_trip: '出張中', on_trip_s: '現在移動中', pending: '承認待ち', pending_s: 'うちGM判断待ち {n}件', attendance: '出勤率', attendance_s: '今期の勤務日の出勤率',
       away: '不在予定', away_s: '今後30日間', leg_leave: '休暇', leg_trip: '出張', leg_pending: '承認待ち', nobody: '今後30日間に不在予定はありません。',
-      trips_month: '今月の出張', trips_month_s: '行き先', per_diem_total: '日当合計', no_trips: '今月の出張はありません。', intl: '海外',
+      tm_spend_m: '今月の出張費', tm_sar: 'SAR', tm_year: '今年', tm_month: '今月の出張費', tm_n: '{n}件', tm_adv: '前借', tm_note: '出張費＝承認済み出張の精算合計（未精算は前借額）。', trips_month: '今月の出張', trips_month_s: '行き先', per_diem_total: '日当合計', no_trips: '今月の出張はありません。', intl: '海外',
       pipeline: '承認パイプライン', pipeline_s: '各段階で待機中の申請', hr: '人事', reviewer: 'レビュー', manager: '上司', gm_action: 'GM判断', n_pending: '{n}件待ち',
       contracts: '90日以内に終了する契約', contracts_s: '{n}件の判断が必要', no_contracts: '90日以内に終了する契約はありません。', ends: '{d} 終了', days_left: '残り{n}日',
       dept: '部門別', department: '部門', head: '人数', leave_now: '休暇中', trips_now: '出張中', violations: '違反（180日）', att: '出勤率', payroll: '給与総額',
@@ -169,6 +169,7 @@
     };
   }
 
+  if (!document.getElementById('xtmcss')) { const st = document.createElement('style'); st.id = 'xtmcss'; st.textContent = '.x-tm{display:grid;grid-template-columns:1fr 1fr;gap:10px}.x-tm>div{background:#F4F8FE;border:1px solid #E2ECFA;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}.x-tm span{font-size:12px;color:#5B6B85}.x-tm b{font-size:19px;color:#1F5FBF;line-height:1.35}.x-tm small{font-size:11.5px;color:#6B7280;line-height:1.4}.x-tm-n{font-size:11px;color:#9AA0AA;margin:8px 0 0;line-height:1.5}@media(min-width:1181px){.x-kpis{grid-template-columns:repeat(7,minmax(0,1fr))}}@media(max-width:420px){.x-tm{grid-template-columns:1fr}}'; document.head.appendChild(st); }
   async function load(p, quiet) {
     try {
       const { data: d, error } = await sb.rpc('exec_summary', { pass: p });
@@ -180,6 +181,7 @@
         return false;
       }
       data = d;
+      try { const tm = await sb.rpc('exec_trip_money', { pass: p }); data.tm = tm.data && !tm.data.error ? tm.data : null; } catch (e2) { data.tm = null; }
       pass = p;
       if (!linkKey) sessionStorage.setItem('hr_exec', btoa(unescape(encodeURIComponent(p))));
       render();
@@ -284,6 +286,7 @@
           <button class="x-kpi" data-go="pipe"><div class="ic ic-red">${ic('inbox')}</div><div class="l">${t('pending')}</div><div class="v" data-count="${pendAll}">0</div><div class="s">${t('pending_s', { n: gmN })}</div></button>
           <button class="x-kpi" data-go="dept"><div class="ic ic-violet">${ic('check')}</div><div class="l">${t('present')}</div><div class="v" data-count="${d.present_today || 0}">0</div><div class="s">${d.workday_today === false ? t('off_day') : t('present_s')}</div></button>
           <button class="x-kpi" data-go="trips"><div class="ic ic-blue">${ic('plane')}</div><div class="l">${t('trips_month')}</div><div class="v" data-count="${d.trips_month.count}">0</div><div class="s">${t("trips_n_intl", { n: d.trips_month.international || 0 })}</div></button>
+          ${d.tm ? `<button class="x-kpi" data-go="trips"><div class="ic ic-green">${ic('plane')}</div><div class="l">${t('tm_spend_m')}</div><div class="v">${money(d.tm.month.spend)}</div><div class="s">${t('tm_sar')} . ${t('tm_year')}: ${money(d.tm.year.spend)} (${d.tm.year.count})</div></button>` : ''}
         </section>
 
         <section class="x-card" id="away">
@@ -294,6 +297,7 @@
 
         <section class="x-row3">
           <div class="x-card" id="trips"><div class="x-card-h"><div><h3>${t('trips_month')}</h3><p>${t('trips_month_s')} . ${parse(td).toLocaleDateString(loc(), { month: 'long', year: 'numeric' })}</p></div></div>
+            ${d.tm ? `<div class="x-card-b" style="padding-bottom:0"><div class="x-tm"><div><span>${t('tm_month')}</span><b>${money(d.tm.month.spend)} ${t('tm_sar')}</b><small>${t('tm_n', { n: d.tm.month.count })} . ${t('tm_adv')}: ${money(d.tm.month.advance)}</small></div><div><span>${t('tm_year')}</span><b>${money(d.tm.year.spend)} ${t('tm_sar')}</b><small>${t('tm_n', { n: d.tm.year.count })} . ${t('tm_adv')}: ${money(d.tm.year.advance)}</small></div></div><p class="x-tm-n">${t('tm_note')}</p></div>` : ''}
             <div class="x-card-b">${trips.length ? `<div class="x-list">${trips.map((x) => `<div class="it"><b>${esc(name(x))}</b><span>${esc(x.destination || '')}${x.scope === 'international' ? ` <small style="display:inline">(${t('intl')})</small>` : ''} . ${fd(x.start)} - ${fd(x.end)}</span></div>`).join('')}</div>
               ` : `<div class="x-empty">${t('no_trips')}</div>`}</div></div>
           <div class="x-card" id="pipe"><div class="x-card-h"><div><h3>${t('pipeline')}</h3><p>${t('pipeline_s')}</p></div></div>
