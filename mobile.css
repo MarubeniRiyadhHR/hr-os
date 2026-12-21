@@ -1,0 +1,122 @@
+/* Mobile layer for HR OS, Exec, Decide, Request and Overtime pages.
+   Developed by Khadijah Kinanah */
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:860px){img,canvas{max-width:100%}}
+
+@media (max-width:860px){
+  /* inputs at 16px so iPhone does not zoom on focus */
+  input,select,textarea,.input{font-size:16px!important}
+
+  /* ---------- tables become cards ---------- */
+  .table-wrap{overflow:visible}
+  table.t.mcards{min-width:0!important;width:100%;border-collapse:separate;border-spacing:0}
+  table.t.mcards thead{display:none}
+  table.t.mcards,table.t.mcards tbody{display:block}
+  table.t.mcards tr{display:block;margin:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 14px;box-shadow:0 1px 2px rgba(17,19,23,.04)}
+  table.t.mcards tr:has(td[colspan]){border:0;box-shadow:none;background:none;padding:0}
+  table.t.mcards td{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:9px 0!important;border-bottom:1px dashed var(--line);text-align:end;white-space:normal!important;min-width:0;background:none!important}
+  table.t.mcards td:last-child{border-bottom:0}
+  table.t.mcards td::before{content:attr(data-label);flex:none;max-width:45%;text-align:start;font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;line-height:1.5;padding-top:2px}
+  table.t.mcards td[data-label=""]::before,table.t.mcards td[colspan]::before{display:none}
+  table.t.mcards td[colspan]{display:block;text-align:center;border:0}
+  table.t.mcards td > *{min-width:0;max-width:100%}
+  table.t.mcards td > .mv{flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:end}
+  html[dir="rtl"] table.t.mcards td > .mv{align-items:flex-end}
+  table.t.mcards td > .mv > *{max-width:100%}
+  table.t.mcards td *{flex-wrap:wrap}
+  table.t.mcards td.mhead{display:block;text-align:start;border-bottom:1px solid var(--line);padding:10px 0!important;font-weight:600}
+  table.t.mcards td.mhead::before{display:none}
+  table.t.mcards td:empty{display:none}
+  table.t.mcards tfoot{display:block}
+  table.t.mcards tr.click:active{background:#FBFBFC}
+  table.t.mcards .who{justify-content:flex-start}
+  table.t.mcards td .flex,table.t.mcards td .acts{justify-content:flex-end;flex-wrap:wrap}
+  .card > .table-wrap > table.t.mcards tr:first-child{margin-top:12px}
+
+  /* ---------- HR OS top bar ---------- */
+  .top{height:58px;gap:6px;padding:0 10px}
+  .top h1{font-size:15px;flex:1;min-width:0}
+  .top .icon-btn{width:36px;height:36px}
+  .lang-sel{position:relative;overflow:visible}
+  .lang-sel button:not(.on){display:none}
+  .lang-sel.open{flex-direction:column;position:relative;z-index:60}
+  .lang-sel.open button{display:block}
+  .lang-sel.open{box-shadow:0 10px 30px rgba(0,0,0,.15);background:#fff;border-radius:10px}
+  .lang-sel button{padding:7px 10px;min-width:38px}
+
+  /* page body */
+  #view{padding:14px 12px 60px!important}
+  .card-h{flex-wrap:wrap;gap:8px}
+  .card-h h3{min-width:0}
+  .flex{flex-wrap:wrap}
+  .kpi{padding:14px 16px}
+  .top .grow{display:none}
+  .toolbar .search{flex:1 1 100%;max-width:none;min-width:0}
+  .toolbar .grow{display:none}
+  .fdate{width:100%!important}
+  .fdate span{min-width:42px}
+  .fdate .input{flex:1;min-width:0;width:auto!important}
+
+  /* modals and drawers full screen */
+  .overlay{padding:0!important;align-items:stretch}
+  .modal{max-width:none!important;min-height:100%;border-radius:0}
+  .modal-b{padding:16px!important}
+  .modal .form,.drawer .form{grid-template-columns:1fr!important}
+  .drawer{width:100%!important}
+  .drawer-h{padding:14px 14px}
+  .drawer-b{padding:14px 12px 60px}
+  .tabs{margin:12px -14px -14px;padding:0 8px}
+
+  /* exec page */
+  .x-top{flex-wrap:wrap}
+  .x-kpis{gap:10px}
+  .x-card{border-radius:16px}
+  .x-filters{flex-wrap:wrap}
+  .g-wrap,.x-gantt{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  /* request and decide pages */
+  .r-wrap{padding:14px 12px 30px}
+  .r-card{padding:18px 14px!important;border-radius:18px}
+  .r-actions{flex-wrap:wrap}
+  .r-actions .btn{flex:1 1 140px;justify-content:center}
+
+  /* buttons comfortable to tap */
+  .btn{min-height:40px}
+  .btn.sm{min-height:34px}
+}
+
+/* segmented controls fill the row */
+@media (max-width:860px){
+  .r-seg,.x-seg{display:flex;width:100%}
+  .r-seg button,.x-seg button{flex:1;white-space:nowrap;padding-inline:6px}
+}
+
+/* phones with a notch or home bar */
+@media (max-width:860px){
+  .top,.x-top{padding-inline-start:max(10px,env(safe-area-inset-left));padding-inline-end:max(10px,env(safe-area-inset-right))}
+  #view,.r-wrap,.x-wrap{padding-bottom:max(60px,env(safe-area-inset-bottom))!important}
+  .side{padding-top:env(safe-area-inset-top)}
+}
+
+/* tablets: comfortable two-column cards */
+@media (min-width:600px) and (max-width:860px){
+  table.t.mcards tbody{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  table.t.mcards tr:has(td[colspan]){grid-column:1/-1}
+}
+
+/* phones held sideways */
+@media (max-height:500px) and (orientation:landscape){
+  .top{height:50px}
+  .overlay{align-items:flex-start}
+  .modal{min-height:auto}
+}
+
+@media (max-width:380px){
+  .top h1{font-size:14px}
+  .top{gap:4px;padding:0 6px}
+  .top .icon-btn{width:34px;height:34px}
+  table.t.mcards tr{margin:8px 6px;padding:4px 12px}
+  .r-seg button,.x-seg button{font-size:12.5px}
+  .x-kpis{grid-template-columns:1fr 1fr}
+}
