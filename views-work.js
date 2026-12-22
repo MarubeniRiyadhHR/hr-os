@@ -942,7 +942,7 @@
   HR.views.settings = async (v) => {
     await HR.need('profiles');
     let tab = 'modules';
-    v.innerHTML = `<div class="ptabs" id="stabs">${['modules', 'leave_types', 'approvers', 'exec_access', 'email', 'users', 'backup', 'schedule', 'policy', 'holidays', 'faq', 'audit'].map((k) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${t('set_' + k)}</button>`).join('')}</div><div id="sbody"></div>`;
+    v.innerHTML = `<p class="small muted" style="margin:0 0 14px">${t('set_hint')}</p><div class="ptabs" id="stabs">${['modules', 'leave_types', 'approvers', 'exec_access', 'email', 'users', 'backup', 'schedule', 'policy', 'holidays', 'faq', 'audit'].map((k) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${t('set_' + k)}</button>`).join('')}</div><div id="sbody"></div>`;
     const body = $('#sbody');
     const views = {
       modules: () => {

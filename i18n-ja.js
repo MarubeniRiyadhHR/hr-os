@@ -2,7 +2,7 @@ window.HR_I18N = window.HR_I18N || {};
 window.HR_I18N.ja = {
   nav_exec: 'エグゼクティブサマリー', nav_dash: '人事ダッシュボード', nav_manager: '承認とチーム', nav_employees: '従業員', nav_attendance: '勤怠',
   nav_violations: '違反', nav_leave: '休暇・出張', nav_letters: '通知書', nav_documents: '書類', nav_automation: '自動化',
-  nav_portal: 'マイポータル', nav_regs: '規程', nav_settings: '設定', sec_people: '従業員', sec_tools: 'ワークスペース',
+  nav_portal: 'マイポータル', nav_regs: '規程', nav_settings: 'システム設定', set_hint: 'システム全体の設定です。休暇の種類、承認者と経理、メール、ユーザー、祝日、バックアップ。残業の設定（勤務時間・割増率・スタッフのパスワード）は残業ページの中にあります。', sec_people: '従業員', sec_tools: 'ワークスペース',
   role_admin: 'スーパー管理者（人事）', role_hr: '人事', role_reviewer: 'レビュー担当', role_gm: 'ゼネラルマネージャー', role_manager: 'マネージャー', role_employee: '従業員',
   roledesc_admin: 'すべてのモジュール、すべての承認段階、ユーザー権限と設定を管理できます。',
   roledesc_hr: '従業員、勤怠、違反、通知書、書類、自動化など人事業務を運用します。',

@@ -3,7 +3,7 @@ window.HR_I18N.en = {
   // nav
   nav_exec: 'Executive Summary', nav_dash: 'HR Dashboard', nav_manager: 'Approvals & Team', nav_employees: 'Employees', nav_attendance: 'Attendance',
   nav_violations: 'Violations', nav_leave: 'Leave & Trips', nav_letters: 'Letters', nav_documents: 'Documents', nav_automation: 'Automation',
-  nav_portal: 'My Portal', nav_regs: 'Regulations', nav_settings: 'Settings', sec_people: 'People', sec_tools: 'Workspace',
+  nav_portal: 'My Portal', nav_regs: 'Regulations', nav_settings: 'System settings', set_hint: 'Settings for the whole system: leave types, approvers and the accountant, emails, users, public holidays and backup. Overtime settings (working hours, rates and staff passwords) are inside the Overtime page.', sec_people: 'People', sec_tools: 'Workspace',
   // roles
   role_admin: 'Super Admin (HR)', role_hr: 'HR', role_reviewer: 'Reviewer', role_gm: 'General Manager', role_manager: 'Manager', role_employee: 'Employee',
   roledesc_admin: 'Full control: every module, every approval step, user roles and settings.',
