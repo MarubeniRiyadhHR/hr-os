@@ -6,7 +6,7 @@
   const L = window.HR_I18N = window.HR_I18N || {};
   Object.assign(L.en = L.en || {}, {
     print_form: 'Form (print / PDF)', nav_overtime: 'Overtime', mod_overtime: 'Drivers, chef and reception log their overtime from the phone. Monthly summary with rates.',
-    ot_add: 'Add overtime', ot_add_hint: 'For office employees whose overtime the General Manager approved by email. Add it here and attach the approval email if you have it. It is saved and counted in the summary with everyone else.', ot_pick: 'Choose the name', ot_add_ph: 'Example: approved by GM email, 21 Dec', ot_att: 'Approval email / attachment', ot_att_big: 'The file is larger than 10 MB.', ot_by_hr: 'Added by HR', ot_summary: 'Monthly summary', ot_records: 'All records', ot_settings: 'Settings', ot_link: 'Overtime link', ot_link_hint: 'Send this link on WhatsApp to the drivers, the chef and reception. They open it on the phone, sign in with their name and password and log their overtime. Tip: they can add it to the home screen.',
+    ot_add_ot: 'Add overtime', ot_add_hint: 'For office employees whose overtime the General Manager approved by email. Add it here and attach the approval email if you have it. It is saved and counted in the summary with everyone else.', ot_pick: 'Choose the name', ot_add_ph: 'Example: approved by GM email, 21 Dec', ot_att: 'Approval email / attachment', ot_att_big: 'The file is larger than 10 MB.', ot_by_hr: 'Added by HR', ot_summary: 'Monthly summary', ot_records: 'All records', ot_settings: 'Settings', ot_link: 'Overtime link', ot_link_hint: 'Send this link on WhatsApp to the drivers, the chef and reception. They open it on the phone, sign in with their name and password and log their overtime. Tip: they can add it to the home screen.',
     ot_export: 'Export to Excel', ot_k_drivers: 'Staff with entries', ot_k_trips: 'Trips', ot_k_worked: 'Hours worked', ot_k_ot: 'Overtime hours', ot_k_pay: 'Payable hours',
     ot_driver: 'Name', ot_days: 'Days', ot_trips: 'Trips', ot_worked: 'Worked', ot_total: 'Total OT', ot_pay: 'Payable hours', ot_date: 'Date', ot_start: 'Start', ot_end: 'End',
     ot_dur: 'Duration', ot_route: 'Destination', ot_pass: 'Passengers', ot_comment: 'Comment', ot_edited: 'Edited by staff', ot_weekend: 'Weekend', ot_all_drivers: 'All staff',
@@ -29,7 +29,7 @@
   });
   Object.assign(L.ar = L.ar || {}, {
     print_form: 'النموذج (طباعة / PDF)', nav_overtime: 'العمل الإضافي', mod_overtime: 'السواقين والطباخ والاستقبال يسجلون العمل الإضافي من الجوال، مع ملخص شهري بالمعاملات.',
-    ot_add: 'إضافة عمل إضافي', ot_add_hint: 'للموظفين المكتبيين اللي وافق المدير العام على عملهم الإضافي بالإيميل. أضيفيه هنا وارفقي إيميل الموافقة إذا عندك. ينحفظ وينحسب بالملخص مع الكل.', ot_pick: 'اختر الاسم', ot_add_ph: 'مثال: موافقة المدير العام بالإيميل 21 ديسمبر', ot_att: 'إيميل الموافقة / مرفق', ot_att_big: 'حجم الملف أكبر من 10 ميجا.', ot_by_hr: 'مضاف من الموارد البشرية', ot_summary: 'الملخص الشهري', ot_records: 'كل السجلات', ot_settings: 'الإعدادات', ot_link: 'رابط العمل الإضافي', ot_link_hint: 'أرسل هذا الرابط بالواتساب للسواقين والطباخ والاستقبال. يفتحونه من الجوال ويدخلون بأسماءهم وكلمة المرور ويسجلون العمل الإضافي. ويقدرون يضيفونه للشاشة الرئيسية.',
+    ot_add_ot: 'إضافة عمل إضافي', ot_add_hint: 'للموظفين المكتبيين اللي وافق المدير العام على عملهم الإضافي بالإيميل. أضيفيه هنا وارفقي إيميل الموافقة إذا عندك. ينحفظ وينحسب بالملخص مع الكل.', ot_pick: 'اختر الاسم', ot_add_ph: 'مثال: موافقة المدير العام بالإيميل 21 ديسمبر', ot_att: 'إيميل الموافقة / مرفق', ot_att_big: 'حجم الملف أكبر من 10 ميجا.', ot_by_hr: 'مضاف من الموارد البشرية', ot_summary: 'الملخص الشهري', ot_records: 'كل السجلات', ot_settings: 'الإعدادات', ot_link: 'رابط العمل الإضافي', ot_link_hint: 'أرسل هذا الرابط بالواتساب للسواقين والطباخ والاستقبال. يفتحونه من الجوال ويدخلون بأسماءهم وكلمة المرور ويسجلون العمل الإضافي. ويقدرون يضيفونه للشاشة الرئيسية.',
     ot_export: 'تصدير Excel', ot_k_drivers: 'موظفين سجلوا', ot_k_trips: 'المشاوير', ot_k_worked: 'ساعات العمل', ot_k_ot: 'ساعات الإضافي', ot_k_pay: 'الساعات المستحقة',
     ot_driver: 'الاسم', ot_days: 'الأيام', ot_trips: 'المشاوير', ot_worked: 'ساعات العمل', ot_total: 'إجمالي الإضافي', ot_pay: 'الساعات المستحقة', ot_date: 'التاريخ', ot_start: 'البداية', ot_end: 'النهاية',
     ot_dur: 'المدة', ot_route: 'الوجهة', ot_pass: 'الركاب', ot_comment: 'ملاحظة', ot_edited: 'معدّل من صاحبه', ot_weekend: 'ويكند', ot_all_drivers: 'الكل',
@@ -52,7 +52,7 @@
   });
   Object.assign(L.ja = L.ja || {}, {
     print_form: '申請書（印刷 / PDF）', nav_overtime: '残業', mod_overtime: 'スタッフがスマホで運転を記録。割増率付きの月次残業集計。',
-    ot_add: '残業を追加', ot_add_hint: 'GMがメールで承認した事務職員の残業用です。ここで追加し、承認メールがあれば添付してください。保存され、集計に含まれます。', ot_pick: '名前を選択', ot_add_ph: '例：GMメール承認 12/21', ot_att: '承認メール・添付', ot_att_big: 'ファイルが10MBを超えています。', ot_by_hr: '人事が追加', ot_summary: '月次集計', ot_records: '全記録', ot_settings: '設定', ot_link: '残業記録リンク', ot_link_hint: 'このリンクをWhatsAppでスタッフに送ってください。スマホで開き、名前を選んで運転を記録します。アカウントは不要です。ホーム画面に追加できます。',
+    ot_add_ot: '残業を追加', ot_add_hint: 'GMがメールで承認した事務職員の残業用です。ここで追加し、承認メールがあれば添付してください。保存され、集計に含まれます。', ot_pick: '名前を選択', ot_add_ph: '例：GMメール承認 12/21', ot_att: '承認メール・添付', ot_att_big: 'ファイルが10MBを超えています。', ot_by_hr: '人事が追加', ot_summary: '月次集計', ot_records: '全記録', ot_settings: '設定', ot_link: '残業記録リンク', ot_link_hint: 'このリンクをWhatsAppでスタッフに送ってください。スマホで開き、名前を選んで運転を記録します。アカウントは不要です。ホーム画面に追加できます。',
     ot_export: 'Excelに出力', ot_k_drivers: '記録のあるスタッフ', ot_k_trips: '運転数', ot_k_worked: '勤務時間', ot_k_ot: '残業時間', ot_k_pay: '支給対象時間',
     ot_driver: '名前', ot_days: '日数', ot_trips: '運転数', ot_worked: '勤務時間', ot_total: '残業合計', ot_pay: '支給対象時間', ot_date: '日付', ot_start: '開始', ot_end: '終了',
     ot_dur: '時間', ot_route: '行き先', ot_pass: '同乗者', ot_comment: 'コメント', ot_edited: 'スタッフが編集', ot_weekend: '週末', ot_all_drivers: '全員',
@@ -211,7 +211,7 @@
         <div class="toolbar">
           <span class="small muted" id="orule"></span>
           <div class="grow"></div>
-          <button class="btn" id="oadd">${ic('plus')}${t('ot_add')}</button>
+          <button class="btn" id="oadd">${ic('plus')}${t('ot_add_ot')}</button>
           <button class="btn" id="oprint">${ic('printer')}${t('ot_print')}</button>
           <button class="btn" id="opdf">${ic('download')}${t('ot_pdf')}</button>
           <button class="btn" id="oexp">${ic('download')}${t('ot_export')}</button>
@@ -438,7 +438,7 @@
     $('#oadd').onclick = () => {
       const names = [...new Set([...cfg().drivers, ...(S.emps || []).filter((e) => e.status !== 'terminated').map((e) => e.full_name_en).filter(Boolean)])].sort((x, y) => x.localeCompare(y));
       const m = HR.modal({
-        title: t('ot_add'),
+        title: t('ot_add_ot'),
         body: `<div class="alert info">${ic('info')}<div>${t('ot_add_hint')}</div></div><form class="form" id="oaf">
           <div class="field full"><label>${t('ot_driver')} *</label><select class="select input" name="who" required><option value="">${t('ot_pick')}</option>${names.map((n) => `<option>${esc(n)}</option>`).join('')}</select></div>
           <div class="field"><label>${t('ot_date')} *</label><input class="input" type="date" name="d" value="${HR.today()}" required></div>
