@@ -11,7 +11,7 @@
   add('en', {
     set_backup: 'Backup & export', bk_title: 'Backup & export',
     bk_intro: 'Free plans have no automatic database backup. Download a copy every week and keep it on the HR drive. Downloads do not use the plan storage.',
-    bk_last: 'Last backup', bk_side: 'Last backup', bk_open: 'Open backup', bk_log: 'Download history', bk_type: 'File', bk_when: 'Last downloaded', bk_who: 'By', bk_due_side: 'Backup due', bk_pick_t: 'Download a backup', bk_pick_d: 'Choose the formats and the language. The Excel file is laid out for reading: colored headers, filters, real dates, a summary sheet and one sheet per section.', bk_dl: 'Download', bk_lang: 'File language', bk_pick_none: 'Choose at least one format.', bk_never: 'Never', bk_days_ago: '{n} days ago', bk_today: 'Today',
+    bk_last: 'Last backup', bk_side: 'Last backup', bk_open: 'Open backup', bk_log: 'Download history', bk_type: 'File', bk_when: 'Last downloaded', bk_who: 'By', bk_due_side: 'Backup due', bk_pick_t: 'Download a backup', bk_pick_d: 'Choose the formats and the language. The Excel file is laid out for reading: colored headers, filters, real dates, a summary sheet and one sheet per section.', bk_dl: 'Download', bk_lang: 'File language', bk_files: 'Uploaded files (.zip)', bk_files_d: 'Every file uploaded to the system: signed forms, attachments and HR documents, with a list showing which request each file belongs to.', bk_pick_none: 'Choose at least one format.', bk_never: 'Never', bk_days_ago: '{n} days ago', bk_today: 'Today',
     bk_due: 'Weekly backup is due. Last backup: {when}.', bk_now: 'Back up now', bk_later: 'Later',
     bk_full: 'Full backup', bk_full_d: 'Every table, one sheet each, plus a summary sheet. Use this one for the weekly backup.',
     bk_excel: 'Excel (.xlsx)', bk_csv: 'CSV files (.zip)', bk_csv_d: 'One CSV per table, opens in any program.',
@@ -30,7 +30,7 @@
   add('ar', {
     set_backup: 'النسخ الاحتياطي والتصدير', bk_title: 'النسخ الاحتياطي والتصدير',
     bk_intro: 'الباقة المجانية ما فيها نسخ احتياطي تلقائي لقاعدة البيانات. نزّل نسخة كل أسبوع واحفظها في مجلد الموارد البشرية. التحميل ما ينقص من مساحة الباقة.',
-    bk_last: 'آخر نسخة', bk_side: 'آخر نسخة احتياطية', bk_open: 'افتح النسخ الاحتياطي', bk_log: 'سجل التحميل', bk_type: 'الملف', bk_when: 'آخر تحميل', bk_who: 'بواسطة', bk_due_side: 'حان وقت النسخة', bk_pick_t: 'تحميل نسخة احتياطية', bk_pick_d: 'اختاري الصيغ واللغة. ملف الإكسل مرتب للقراءة: عناوين ملونة، فلاتر، تواريخ واضحة، ورقة ملخص، وورقة لكل قسم.', bk_dl: 'تحميل', bk_lang: 'لغة الملف', bk_pick_none: 'اختاري صيغة وحدة على الأقل.', bk_never: 'ما فيه', bk_days_ago: 'قبل {n} يوم', bk_today: 'اليوم',
+    bk_last: 'آخر نسخة', bk_side: 'آخر نسخة احتياطية', bk_open: 'افتح النسخ الاحتياطي', bk_log: 'سجل التحميل', bk_type: 'الملف', bk_when: 'آخر تحميل', bk_who: 'بواسطة', bk_due_side: 'حان وقت النسخة', bk_pick_t: 'تحميل نسخة احتياطية', bk_pick_d: 'اختاري الصيغ واللغة. ملف الإكسل مرتب للقراءة: عناوين ملونة، فلاتر، تواريخ واضحة، ورقة ملخص، وورقة لكل قسم.', bk_dl: 'تحميل', bk_lang: 'لغة الملف', bk_files: 'الملفات المرفوعة (مضغوطة)', bk_files_d: 'كل ملف انرفع على النظام: النماذج الموقعة والمرفقات ومستندات الموارد البشرية، مع قائمة توضح كل ملف لأي طلب.', bk_pick_none: 'اختاري صيغة وحدة على الأقل.', bk_never: 'ما فيه', bk_days_ago: 'قبل {n} يوم', bk_today: 'اليوم',
     bk_due: 'حان وقت النسخة الأسبوعية. آخر نسخة: {when}.', bk_now: 'انسخ الحين', bk_later: 'لاحقاً',
     bk_full: 'نسخة كاملة', bk_full_d: 'كل الجداول، كل جدول في ورقة، مع ورقة ملخص. هذي اللي تستخدم للنسخة الأسبوعية.',
     bk_excel: 'إكسل (.xlsx)', bk_csv: 'ملفات CSV (مضغوطة)', bk_csv_d: 'ملف CSV لكل جدول، ينفتح في أي برنامج.',
@@ -49,7 +49,7 @@
   add('ja', {
     set_backup: 'バックアップと出力', bk_title: 'バックアップと出力',
     bk_intro: '無料プランにはデータベースの自動バックアップがありません。毎週コピーをダウンロードし、人事のフォルダに保管してください。ダウンロードはプランの容量を使いません。',
-    bk_last: '前回のバックアップ', bk_side: '前回のバックアップ', bk_open: 'バックアップを開く', bk_log: 'ダウンロード履歴', bk_type: 'ファイル', bk_when: '最終ダウンロード', bk_who: '実行者', bk_due_side: 'バックアップ時期です', bk_pick_t: 'バックアップをダウンロード', bk_pick_d: '形式と言語を選んでください。Excelは読みやすい形式です：色付きの見出し、フィルター、日付、概要シート、項目ごとのシート。', bk_dl: 'ダウンロード', bk_lang: 'ファイルの言語', bk_pick_none: '形式を1つ以上選んでください。', bk_never: 'なし', bk_days_ago: '{n}日前', bk_today: '今日',
+    bk_last: '前回のバックアップ', bk_side: '前回のバックアップ', bk_open: 'バックアップを開く', bk_log: 'ダウンロード履歴', bk_type: 'ファイル', bk_when: '最終ダウンロード', bk_who: '実行者', bk_due_side: 'バックアップ時期です', bk_pick_t: 'バックアップをダウンロード', bk_pick_d: '形式と言語を選んでください。Excelは読みやすい形式です：色付きの見出し、フィルター、日付、概要シート、項目ごとのシート。', bk_dl: 'ダウンロード', bk_lang: 'ファイルの言語', bk_files: 'アップロードファイル（.zip）', bk_files_d: 'システムにアップロードされた全ファイル（署名済み申請書・添付・人事書類）と、各ファイルがどの申請のものかの一覧。', bk_pick_none: '形式を1つ以上選んでください。', bk_never: 'なし', bk_days_ago: '{n}日前', bk_today: '今日',
     bk_due: '週次バックアップの時期です。前回: {when}。', bk_now: '今すぐバックアップ', bk_later: '後で',
     bk_full: '完全バックアップ', bk_full_d: '全テーブルを1シートずつ、概要シート付きで出力します。週次バックアップはこちらを使います。',
     bk_excel: 'Excel（.xlsx）', bk_csv: 'CSVファイル（.zip）', bk_csv_d: 'テーブルごとにCSV1件。どのソフトでも開けます。',
@@ -72,7 +72,7 @@
   const COMPANY = 'Marubeni Corporation, Riyadh Branch';
   const WEEK = 7;
   const COLS = {"absent_days": ["غياب (أيام)", "欠勤日数"], "action": ["الإجراء", "操作"], "active": ["نشط", "有効"], "actor": ["المستخدم", "実行者"], "actor_email": ["إيميل المستخدم", "実行者メール"], "advance_amount": ["مبلغ السلفة", "前借金額"], "annual_leave_carry": ["رصيد مرحّل", "繰越休暇"], "at": ["الوقت", "日時"], "attachment_path": ["المرفق", "添付ファイル"], "away": ["غائب", "不在"], "backup_of": ["بديل عن", "代理対象"], "balance_after": ["الرصيد بعد", "残日数（後）"], "balance_before": ["الرصيد قبل", "残日数（前）"], "basic_salary": ["الراتب الأساسي", "基本給"], "body": ["المحتوى", "本文"], "capped": ["محدود", "上限あり"], "carry_expire_date": ["انتهاء الترحيل", "繰越期限"], "carry_expire_days": ["أيام صلاحية الترحيل", "繰越有効日数"], "category": ["الفئة", "カテゴリ"], "check_in": ["الدخول", "出勤"], "check_out": ["الخروج", "退勤"], "code": ["الرمز", "コード"], "comment": ["ملاحظة", "コメント"], "contract_end": ["نهاية العقد", "契約終了日"], "contract_type": ["نوع العقد", "契約種別"], "created_at": ["تاريخ الإنشاء", "作成日時"], "created_by": ["أنشأه", "作成者"], "date_from": ["من تاريخ", "開始日"], "date_to": ["إلى تاريخ", "終了日"], "day": ["اليوم", "日付"], "days": ["عدد الأيام", "日数"], "deduct_absence": ["خصم الغياب", "欠勤控除"], "deduct_late_minutes": ["خصم دقائق التأخير", "遅刻控除（分）"], "deducts_balance": ["يخصم من الرصيد", "残日数から差引"], "delegate_active": ["البديل مفعّل", "代理有効"], "delivered_on": ["تاريخ التسليم", "交付日"], "department": ["القسم", "部署"], "destination": ["الوجهة", "行き先"], "device_id": ["رقم جهاز البصمة", "打刻端末ID"], "discovered_on": ["تاريخ الاكتشاف", "発覚日"], "driver": ["الموظف", "スタッフ"], "email": ["الإيميل", "メール"], "emp_no": ["الرقم الوظيفي", "社員番号"], "employee_id": ["رقم الموظف (النظام)", "社員ID（システム）"], "employee_statement": ["إفادة الموظف", "本人の説明"], "end_date": ["تاريخ النهاية", "終了日"], "end_time": ["وقت النهاية", "終了時刻"], "entered_by_hr": ["أدخلته الموارد البشرية", "人事が入力"], "expires_on": ["تاريخ الانتهاء", "有効期限"], "file_path": ["مسار الملف", "ファイル"], "file_size": ["حجم الملف", "ファイルサイズ"], "fine_amount": ["مبلغ الغرامة", "罰金額"], "form_data": ["بيانات النموذج", "申請書データ"], "full_name": ["الاسم الكامل", "氏名"], "full_name_ar": ["الاسم بالعربي", "氏名（アラビア語）"], "full_name_en": ["الاسم بالإنجليزي", "氏名（英語）"], "hire_date": ["تاريخ التعيين", "入社日"], "history": ["السجل", "履歴"], "hotel_needed": ["يحتاج فندق", "ホテル手配"], "housing_allowance": ["بدل السكن", "住宅手当"], "hr_note": ["ملاحظة الموارد البشرية", "人事メモ"], "id": ["المعرّف", "ID"], "investigation_notes": ["ملاحظات التحقيق", "調査メモ"], "investigation_on": ["تاريخ التحقيق", "調査日"], "is_backup": ["بديل", "代理"], "is_remote": ["عن بعد", "リモート"], "issued_on": ["تاريخ الإصدار", "発行日"], "job_title": ["المسمى الوظيفي", "役職"], "key": ["المفتاح", "キー"], "keywords": ["كلمات مفتاحية", "キーワード"], "kind": ["النوع", "種類"], "lang": ["اللغة", "言語"], "last_reminded_at": ["آخر تذكير", "最終リマインド"], "late_minutes": ["دقائق التأخير", "遅刻（分）"], "leave_opening": ["الرصيد الافتتاحي", "期首残日数"], "leave_opening_date": ["تاريخ الرصيد الافتتاحي", "期首日"], "leave_per_year": ["الإجازة السنوية (أيام)", "年間休暇日数"], "manager_id": ["المدير المباشر", "直属上司"], "name": ["الاسم", "名前"], "name_ar": ["الاسم بالعربي", "名前（アラビア語）"], "name_en": ["الاسم بالإنجليزي", "名前（英語）"], "name_ja": ["الاسم بالياباني", "名前（日本語）"], "nationality": ["الجنسية", "国籍"], "new_data": ["البيانات الجديدة", "変更後"], "notes": ["ملاحظات", "備考"], "occurrence": ["التكرار", "回数"], "old_data": ["البيانات القديمة", "変更前"], "other_allowance": ["بدلات أخرى", "その他手当"], "passengers": ["الركاب", "同乗者"], "penalty_kind": ["نوع الجزاء", "処分の種類"], "penalty_value": ["قيمة الجزاء", "処分内容"], "per_diem": ["البدل اليومي", "日当"], "per_diem_rate": ["قيمة البدل اليومي", "日当単価"], "phone": ["الجوال", "電話番号"], "purpose": ["الغرض", "目的"], "q_ar": ["السؤال بالعربي", "質問（アラビア語）"], "q_en": ["السؤال بالإنجليزي", "質問（英語）"], "q_ja": ["السؤال بالياباني", "質問（日本語）"], "record_id": ["رقم السجل", "レコードID"], "ref_no": ["الرقم المرجعي", "参照番号"], "rejected_stage": ["مرحلة الرفض", "却下段階"], "rejection_reason": ["سبب الرفض", "却下理由"], "remote_end": ["نهاية العمل عن بعد", "リモート終了"], "remote_start": ["بداية العمل عن بعد", "リモート開始"], "reviewer_notes": ["ملاحظات المراجع", "確認者メモ"], "role": ["الدور", "役割"], "route": ["المسار", "経路"], "sort": ["الترتيب", "並び順"], "source": ["المصدر", "入力元"], "start_date": ["تاريخ البداية", "開始日"], "start_time": ["وقت البداية", "開始時刻"], "status": ["الحالة", "状況"], "steps": ["المراحل", "ステップ"], "subject": ["الموضوع", "件名"], "submitted_via": ["طريقة التقديم", "提出方法"], "table_name": ["الجدول", "テーブル"], "ticket_needed": ["يحتاج تذكرة", "航空券手配"], "title": ["العنوان", "タイトル"], "tracking_code": ["رمز المتابعة", "追跡コード"], "trip_scope": ["نوع الانتداب", "出張区分"], "updated_at": ["آخر تحديث", "更新日時"], "uploaded_by": ["رفعه", "アップロード者"], "value": ["القيمة", "値"], "verified": ["تم التحقق", "確認済み"], "violation_id": ["رقم المخالفة", "違反ID"], "wage_deduction": ["خصم من الراتب", "給与控除"], "witness_name": ["اسم الشاهد", "証人"], "work_date": ["تاريخ العمل", "勤務日"], "employee_name": ["اسم الموظف", "社員名"], "employee_name_ar": ["اسم الموظف بالعربي", "社員名（アラビア語）"]};
-  const SHEET_AR = { 'Employees': 'الموظفين', 'Leave & Trips': 'الإجازات والسفر', 'Overtime': 'العمل الإضافي', 'Attendance': 'الحضور', 'Violations': 'المخالفات', 'Violation Types': 'أنواع المخالفات', 'Letters': 'الخطابات', 'Documents': 'المستندات', 'Leave Types': 'أنواع الإجازات', 'Holidays': 'العطل', 'Users': 'المستخدمين', 'Settings': 'الإعدادات', 'FAQ': 'الأسئلة', 'Audit Log': 'سجل التغييرات' };
+  const SHEET_AR = { 'Emails Sent': 'الإيميلات', 'Notifications': 'التنبيهات', 'Approval Links': 'روابط الموافقة', 'Role Presets': 'الأدوار', 'Staff Logins': 'دخول الموظفين', 'Exec Summary Visits': 'زيارات الملخص', 'Employees': 'الموظفين', 'Leave & Trips': 'الإجازات والسفر', 'Overtime': 'العمل الإضافي', 'Attendance': 'الحضور', 'Violations': 'المخالفات', 'Violation Types': 'أنواع المخالفات', 'Letters': 'الخطابات', 'Documents': 'المستندات', 'Leave Types': 'أنواع الإجازات', 'Holidays': 'العطل', 'Users': 'المستخدمين', 'Settings': 'الإعدادات', 'FAQ': 'الأسئلة', 'Audit Log': 'سجل التغييرات' };
   const tri = (k, v) => ['en', 'ar', 'ja'].map((lg) => { let x = (L[lg] && L[lg][k]) || (L.en && L.en[k]) || k; if (v) Object.keys(v).forEach((n) => (x = x.replace('{' + n + '}', v[n]))); return x; }).filter((x, i, a) => a.indexOf(x) === i).join(' | ');
 
 
@@ -91,6 +91,12 @@
     ['profiles', 'Users', 'created_at'],
     ['settings', 'Settings', 'key'],
     ['faqs', 'FAQ', 'sort'],
+    ['email_outbox', 'Emails Sent', 'created_at'],
+    ['notifications', 'Notifications', 'created_at'],
+    ['approval_tokens', 'Approval Links', 'created_at'],
+    ['role_presets', 'Role Presets', 'email'],
+    ['ot_creds', 'Staff Logins', 'driver'],
+    ['exec_attempts', 'Exec Summary Visits', 'at'],
     ['audit_log', 'Audit Log', 'created_at']
   ];
 
@@ -108,6 +114,8 @@
   const ZIP_URL = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
   const PPTX_URL = 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';
 
+  // never exported: passwords, secret links and session keys
+  const SECRET = new Set(['pass_hash', 'token', 'edit_token', 'session_token', 'secret']);
   async function fetchAll(table, order) {
     const sb = HR.sb();
     const out = [];
@@ -117,7 +125,7 @@
       if (order) qq = qq.order(order, { ascending: true });
       const { data, error } = await qq;
       if (error) { if (from === 0) return []; break; }
-      out.push(...data);
+      out.push(...data.map((r) => { const o = {}; Object.keys(r).forEach((k) => { if (!SECRET.has(k)) o[k] = r[k]; }); return o; }));
       if (data.length < size) break;
     }
     return out;
@@ -255,7 +263,7 @@
   const EXCELJS_URL = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
   const XT = {
     en: {
-      sum: 'Summary', emp: 'Employees', lv: 'Leave & Trips', ot: 'Overtime', ots: 'Overtime by Staff', lt: 'Leave Types', hol: 'Holidays', usr: 'Users', log: 'Change Log',
+      sum: 'Summary', mgr: 'Direct Manager', dev: 'Fingerprint ID', odate: 'Opening Balance Date', upd: 'Last Updated', trail: 'Approval Trail', perdiem: 'Per Diem (SAR)', hotel: 'Hotel Needed', ticket: 'Ticket Needed', byhr: 'Entered by HR', att: 'Attached File', remind: 'Last Reminder', legs: 'Travel Details', hotels: 'Hotel Details', acct: 'Payment', tm: 'Trip Money', a_air: 'Advance: Air', a_otr: 'Advance: Other Transport', a_hotel: 'Advance: Hotel', a_daily: 'Advance: Daily', a_other: 'Advance: Other', a_tot: 'Advance Total', s_air: 'Actual: Air', s_tb: 'Actual: Train / Bus', s_pet: 'Actual: Petrol', s_tel: 'Actual: Phone', s_post: 'Actual: Post', s_hotel: 'Actual: Hotel', s_allow: 'Daily Allowance', s_other: 'Actual: Other', s_tot: 'Total Cost', s_pay: 'To Pay Employee', s_days: 'Allowance Days', bsettings: 'Settings', setting: 'Setting', value: 'Value', bal: 'Leave Balances', hire2: 'Hire Date', opening: 'Opening Balance', credited: 'Days Added', taken: 'Days Taken', pend: 'Pending', lost: 'Days Lapsed', carry: 'Carry-over Left', carry_dl: 'Carry-over Until', avail: 'Available Balance', settle: 'Settlement (SAR)', not_ded: 'Not deducted', k_avail: 'Total available leave days', emp: 'Employees', lv: 'Leave & Trips', ot: 'Overtime', ots: 'Overtime by Staff', lt: 'Leave Types', hol: 'Holidays', usr: 'Users', log: 'Change Log',
       title: 'HR OS Backup', branch: 'Marubeni Corporation . Riyadh Branch', gen: 'Generated', by: 'Prepared by', recs: '{n} records',
       k_head: 'Active employees', k_leave: 'Leave days taken this year', k_trips: 'Business trips this year', k_pend: 'Requests waiting for approval', k_ot: 'Overtime trips this year', k_oth: 'Overtime hours this year',
       contents: 'What is in this file', sheet: 'Sheet', rows: 'Records', note: 'Tip: every sheet has filters on the header row. Click the arrow to sort or filter.',
@@ -268,7 +276,7 @@
       hname: 'Holiday', role: 'Role', backup: 'Backup', time: 'Time', user: 'User', action: 'Action', table: 'Section', record: 'Record'
     },
     ar: {
-      sum: 'الملخص', emp: 'الموظفين', lv: 'الإجازات والانتدابات', ot: 'العمل الإضافي', ots: 'العمل الإضافي لكل موظف', lt: 'أنواع الإجازات', hol: 'العطل الرسمية', usr: 'المستخدمين', log: 'سجل التغييرات',
+      sum: 'الملخص', mgr: 'المدير المباشر', dev: 'رقم البصمة', odate: 'تاريخ الرصيد الافتتاحي', upd: 'آخر تحديث', trail: 'مسار الموافقات', perdiem: 'البدل اليومي (ريال)', hotel: 'يحتاج فندق', ticket: 'يحتاج تذكرة', byhr: 'أدخلته الموارد البشرية', att: 'ملف مرفق', remind: 'آخر تذكير', legs: 'تفاصيل السفر', hotels: 'تفاصيل الفندق', acct: 'طريقة الدفع', tm: 'مبالغ الانتدابات', a_air: 'سلفة: طيران', a_otr: 'سلفة: مواصلات أخرى', a_hotel: 'سلفة: فندق', a_daily: 'سلفة: يومي', a_other: 'سلفة: أخرى', a_tot: 'مجموع السلفة', s_air: 'فعلي: طيران', s_tb: 'فعلي: قطار / باص', s_pet: 'فعلي: بنزين', s_tel: 'فعلي: اتصالات', s_post: 'فعلي: بريد', s_hotel: 'فعلي: فندق', s_allow: 'البدل اليومي', s_other: 'فعلي: أخرى', s_tot: 'مجموع التكلفة', s_pay: 'المستحق للموظف', s_days: 'أيام البدل', bsettings: 'الإعدادات', setting: 'الإعداد', value: 'القيمة', bal: 'أرصدة الإجازات', hire2: 'تاريخ التعيين', opening: 'الرصيد الافتتاحي', credited: 'أيام مضافة', taken: 'أيام مأخوذة', pend: 'بانتظار الموافقة', lost: 'أيام سقطت', carry: 'المرحّل المتبقي', carry_dl: 'المرحّل صالح لين', avail: 'الرصيد المتاح', settle: 'التسوية (ريال)', not_ded: 'ما يخصم', k_avail: 'مجموع أيام الإجازات المتاحة', emp: 'الموظفين', lv: 'الإجازات والانتدابات', ot: 'العمل الإضافي', ots: 'العمل الإضافي لكل موظف', lt: 'أنواع الإجازات', hol: 'العطل الرسمية', usr: 'المستخدمين', log: 'سجل التغييرات',
       title: 'نسخة احتياطية HR OS', branch: 'شركة ماروبيني . فرع الرياض', gen: 'تاريخ الإصدار', by: 'إعداد', recs: '{n} سجل',
       k_head: 'الموظفين النشطين', k_leave: 'أيام الإجازات هذي السنة', k_trips: 'الانتدابات هذي السنة', k_pend: 'طلبات بانتظار الموافقة', k_ot: 'مشاوير العمل الإضافي هذي السنة', k_oth: 'ساعات العمل الإضافي هذي السنة',
       contents: 'محتوى الملف', sheet: 'الورقة', rows: 'عدد السجلات', note: 'ملاحظة: كل ورقة فيها فلتر في صف العناوين. اضغطي السهم عشان ترتبين أو تفلترين.',
@@ -281,7 +289,7 @@
       hname: 'العطلة', role: 'الدور', backup: 'بديل', time: 'الوقت', user: 'المستخدم', action: 'الإجراء', table: 'القسم', record: 'السجل'
     },
     ja: {
-      sum: '概要', emp: '社員', lv: '休暇・出張', ot: '残業', ots: 'スタッフ別残業', lt: '休暇の種類', hol: '祝日', usr: 'ユーザー', log: '変更履歴',
+      sum: '概要', mgr: '直属上司', dev: '打刻ID', odate: '期首日', upd: '最終更新', trail: '承認履歴', perdiem: '日当（SAR）', hotel: 'ホテル手配', ticket: '航空券手配', byhr: '人事が入力', att: '添付ファイル', remind: '最終リマインド', legs: '移動の詳細', hotels: 'ホテルの詳細', acct: '支払方法', tm: '出張費', a_air: '前借：航空券', a_otr: '前借：その他交通', a_hotel: '前借：ホテル', a_daily: '前借：日当', a_other: '前借：その他', a_tot: '前借合計', s_air: '実費：航空券', s_tb: '実費：電車・バス', s_pet: '実費：ガソリン', s_tel: '実費：電話', s_post: '実費：郵便', s_hotel: '実費：ホテル', s_allow: '日当', s_other: '実費：その他', s_tot: '費用合計', s_pay: '本人への支払', s_days: '日当日数', bsettings: '設定', setting: '設定項目', value: '値', bal: '休暇残日数', hire2: '入社日', opening: '期首残日数', credited: '付与日数', taken: '取得日数', pend: '承認待ち', lost: '失効日数', carry: '繰越残', carry_dl: '繰越期限', avail: '利用可能残日数', settle: '精算（SAR）', not_ded: '差引なし', k_avail: '利用可能な休暇日数の合計', emp: '社員', lv: '休暇・出張', ot: '残業', ots: 'スタッフ別残業', lt: '休暇の種類', hol: '祝日', usr: 'ユーザー', log: '変更履歴',
       title: 'HR OS バックアップ', branch: '丸紅株式会社 . リヤド支店', gen: '作成日', by: '作成者', recs: '{n}件',
       k_head: '在籍社員', k_leave: '今年の休暇取得日数', k_trips: '今年の出張', k_pend: '承認待ちの申請', k_ot: '今年の残業（運転回数）', k_oth: '今年の残業時間',
       contents: 'このファイルの内容', sheet: 'シート', rows: '件数', note: 'ヒント：各シートの見出し行にフィルターがあります。矢印で並べ替え・絞り込みができます。',
@@ -300,6 +308,13 @@
   const hm = (s) => (s ? String(s).slice(0, 5) : '');
   const mins = (a, b) => { if (!a || !b) return 0; const [h1, m1] = a.split(':').map(Number), [h2, m2] = b.split(':').map(Number); let x = h2 * 60 + m2 - (h1 * 60 + m1); if (x < 0) x += 1440; return x; };
 
+  const human = (v) => {
+    if (v == null || v === '') return '';
+    if (Array.isArray(v)) return v.map(human).filter(Boolean).join(' ; ');
+    if (typeof v === 'object') return Object.keys(v).filter((k) => v[k] != null && v[k] !== '' && !SECRET.has(k)).map((k) => `${k.replace(/_/g, ' ')}: ${human(v[k])}`).join(', ');
+    if (typeof v === 'boolean') return v ? 'Yes' : 'No';
+    return String(v);
+  };
   async function exportExcelStyled(d, lg) {
     await loadLib('exceljs', EXCELJS_URL);
     const X = XT[lg] || XT.en;
@@ -307,6 +322,7 @@
     const font = lg === 'ja' ? 'Yu Gothic UI' : lg === 'ar' ? 'Segoe UI' : 'Calibri';
     const wb = new window.ExcelJS.Workbook();
     wb.creator = AUTHOR; wb.lastModifiedBy = AUTHOR; wb.company = COMPANY; wb.title = 'HR OS Backup ' + stamp(); wb.created = new Date(); wb.modified = new Date();
+    const S0 = HR.S; S0.data = S0.data || {}; const keepLeaves = S0.data.leaves; if (!keepLeaves || !keepLeaves.length) S0.data.leaves = d.leave_requests || [];
     const emps = d.employees || [];
     const ename = (id) => { const e = emps.find((x) => x.id === id); if (!e) return ''; return lg === 'ar' ? e.full_name_ar || e.full_name_en : e.full_name_en || e.full_name_ar || ''; };
     const yn = (b) => (b ? X.yes : X.no);
@@ -317,6 +333,7 @@
     // one styled data sheet
     function sheet(title, cols, rows, opt) {
       opt = opt || {};
+      if (rows.length) cols = cols.filter((c, i) => c.keep || i === 0 || rows.some((r) => r[c.k] != null && r[c.k] !== '') || (opt.total && opt.total[c.k] != null));
       const ws = wb.addWorksheet(title.slice(0, 31), { views: [{ rightToLeft: rtl, state: 'frozen', ySplit: 4, showGridLines: false }], properties: { tabColor: { argb: opt.tab || RED } } });
       ws.columns = cols.map((c) => ({ key: c.k, width: c.w || 16 }));
       const n = cols.length;
@@ -360,21 +377,52 @@
     // employees
     const empRows = emps.slice().sort((a, b) => String(a.full_name_en || '').localeCompare(String(b.full_name_en || ''))).map((e) => ({
       empno: e.emp_no || '', name: e.full_name_en || '', name_ar: e.full_name_ar || '', job: e.job_title || '', dept: e.department || '', nat: e.nationality || '', email: e.email || '', phone: e.phone || '',
+      mgr: e.manager_id ? ename(e.manager_id) : '', dev: e.device_id || '', odate: toDate(e.leave_opening_date), notes: e.notes || '', upd: toDate(e.updated_at),
       hire: toDate(e.hire_date), ctype: e.contract_type ? (t('ct_' + e.contract_type) !== 'ct_' + e.contract_type ? t('ct_' + e.contract_type) : e.contract_type) : '', cend: toDate(e.contract_end), lpy: e.leave_per_year == null ? null : Number(e.leave_per_year),
       status: e.status === 'terminated' ? X.removed : X.active, _status: e.status === 'terminated' ? 'grey' : 'green'
     }));
     // leave & trips
     const toneOf = (s) => (s === 'approved' ? 'green' : s === 'rejected' ? 'red' : s === 'cancelled' ? 'grey' : /^pending/.test(s || '') ? 'amber' : '');
-    const viaOf = (v) => (v === 'upload' ? X.v_upload : v === 'form' || v === 'online' ? X.v_form : v === 'hr' ? X.v_hr : v || '');
-    const lvRows = (d.leave_requests || []).slice().sort((a, b) => String(b.start_date || '').localeCompare(String(a.start_date || ''))).map((l) => ({
-      ref: l.tracking_code || '', employee: ename(l.employee_id), type: kindLabel(l.kind), scope: l.kind === 'business_trip' ? (l.trip_scope === 'international' || l.trip_scope === 'overseas' ? X.overseas : l.trip_scope ? X.domestic : '') : '',
-      from: toDate(l.start_date), to: toDate(l.end_date), days: l.days == null ? null : Number(l.days), status: stageLabel(l.status), _status: toneOf(l.status), dest: l.destination || '', purpose: l.purpose || '',
-      bb: l.balance_before == null ? null : Number(l.balance_before), ba: l.balance_after == null ? null : Number(l.balance_after), adv: l.advance_amount == null ? null : Number(l.advance_amount),
-      via: viaOf(l.submitted_via), reason: l.rejection_reason || '', notes: l.notes || '', created: toDate(l.created_at)
-    }));
+    const viaOf = (v) => { if (v === 'upload') return X.v_upload; if (v === 'form') return X.v_form; const k = 'via_' + (v || 'app'); return t(k) !== k ? t(k) : v || ''; };
+    const ded = (k) => (HR.kindDeducts ? HR.kindDeducts(k) : k === 'annual');
+    const safeBal = (id, on, ex) => { try { return HR.balanceInfo(id, on, ex); } catch (e) { return null; } };
+    const lvRows = (d.leave_requests || []).slice().sort((a, b) => String(b.start_date || '').localeCompare(String(a.start_date || ''))).map((l) => {
+      const fd = l.form_data || {}, tr = fd.trip || {};
+      const legs = Array.isArray(tr.legs) ? tr.legs : [];
+      const dests = [...new Set(legs.slice(0, legs.length > 1 ? -1 : undefined).map((g) => g && g.ap).filter(Boolean))].join(' / ');
+      let mon = null;
+      if (l.kind === 'business_trip' && window.tripMoney && (tr.adv || tr.set)) { try { mon = window.tripMoney(tr.adv, tr.set, l.trip_scope, Number(l.days) || 0); } catch (e) { mon = null; } }
+      let bb = null, ba = null;
+      if (ded(l.kind)) {
+        if (l.balance_before != null) { bb = Number(l.balance_before); ba = l.balance_after != null ? Number(l.balance_after) : bb - (Number(l.days) || 0); }
+        else { const b = safeBal(l.employee_id, l.start_date, l.id); if (b) { bb = b.available; ba = bb - (Number(l.days) || 0); } }
+      }
+      return {
+        ref: l.tracking_code || '', employee: ename(l.employee_id), type: kindLabel(l.kind), scope: l.kind === 'business_trip' ? (l.trip_scope === 'international' || l.trip_scope === 'overseas' ? X.overseas : X.domestic) : '',
+        from: toDate(l.start_date), to: toDate(l.end_date), days: l.days == null ? null : Number(l.days), status: stageLabel(l.status), _status: toneOf(l.status),
+        dest: l.destination || dests || '', purpose: l.purpose || tr.purpose || '',
+        bb: ded(l.kind) ? bb : X.not_ded, ba: ded(l.kind) ? ba : '', adv: l.advance_amount != null && Number(l.advance_amount) ? Number(l.advance_amount) : mon && mon.advTotal ? mon.advTotal : null, settle: mon && mon.settle ? mon.settle : null,
+        via: viaOf(l.submitted_via), reason: l.rejection_reason || '', notes: l.notes || fd.notes || fd.reason || '', created: toDate(l.created_at),
+        trail: (Array.isArray(l.history) ? l.history : []).map((h) => { const dt = h.at ? new Date(h.at) : null; return `${dt && !isNaN(dt) ? dt.toLocaleDateString(loc(), { day: 'numeric', month: 'short' }) + ' ' + p2(dt.getHours()) + ':' + p2(dt.getMinutes()) : ''} ${h.by || ''}: ${h.to ? stageLabel(h.to) : ''}${h.note ? ' (' + h.note + ')' : ''}`.trim(); }).join('\n'),
+        perdiem: l.per_diem != null && Number(l.per_diem) ? Number(l.per_diem) : null, hotel: l.hotel_needed == null ? (tr.hotels && tr.hotels.length ? yn(true) : '') : yn(l.hotel_needed), ticket: l.ticket_needed == null ? '' : yn(l.ticket_needed),
+        byhr: l.entered_by_hr ? yn(true) : '', att: l.attachment_path ? String(l.attachment_path).split('/').pop() : '', remind: toDate(l.last_reminded_at), upd: toDate(l.updated_at),
+        legs: legs.map((g) => [g.mode, g.fno, g.dp && g.ap ? g.dp + ' > ' + g.ap : g.ap || g.dp, g.dd, g.dt].filter(Boolean).join(' ')).join('\n'),
+        hotels: (Array.isArray(tr.hotels) ? tr.hotels : []).map(human).join('\n'), acct: [tr.account, tr.sec].filter(Boolean).join(' . '), _mon: mon, _tr: tr, _l: l
+      };
+    });
+    // balances per employee
+    const balRows = emps.filter((e) => e.status !== 'terminated').slice().sort((a, b) => String(a.full_name_en || '').localeCompare(String(b.full_name_en || ''))).map((e) => {
+      const b = safeBal(e.id) || {};
+      const av = b.available == null ? null : Math.round(b.available * 100) / 100;
+      return { employee: lg === 'ar' ? e.full_name_ar || e.full_name_en : e.full_name_en, empno: e.emp_no || '', hire2: toDate(e.hire_date), lpy: e.leave_per_year == null ? null : Number(e.leave_per_year),
+        opening: b.open == null ? null : b.open, credited: b.credit == null ? null : b.credit, taken: b.used == null ? null : b.used, pend: b.pending || null, lost: b.lost || null,
+        carry: b.carryLeft || null, carry_dl: b.carryDeadline ? toDate(b.carryDeadline) : null, avail: av, _avail: av == null ? '' : av < 0 ? 'red' : av <= 5 ? 'amber' : 'green' };
+    });
+    const totAvail = balRows.reduce((a, r) => a + (r.avail || 0), 0);
     // overtime
     const ot = (d.ot_entries || []).slice().sort((a, b) => String(b.work_date).localeCompare(String(a.work_date)) || String(a.driver).localeCompare(String(b.driver)) || String(a.start_time).localeCompare(String(b.start_time)));
     const otRows = ot.map((o) => { const dt = toDate(o.work_date); const m = mins(hm(o.start_time), hm(o.end_time)); const am = parseInt(String(o.start_time || '0'), 10) < 12; return {
+      att: o.attachment_path ? String(o.attachment_path).split('/').pop() : '', upd: toDate(o.updated_at),
       date: dt, day: dayName(dt), staff: o.driver || '', start: hm(o.start_time), end: hm(o.end_time), dur: m / 1440, shift: am ? X.morning : X.evening, _shift: am ? 'yellow' : 'blue',
       route: o.route || '', pax: Array.isArray(o.passengers) ? o.passengers.join(', ') : o.passengers || '', comment: o.comment || '', source: o.source === 'hr' ? X.s_hr : X.s_staff
     }; });
@@ -395,7 +443,7 @@
       ws.mergeCells('B2:F2'); const a = ws.getCell('B2'); a.value = X.title; a.font = { name: font, size: 22, bold: true, color: { argb: RED } }; ws.getRow(2).height = 36;
       ws.mergeCells('B3:F3'); const b = ws.getCell('B3'); b.value = X.branch; b.font = { name: font, size: 12, color: { argb: MUTED } };
       ws.mergeCells('B4:F4'); const c = ws.getCell('B4'); c.value = `${X.gen}: ${genAt.toLocaleString(loc(), { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}   .   ${X.by}: ${AUTHOR}`; c.font = { name: font, size: 10, color: { argb: MUTED } };
-      const kpis = [[X.k_head, s.headcount, '0'], [X.k_pend, s.pending.length, '0'], [X.k_leave, s.leaveDays, '0.##'], [X.k_trips, s.trips, '0'], [X.k_ot, otY.length, '0'], [X.k_oth, otYm / 1440, '[h]:mm']];
+      const kpis = [[X.k_head, s.headcount, '0'], [X.k_pend, s.pending.length, '0'], [X.k_leave, s.leaveDays, '0.##'], [X.k_trips, s.trips, '0'], [X.k_ot, otY.length, '0'], [X.k_oth, otYm / 1440, '[h]:mm'], [X.k_avail, totAvail, '0.##']];
       kpis.forEach((k, i) => {
         const r = 6 + Math.floor(i / 2) * 3, col = i % 2 === 0 ? 2 : 5;
         ws.mergeCells(r, col, r, col + 1); ws.mergeCells(r + 1, col, r + 1, col + 1);
@@ -406,7 +454,7 @@
         l.border = { top: { style: 'medium', color: { argb: RED } } };
         ws.getRow(r).height = 22; ws.getRow(r + 1).height = 36;
       });
-      const r0 = 16;
+      const r0 = 19;
       ws.getCell(r0, 2).value = X.contents; ws.getCell(r0, 2).font = { name: font, size: 14, bold: true, color: { argb: INK } };
       ws.getCell(r0 + 1, 2).value = X.sheet; ws.getCell(r0 + 1, 3).value = X.rows;
       [2, 3].forEach((cc) => { const x = ws.getCell(r0 + 1, cc); x.font = { name: font, bold: true, color: { argb: 'FFFFFFFF' } }; x.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: RED } }; x.alignment = { horizontal: 'center' }; });
@@ -415,9 +463,18 @@
       wb.__sum = ws;
     }
 
-    sheet(X.emp, [{ k: 'empno', h: X.empno, w: 11, al: 'center' }, { k: 'name', h: X.name, w: 28, bold: true }, { k: 'name_ar', h: X.name_ar, w: 24 }, { k: 'job', h: X.job, w: 24 }, { k: 'dept', h: X.dept, w: 18 }, { k: 'nat', h: X.nat, w: 14 }, { k: 'email', h: X.email, w: 30 }, { k: 'phone', h: X.phone, w: 16 }, { k: 'hire', h: X.hire, w: 14, fmt: D, al: 'center' }, { k: 'ctype', h: X.ctype, w: 14 }, { k: 'cend', h: X.cend, w: 14, fmt: D, al: 'center' }, { k: 'lpy', h: X.lpy, w: 12, al: 'center' }, { k: 'status', h: X.status, w: 16, tone: 1 }], empRows);
-    sheet(X.lv, [{ k: 'ref', h: X.ref, w: 12, al: 'center' }, { k: 'employee', h: X.employee, w: 26, bold: true }, { k: 'type', h: X.type, w: 20 }, { k: 'scope', h: X.scope, w: 14, al: 'center' }, { k: 'from', h: X.from, w: 14, fmt: D, al: 'center' }, { k: 'to', h: X.to, w: 14, fmt: D, al: 'center' }, { k: 'days', h: X.days, w: 8, al: 'center', fmt: '0.##' }, { k: 'status', h: X.status, w: 16, tone: 1 }, { k: 'dest', h: X.dest, w: 18 }, { k: 'purpose', h: X.purpose, w: 26, wrap: true }, { k: 'bb', h: X.bb, w: 12, al: 'center', fmt: '0.##' }, { k: 'ba', h: X.ba, w: 12, al: 'center', fmt: '0.##' }, { k: 'adv', h: X.adv, w: 13, fmt: '#,##0.00', al: 'center' }, { k: 'via', h: X.via, w: 16 }, { k: 'reason', h: X.reason, w: 24, wrap: true }, { k: 'notes', h: X.notes, w: 24, wrap: true }, { k: 'created', h: X.created, w: 18, fmt: DT, al: 'center' }], lvRows);
-    sheet(X.ot, [{ k: 'date', h: X.date, w: 14, fmt: D, al: 'center' }, { k: 'day', h: X.day, w: 12 }, { k: 'staff', h: X.staff, w: 16, bold: true }, { k: 'start', h: X.start, w: 9, al: 'center' }, { k: 'end', h: X.end, w: 9, al: 'center' }, { k: 'dur', h: X.dur, w: 10, fmt: '[h]:mm', al: 'center' }, { k: 'shift', h: X.shift, w: 11, tone: 1 }, { k: 'route', h: X.route, w: 16 }, { k: 'pax', h: X.pax, w: 24, wrap: true }, { k: 'comment', h: X.comment, w: 26, wrap: true }, { k: 'source', h: X.source, w: 14 }], otRows, { tab: 'FF1E4E8C', total: { date: X.total_row, dur: totalMin / 1440 } });
+    sheet(X.emp, [{ k: 'empno', h: X.empno, w: 11, al: 'center' }, { k: 'name', h: X.name, w: 28, bold: true }, { k: 'name_ar', h: X.name_ar, w: 24 }, { k: 'job', h: X.job, w: 24 }, { k: 'dept', h: X.dept, w: 18 }, { k: 'nat', h: X.nat, w: 14 }, { k: 'email', h: X.email, w: 30 }, { k: 'phone', h: X.phone, w: 16 }, { k: 'hire', h: X.hire, w: 14, fmt: D, al: 'center' }, { k: 'ctype', h: X.ctype, w: 14 }, { k: 'cend', h: X.cend, w: 14, fmt: D, al: 'center' }, { k: 'lpy', h: X.lpy, w: 12, al: 'center' }, { k: 'mgr', h: X.mgr, w: 24 }, { k: 'dev', h: X.dev, w: 12, al: 'center' }, { k: 'odate', h: X.odate, w: 14, fmt: D, al: 'center' }, { k: 'notes', h: X.notes, w: 26, wrap: true }, { k: 'upd', h: X.upd, w: 18, fmt: DT, al: 'center' }, { k: 'status', h: X.status, w: 16, tone: 1, keep: 1 }], empRows);
+    sheet(X.bal, [{ k: 'employee', h: X.employee, w: 28, bold: true }, { k: 'empno', h: X.empno, w: 11, al: 'center' }, { k: 'hire2', h: X.hire2, w: 14, fmt: D, al: 'center' }, { k: 'lpy', h: X.lpy, w: 12, al: 'center' }, { k: 'opening', h: X.opening, w: 13, al: 'center', fmt: '0.##' }, { k: 'credited', h: X.credited, w: 12, al: 'center', fmt: '0.##' }, { k: 'taken', h: X.taken, w: 12, al: 'center', fmt: '0.##' }, { k: 'pend', h: X.pend, w: 12, al: 'center', fmt: '0.##' }, { k: 'lost', h: X.lost, w: 12, al: 'center', fmt: '0.##' }, { k: 'carry', h: X.carry, w: 13, al: 'center', fmt: '0.##' }, { k: 'carry_dl', h: X.carry_dl, w: 15, fmt: D, al: 'center' }, { k: 'avail', h: X.avail, w: 15, fmt: '0.##', tone: 1 }], balRows, { tab: 'FF166534', total: { employee: X.total_row, avail: totAvail } });
+    sheet(X.lv, [{ k: 'ref', h: X.ref, w: 12, al: 'center' }, { k: 'employee', h: X.employee, w: 26, bold: true }, { k: 'type', h: X.type, w: 20 }, { k: 'scope', h: X.scope, w: 14, al: 'center' }, { k: 'from', h: X.from, w: 14, fmt: D, al: 'center' }, { k: 'to', h: X.to, w: 14, fmt: D, al: 'center' }, { k: 'days', h: X.days, w: 8, al: 'center', fmt: '0.##' }, { k: 'status', h: X.status, w: 16, tone: 1 }, { k: 'dest', h: X.dest, w: 18 }, { k: 'purpose', h: X.purpose, w: 26, wrap: true }, { k: 'bb', h: X.bb, w: 12, al: 'center', fmt: '0.##' }, { k: 'ba', h: X.ba, w: 12, al: 'center', fmt: '0.##' }, { k: 'adv', h: X.adv, w: 13, fmt: '#,##0.00', al: 'center' }, { k: 'settle', h: X.settle, w: 14, fmt: '#,##0.00', al: 'center' }, { k: 'via', h: X.via, w: 16 }, { k: 'reason', h: X.reason, w: 24, wrap: true }, { k: 'notes', h: X.notes, w: 24, wrap: true }, { k: 'trail', h: X.trail, w: 46, wrap: true }, { k: 'legs', h: X.legs, w: 40, wrap: true }, { k: 'hotels', h: X.hotels, w: 30, wrap: true }, { k: 'acct', h: X.acct, w: 16 }, { k: 'perdiem', h: X.perdiem, w: 13, fmt: '#,##0.00', al: 'center' }, { k: 'hotel', h: X.hotel, w: 11, al: 'center' }, { k: 'ticket', h: X.ticket, w: 11, al: 'center' }, { k: 'byhr', h: X.byhr, w: 12, al: 'center' }, { k: 'att', h: X.att, w: 26 }, { k: 'remind', h: X.remind, w: 18, fmt: DT, al: 'center' }, { k: 'created', h: X.created, w: 18, fmt: DT, al: 'center' }, { k: 'upd', h: X.upd, w: 18, fmt: DT, al: 'center' }], lvRows);
+    const n0 = (v) => { const x = parseFloat(v); return isFinite(x) && x ? x : null; };
+    const tmRows = lvRows.filter((r) => r._l.kind === 'business_trip').map((r) => { const a = (r._tr && r._tr.adv) || {}, m = r._mon; return {
+      ref: r.ref, employee: r.employee, from: r.from, to: r.to, status: r.status, _status: r._status,
+      a_air: n0(a.air), a_otr: n0(a.otr), a_hotel: n0(a.hotel), a_daily: n0(a.daily), a_other: n0(a.other), a_tot: m && m.advTotal ? m.advTotal : r.adv,
+      s_days: m && r._tr.set ? m.days : null, s_air: m ? n0(m.e.air) : null, s_tb: m ? n0(m.e.tb) : null, s_pet: m ? n0(m.e.petrol) : null, s_tel: m ? n0(m.e.tel) : null, s_post: m ? n0(m.e.post) : null, s_hotel: m ? n0(m.e.hotel) : null, s_allow: m ? n0(m.allow) : null, s_other: m ? n0(m.e.other) : null,
+      s_tot: m && m.total ? m.total : null, s_pay: m && r._tr.set ? m.toPay : null }; });
+    const MF = '#,##0.00';
+    sheet(X.tm, [{ k: 'ref', h: X.ref, w: 12, al: 'center' }, { k: 'employee', h: X.employee, w: 24, bold: true }, { k: 'from', h: X.from, w: 13, fmt: D, al: 'center' }, { k: 'to', h: X.to, w: 13, fmt: D, al: 'center' }, { k: 'status', h: X.status, w: 15, tone: 1 }].concat(['a_air', 'a_otr', 'a_hotel', 'a_daily', 'a_other', 'a_tot', 's_days', 's_air', 's_tb', 's_pet', 's_tel', 's_post', 's_hotel', 's_allow', 's_other', 's_tot', 's_pay'].map((k) => ({ k, h: X[k], w: 13, fmt: k === 's_days' ? '0' : MF, al: 'center', bold: k === 'a_tot' || k === 's_tot' || k === 's_pay' }))), tmRows, { tab: 'FF166534' });
+    sheet(X.ot, [{ k: 'date', h: X.date, w: 14, fmt: D, al: 'center' }, { k: 'day', h: X.day, w: 12 }, { k: 'staff', h: X.staff, w: 16, bold: true }, { k: 'start', h: X.start, w: 9, al: 'center' }, { k: 'end', h: X.end, w: 9, al: 'center' }, { k: 'dur', h: X.dur, w: 10, fmt: '[h]:mm', al: 'center' }, { k: 'shift', h: X.shift, w: 11, tone: 1 }, { k: 'route', h: X.route, w: 16 }, { k: 'pax', h: X.pax, w: 24, wrap: true }, { k: 'comment', h: X.comment, w: 26, wrap: true }, { k: 'source', h: X.source, w: 14 }, { k: 'att', h: X.att, w: 24 }], otRows, { tab: 'FF1E4E8C', total: { date: X.total_row, dur: totalMin / 1440 } });
     sheet(X.ots, [{ k: 'staff', h: X.staff, w: 20, bold: true }, { k: 'trips', h: X.trips, w: 10, al: 'center' }, { k: 'total', h: X.total, w: 14, fmt: '[h]:mm', al: 'center' }, { k: 'first', h: X.first, w: 14, fmt: D, al: 'center' }, { k: 'last', h: X.last, w: 14, fmt: D, al: 'center' }], otsRows, { tab: 'FF1E4E8C', total: { staff: X.total_row, trips: ot.length, total: totalMin / 1440 } });
     const lname = (r) => (lg === 'ar' ? r.name_ar || r.name_en : lg === 'ja' ? r.name_ja || r.name_en : r.name_en);
     sheet(X.lt, [{ k: 'code', h: X.code, w: 18 }, { k: 'name', h: X.name, w: 24, bold: true }, { k: 'name_en', h: X.name_en, w: 24 }, { k: 'name_ar', h: X.name_ar, w: 22 }, { k: 'name_ja', h: X.name_ja, w: 18 }, { k: 'deducts', h: X.deducts, w: 14, al: 'center' }, { k: 'shown', h: X.shown, w: 14, al: 'center' }],
@@ -427,6 +484,24 @@
       (d.profiles || []).map((p) => ({ name: p.full_name || '', email: p.email || '', role: t('role_' + p.role) !== 'role_' + p.role ? t('role_' + p.role) : p.role || '', backup: yn(p.is_backup) })), { tab: 'FF6B7280' });
     sheet(X.log, [{ k: 'time', h: X.time, w: 20, fmt: DT, al: 'center' }, { k: 'user', h: X.user, w: 30 }, { k: 'action', h: X.action, w: 14 }, { k: 'table', h: X.table, w: 20 }, { k: 'record', h: X.record, w: 38 }],
       (d.audit_log || []).slice().sort((a, b) => String(b.at).localeCompare(String(a.at))).map((r) => ({ time: toDate(r.at), user: r.actor_email || '', action: r.action || '', table: r.table_name || '', record: r.record_id || '' })), { tab: 'FF6B7280' });
+
+    // settings, readable
+    sheet(X.bsettings, [{ k: 'setting', h: X.setting, w: 32, bold: true }, { k: 'value', h: X.value, w: 90, wrap: true }, { k: 'upd', h: X.upd, w: 18, fmt: DT, al: 'center' }],
+      (d.settings || []).map((r) => ({ setting: head(r.key || ''), value: human(r.value), upd: toDate(r.updated_at) })), { tab: 'FF6B7280' });
+    // every other table in the system, so nothing is left out
+    const DONE = new Set(['employees', 'leave_requests', 'ot_entries', 'leave_types', 'holidays', 'profiles', 'audit_log', 'settings']);
+    const colName = (c) => { const x = COLS[c]; return x && lg === 'ar' ? x[0] : x && lg === 'ja' ? x[1] : head(c); };
+    const reqRef = (id) => { const l = (d.leave_requests || []).find((x) => x.id === id); return l ? (l.tracking_code || '') + ' ' + ename(l.employee_id) : ''; };
+    const isTs = (k) => /_at$|^at$|_until$|last_login/.test(k), isD = (k) => /date|_on$|^day$/.test(k);
+    for (const [tb, name] of TABLES) {
+      if (DONE.has(tb)) continue;
+      const rows = d[tb] || [];
+      if (!rows.length) continue;
+      const keys = Object.keys(rows[0]).filter((k) => !SECRET.has(k) && k !== 'id' && k !== 'body_html' && k !== 'recipient');
+      const cols = keys.map((k) => ({ k, h: k === 'request_id' ? X.ref : k === 'employee_id' ? X.employee : colName(k), w: /note|reason|subject|data|value|statement|error/.test(k) ? 40 : 18, wrap: /note|reason|subject|data|value|statement|error/.test(k), fmt: isTs(k) ? DT : isD(k) ? D : undefined, al: isTs(k) || isD(k) ? 'center' : undefined }));
+      const out = rows.map((r) => { const o = {}; keys.forEach((k) => { const v = r[k]; o[k] = k === 'employee_id' ? ename(v) : k === 'request_id' ? reqRef(v) : isTs(k) || isD(k) ? toDate(v) || (v == null ? '' : String(v)) : human(v); }); return o; });
+      sheet(lg === 'ar' && SHEET_AR[name] ? SHEET_AR[name] : name, cols, out, { tab: 'FF9CA3AF' });
+    }
 
     // contents table on the summary
     const ws = wb.__sum;
@@ -440,8 +515,50 @@
     });
     ws.mergeCells(rr + 1, 2, rr + 1, 6); const nt = ws.getCell(rr + 1, 2); nt.value = ws.__note; nt.font = { name: font, size: 10, italic: true, color: { argb: MUTED } };
     delete wb.__sum;
+    if (!keepLeaves || !keepLeaves.length) S0.data.leaves = keepLeaves;
     const buf = await wb.xlsx.writeBuffer();
     download(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `HR-OS-Backup-${stamp()}-${lg.toUpperCase()}.xlsx`);
+  }
+
+  // every uploaded file (signed forms, attachments, HR documents) in one zip
+  async function listAll(bucket, prefix, out) {
+    const sb = HR.sb();
+    for (let off = 0; ; off += 1000) {
+      const { data, error } = await sb.storage.from(bucket).list(prefix, { limit: 1000, offset: off, sortBy: { column: 'name', order: 'asc' } });
+      if (error || !data) break;
+      for (const it of data) {
+        const path = prefix ? prefix + '/' + it.name : it.name;
+        if (it.id == null && !it.metadata) await listAll(bucket, path, out);
+        else if (it.name !== '.emptyFolderPlaceholder') out.push({ path, size: (it.metadata && it.metadata.size) || 0, at: it.created_at || it.updated_at || '' });
+      }
+      if (data.length < 1000) break;
+    }
+    return out;
+  }
+  async function exportFiles(d, btn) {
+    await loadLib('zip', ZIP_URL);
+    const zip = new window.JSZip();
+    const sb = HR.sb();
+    const lines = [['Folder', 'File', 'Size (KB)', 'Uploaded', 'Linked to']];
+    const link = {};
+    (d.leave_requests || []).forEach((l) => { if (l.attachment_path) link[l.attachment_path] = `${l.tracking_code || ''} ${empName(d.employees || [], l.employee_id)} (${kindLabel(l.kind)})`.trim(); });
+    (d.ot_entries || []).forEach((o) => { if (o.attachment_path) link[o.attachment_path] = `Overtime ${o.driver || ''} ${o.work_date || ''}`.trim(); });
+    let n = 0, fail = 0;
+    for (const bucket of ['leave-forms', 'hr-docs']) {
+      const files = await listAll(bucket, '', []);
+      for (const f of files) {
+        n++;
+        if (btn) btn.textContent = `${t('bk_working')} ${n}`;
+        const { data, error } = await sb.storage.from(bucket).download(f.path);
+        if (error || !data) { fail++; continue; }
+        zip.file(`${bucket}/${f.path}`, data);
+        lines.push([bucket, f.path, Math.round((f.size || data.size || 0) / 102.4) / 10, f.at ? String(f.at).slice(0, 16).replace('T', ' ') : '', link[f.path] || '']);
+      }
+    }
+    zip.file('FILES-INDEX.csv', '\uFEFF' + lines.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n'));
+    zip.file('README.txt', `HR OS | Marubeni Riyadh Branch\r\nUploaded files backup: ${today()}\r\nFiles: ${n - fail}${fail ? ' (could not download: ' + fail + ')' : ''}\r\nFILES-INDEX.csv lists every file and the request it belongs to.\r\n`);
+    const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+    download(blob, `HR-OS-Backup-Files-${stamp()}.zip`);
   }
 
   async function exportCSV(d) {
@@ -583,6 +700,7 @@
       HR.S.lang = lg;
       if (kind === 'xlsx') await exportExcelStyled(d, lg);
       if (kind === 'csv') await exportCSV(d);
+      if (kind === 'files') await exportFiles(d, btn);
       if (kind === 'pdf') exportPDF(d);
       if (kind === 'pptx') await exportPPTX(d);
       HR.S.lang = keepLang;
@@ -629,16 +747,17 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px">
         ${card('shield', ['#FDECEF', '#C8102E'], t('bk_full'), t('bk_full_d'), `<button class="btn primary" data-bk="xlsx">${HR.ic('download')}${esc(t('bk_excel'))}</button>`)}
         ${card('download', ['#EEF2FF', '#4F46E5'], t('bk_csv'), t('bk_csv_d'), `<button class="btn" data-bk="csv">${HR.ic('download')}${esc(t('bk_csv'))}</button>`)}
+        ${card('folder', ['#ECFDF5', '#047857'], t('bk_files'), t('bk_files_d'), `<button class="btn" data-bk="files">${HR.ic('download')}${esc(t('bk_files'))}</button>`)}
         ${card('chart', ['#F3EEFF', '#7A5AF8'], t('bk_reports'), t('bk_reports_d'), `<button class="btn" data-bk="pdf">${HR.ic('printer')}${esc(t('bk_pdf'))}</button><button class="btn" data-bk="pptx">${HR.ic('file')}${esc(t('bk_pptx'))}</button>`)}
         </div>
         <div class="card" style="margin-top:16px"><div class="card-h"><h3>${esc(t('bk_log'))}</h3></div><div class="card-b" style="padding:0"><table class="t"><thead><tr><th>${esc(t('bk_type'))}</th><th>${esc(t('bk_when'))}</th><th>${esc(t('bk_who'))}</th></tr></thead><tbody>
-        ${[['xlsx', t('bk_excel')], ['csv', t('bk_csv')], ['pdf', t('bk_pdf')], ['pptx', t('bk_pptx')]].map(([k, l]) => { const r = ((HR.S && HR.S.cfg && HR.S.cfg.last_backup_log) || {})[k] || (k === 'xlsx' && HR.S && HR.S.cfg && HR.S.cfg.last_backup_at ? { at: HR.S.cfg.last_backup_at } : null); return `<tr><td data-label="${esc(t('bk_type'))}"><b>${esc(l)}</b></td><td data-label="${esc(t('bk_when'))}">${esc(r ? fmtAt(r.at) : t('bk_never'))}</td><td data-label="${esc(t('bk_who'))}">${esc((r && r.by) || '-')}</td></tr>`; }).join('')}
+        ${[['xlsx', t('bk_excel')], ['csv', t('bk_csv')], ['files', t('bk_files')], ['pdf', t('bk_pdf')], ['pptx', t('bk_pptx')]].map(([k, l]) => { const r = ((HR.S && HR.S.cfg && HR.S.cfg.last_backup_log) || {})[k] || (k === 'xlsx' && HR.S && HR.S.cfg && HR.S.cfg.last_backup_at ? { at: HR.S.cfg.last_backup_at } : null); return `<tr><td data-label="${esc(t('bk_type'))}"><b>${esc(l)}</b></td><td data-label="${esc(t('bk_when'))}">${esc(r ? fmtAt(r.at) : t('bk_never'))}</td><td data-label="${esc(t('bk_who'))}">${esc((r && r.by) || '-')}</td></tr>`; }).join('')}
         </tbody></table></div></div>`;
       body.querySelector('[data-pick]').onclick = () => HR.backup.pick();
       body.querySelectorAll('[data-bk]').forEach((b) => (b.onclick = () => HR.backup.pick(b.dataset.bk)));
     },
     pick(only) {
-      const opts = [['xlsx', t('bk_excel'), !only || only === 'xlsx'], ['csv', t('bk_csv'), only === 'csv'], ['pdf', t('bk_pdf'), only === 'pdf'], ['pptx', t('bk_pptx'), only === 'pptx']];
+      const opts = [['xlsx', t('bk_excel'), !only || only === 'xlsx'], ['csv', t('bk_csv'), only === 'csv'], ['files', t('bk_files'), only === 'files'], ['pdf', t('bk_pdf'), only === 'pdf'], ['pptx', t('bk_pptx'), only === 'pptx']];
       const langs = [['en', 'English'], ['ar', 'عربي'], ['ja', '日本語']];
       const m = HR.modal({
         title: esc(t('bk_pick_t')),
