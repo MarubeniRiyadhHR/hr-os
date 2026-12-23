@@ -193,7 +193,7 @@
   // ---------------------------------------------------------------- view
   HR.views.overtime = async (v) => {
     let mode = 'cycle', cyc = HR.otCycle(), wkDay = HR.today(), cFrom = cyc.start, cTo = cyc.end;
-    let tab = 'summary', rows = [], drvF = '', dup = new Set();
+    let tab = (S.sameTab && S.otTab) || 'summary', rows = [], drvF = '', dup = new Set();
     const period = () => {
       if (mode === 'cycle') return [cyc.start, cyc.end];
       if (mode === 'week') { const d = HR.parse(wkDay); const s0 = HR.addDays(wkDay, -d.getDay()); return [s0, HR.addDays(s0, 6)]; }
@@ -309,7 +309,14 @@
     };
 
     let ed = null;
+    // changes in the settings stay until they are saved, also names typed but not added yet
+    const OK = 'set:overtime';
+    const RAW = '#nDr,#nPa,#nRe,#nRa,[data-hs],[data-he]';
+    const rawKey = (x) => x.id || Object.keys(x.dataset)[0] + ':' + (x.dataset.hs || x.dataset.he);
     const drawSettings = () => {
+      const old = HR.keep.get(OK);
+      const first = !ed && old;
+      if (first) ed = old.v[0];
       ed = ed || JSON.parse(JSON.stringify(cfg()));
       const chips = (arr, key, lab) => arr.map((x, i) => `<span class="tag" style="display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;font-size:13px">${esc(lab(x))}<button class="btn sm ghost" style="min-height:22px;padding:0 4px" data-rk="${key}" data-ri="${i}">${ic('x')}</button></span>`).join(' ');
       const box = (title, inner) => `<div class="card"><div class="card-h"><h3>${title}</h3></div><div class="card-b">${inner}</div></div>`;
@@ -336,18 +343,29 @@
         ed.staff = ed.staff || {};
         $$('[data-role]', body).forEach((x) => { const d = x.dataset.role, hs = $(`[data-hs="${d}"]`, body).value, he = $(`[data-he="${d}"]`, body).value; const o = { role: x.value }; if (hs && he) { o.regStart = hs; o.regEnd = he; } if (o.role === 'driver' && !o.regStart) delete ed.staff[d]; else ed.staff[d] = o; });
         ed.regStart = $('#sRs').value || DEF.regStart; ed.regEnd = $('#sRe').value || DEF.regEnd; ed.editDays = $('#sEd').value === '' ? DEF.editDays : Math.max(0, +$('#sEd').value); ed.cycleStart = Math.min(28, Math.max(1, +$('#sCy').value || DEF.cycleStart)); ed.rateLow = +$('#sLo').value || DEF.rateLow; ed.rateHigh = +$('#sHi').value || DEF.rateHigh; ed.nightStart = $('#sNs').value || DEF.nightStart; ed.nightEnd = $('#sNe').value || DEF.nightEnd; };
-      $$('[data-rk]', body).forEach((b) => (b.onclick = () => { keep(); ed[b.dataset.rk].splice(+b.dataset.ri, 1); drawSettings(); }));
+      if (old) $$(RAW, body).forEach((x) => { const k = rawKey(x); if (k in old.v[1]) x.value = old.v[1][k]; });
+      const store = () => {
+        keep();
+        const raw = {};
+        $$(RAW, body).forEach((x) => { const d = x.dataset.hs || x.dataset.he; if (x.value && !(d && ((ed.staff || {})[d] || {}).regStart)) raw[rawKey(x)] = x.value; });
+        HR.keep.put(OK, `${t('nav_overtime')} . ${t('ot_settings')}`, [ed, raw]);
+      };
+      body.oninput = body.onchange = () => { if (tab === 'settings' && $('#sSave')) store(); };
+      if (first) HR.keep.bar(body, () => { HR.keep.drop(OK); ed = null; drawSettings(); });
+      $$('[data-rk]', body).forEach((b) => (b.onclick = () => { if (!HR.keep.sure(b)) return; keep(); ed[b.dataset.rk].splice(+b.dataset.ri, 1); store(); drawSettings(); }));
       $$('[data-add]', body).forEach((b) => (b.onclick = () => {
         keep();
         const k = b.dataset.add;
         if (k === 'routes') { const en = $('#nRe').value.trim(), ar = $('#nRa').value.trim(); if (!en && !ar) return; ed.routes.push({ en: en || ar, ar }); }
         else { const v2 = $(k === 'drivers' ? '#nDr' : '#nPa').value.trim(); if (!v2) return; ed[k].push(k === 'drivers' ? v2.toUpperCase() : v2); }
+        (k === 'routes' ? ['#nRe', '#nRa'] : [k === 'drivers' ? '#nDr' : '#nPa']).forEach((x) => ($(x).value = ''));
+        store();
         drawSettings();
       }));
       drawAccess();
       $('#sSave').onclick = async () => {
         keep();
-        try { await q(HR.sb().from('settings').upsert({ key: 'overtime', value: ed })); S.cfg.overtime = JSON.parse(JSON.stringify(ed)); cyc = HR.otCycle(); HR.toast(t('saved'), 'ok'); } catch (e) { HR.fail(e); }
+        try { await q(HR.sb().from('settings').upsert({ key: 'overtime', value: ed })); HR.keep.drop(OK); const kb = $('[data-kept]', body); if (kb) kb.remove(); S.cfg.overtime = JSON.parse(JSON.stringify(ed)); cyc = HR.otCycle(); HR.toast(t('saved'), 'ok'); } catch (e) { HR.fail(e); }
       };
     };
 
@@ -434,11 +452,12 @@
       btn.disabled = false;
     };
 
-    $$('#otabs button').forEach((b) => (b.onclick = () => { tab = b.dataset.t; $$('#otabs button').forEach((x) => x.classList.toggle('on', x === b)); if (tab !== 'settings') ed = null; draw(); }));
+    $$('#otabs button').forEach((b) => (b.onclick = () => { tab = S.otTab = b.dataset.t; $$('#otabs button').forEach((x) => x.classList.toggle('on', x === b)); if (tab !== 'settings') ed = null; draw(); }));
     $('#oadd').onclick = () => {
       const names = [...new Set([...cfg().drivers, ...(S.emps || []).filter((e) => e.status !== 'terminated').map((e) => e.full_name_en).filter(Boolean)])].sort((x, y) => x.localeCompare(y));
       const m = HR.modal({
         title: t('ot_add_ot'),
+        key: 'ot:new',
         body: `<div class="alert info">${ic('info')}<div>${t('ot_add_hint')}</div></div><form class="form" id="oaf">
           <div class="field full"><label>${t('ot_driver')} *</label><select class="select input" name="who" required><option value="">${t('ot_pick')}</option>${names.map((n) => `<option>${esc(n)}</option>`).join('')}</select></div>
           <div class="field"><label>${t('ot_date')} *</label><input class="input" type="date" name="d" value="${HR.today()}" required></div>

@@ -139,7 +139,7 @@
     HR.toast((e && (e.message || e.error_description)) || t('err_generic'), 'err');
   };
 
-  HR.modal = ({ title, body, foot, size, onClose, locked }) => {
+  HR.modal = ({ title, body, foot, size, onClose, locked, key, name, plain }) => {
     const o = document.createElement('div');
     o.className = 'overlay';
     o.innerHTML = `<div class="modal ${size || ''}" role="dialog" aria-modal="true">
@@ -147,18 +147,26 @@
       <div class="modal-b">${body || ''}</div>
       ${foot ? `<div class="modal-f">${foot}</div>` : ''}
     </div>`;
+    let kept = null;
     const close = () => {
       o.remove();
       document.removeEventListener('keydown', onKey);
+      kept && kept.end();
       onClose && onClose();
     };
-    const onKey = (e) => !locked && e.key === 'Escape' && close();
+    // Escape and a press outside ask first when something is not saved
+    const leave = async () => { if (!kept || (await kept.leave())) close(); };
+    const onKey = (e) => {
+      if (!o.isConnected) return document.removeEventListener('keydown', onKey);
+      if (!locked && e.key === 'Escape' && !e.isComposing && $$('.overlay').pop() === o) leave();
+    };
     document.addEventListener('keydown', onKey);
     if (!locked) {
-      o.addEventListener('mousedown', (e) => e.target === o && close());
+      o.addEventListener('mousedown', (e) => e.target === o && leave());
       $('[data-x]', o).onclick = close;
     }
     document.body.appendChild(o);
+    if (!plain) kept = HR.keep.modal(o, key, name || title);
     const first = $('input,select,textarea', o);
     first && setTimeout(() => first.focus(), 50);
     return { el: o, close };
@@ -184,6 +192,7 @@
     new Promise((res) => {
       const m = HR.modal({
         title,
+        key: opts.key,
         size: 'narrow',
         body: `<div class="field"><label>${esc(label)}</label>${
           opts.textarea ? `<textarea class="input" id="pv">${esc(opts.value || '')}</textarea>` : `<input class="input" id="pv" type="${opts.type || 'text'}" value="${esc(opts.value || '')}">`
@@ -196,7 +205,8 @@
         const v = $('#pv', m.el).value;
         if (opts.required && !v.trim()) return HR.toast(t('err_required'), 'err');
         res(v);
-        m.el.remove();
+        m.close();
+        if (opts.key && v !== (opts.value || '')) HR.keep.put(opts.key, title, { '#pv': v });   // stays until the save went through
       };
     });
 
@@ -587,7 +597,7 @@
         </form>
       </div>
     </div>`;
-    $$('[data-lang]').forEach((b) => (b.onclick = () => { HR.setLang(b.dataset.lang); renderLogin(msg); }));
+    $$('[data-lang]').forEach((b) => (b.onclick = () => { const old = $$('#lf input').map((x) => x.value); HR.setLang(b.dataset.lang); renderLogin(msg); $$('#lf input').forEach((x, i) => (x.value = old[i])); }));
     $('#lf').onsubmit = async (e) => {
       e.preventDefault();
       const f = new FormData(e.target);
@@ -698,7 +708,7 @@
         <section id="view"></section>
       </main>
     </div>`;
-    $$('[data-lang]').forEach((b) => (b.onclick = () => { HR.setLang(b.dataset.lang); renderShell(); route(); HR.mountBot(); }));
+    $$('[data-lang]').forEach((b) => (b.onclick = async () => { HR.setLang(b.dataset.lang); S.sameTab = true; renderShell(); HR.mountBot(); await route(); S.sameTab = false; }));
     $('#burger').onclick = () => $('#side').classList.toggle('open');
     $('#bell').onclick = (e) => { e.stopPropagation(); HR.openNotifs(); };
     HR.pollNotifs();
@@ -718,7 +728,7 @@
         m.remove();
         try { await q(sb.rpc('set_my_backup', { active: !p.delegate_active })); p.delegate_active = !p.delegate_active; HR.invalidate('profiles'); await HR.need('profiles'); HR.toast(p.delegate_active ? t('backup_on_msg') : t('backup_off_msg'), 'ok'); renderShell(); route(); HR.mountBot(); } catch (e) { HR.fail(e); }
       };
-      $('[data-a=out]', m).onclick = async () => { await sb.auth.signOut(); S.data = {}; renderLogin(); };
+      $('[data-a=out]', m).onclick = async () => { if (!(await HR.keep.signOut())) return; await sb.auth.signOut(); S.data = {}; renderLogin(); };
       setTimeout(() => document.addEventListener('click', () => m.remove(), { once: true }));
     };
     if (HR.backup) setTimeout(() => HR.backup.check(), 300);
@@ -831,6 +841,7 @@
     if (r === 'portal' && !S.myEmp && S.role !== 'employee') r = homeRoute();
     if (!HR.views[r]) r = 'leave';
     S.route = r;
+    HR.keep.stop();
     $$('.nav a').forEach((a) => a.classList.toggle('on', a.dataset.r === r));
     $('#side') && $('#side').classList.remove('open');
     $('#ttl').textContent = t('nav_' + r);
@@ -871,6 +882,7 @@
     }
     if (/access_token|type=/.test(location.hash)) history.replaceState(null, '', location.pathname + '#/');
     await route();
+    HR.keep.boot();
     HR.mountBot();
     if (S.pendingPasswordSet) {
       S.pendingPasswordSet = false;

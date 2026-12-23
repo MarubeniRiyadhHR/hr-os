@@ -131,6 +131,7 @@
 
   HR.bot = {
     mount() {
+      const typed = panel ? $('input', panel).value : '';
       close();
       const old = $('.bot-fab');
       old && old.remove();
@@ -140,6 +141,7 @@
       fab.innerHTML = ic('sparkle');
       fab.onclick = () => (panel ? close() : open());
       document.body.appendChild(fab);
+      if (typed) { open(); $('input', panel).value = typed; }
     },
     open,
     answer

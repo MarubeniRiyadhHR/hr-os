@@ -193,6 +193,8 @@
     const num = (o, k, pre) => `<div class="field"><label>${ml(pre + k)}</label><input class="input" type="number" min="0" step="0.01" inputmode="decimal" data-${pre === 'a_' ? 'a' : 's'}="${k}" value="${esc(o[k])}" placeholder="0" dir="ltr"></div>`;
     const m = HR.modal({
       title: ml('tm_title'),
+      key: 'money:' + r.id,
+      name: `${ml('tm_title')} . ${HR.empName(r.employee_id)}`,
       body: `<form class="form" id="tmf">
         <div class="field full"><label><input type="checkbox" id="tm_adv" ${advOn ? 'checked' : ''}> ${ml('tm_adv')}</label></div>
         <div class="full" id="tm_advbox"><div class="form">${['air', 'otr', 'hotel', 'daily', 'other'].map((k) => num(A, k, 'a_')).join('')}<div class="field full"><label>${ml('a_rem')}</label><input class="input" data-a="rem" value="${esc(A.rem)}"></div></div></div>

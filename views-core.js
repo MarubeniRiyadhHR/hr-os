@@ -323,6 +323,8 @@
     const f = (k, type = 'text', extra = '') => `<input class="input" name="${k}" type="${type}" value="${esc(e[k] == null ? '' : e[k])}" ${extra}>`;
     const m = HR.modal({
       title: id ? t('edit_employee') : t('add_employee'),
+      key: 'emp:' + (id || 'new'),
+      name: `${id ? t('edit_employee') : t('add_employee')}${id ? ' ' + HR.empName(id) : ''}`,
       size: 'wide',
       body: `<form class="form" id="ef">
         <h4>${t('sec_identity')}</h4>
@@ -561,6 +563,8 @@
     const ex = (await q(HR.sb().from('attendance').select('*').eq('employee_id', empId).eq('work_date', date)))[0] || {};
     const m = HR.modal({
       title: `${t('attendance_record')} . ${HR.fmtDate(date)}`,
+      key: `att:${empId}:${date}`,
+      name: `${t('attendance_record')} . ${HR.fmtDate(date)} . ${HR.empName(empId)}`,
       size: 'narrow',
       body: `<form class="form" id="af" style="grid-template-columns:1fr 1fr">
         <div class="field full"><label class="check"><input type="checkbox" name="is_remote" ${ex.is_remote ? 'checked' : ''}> ${t('remote_day')}</label></div>
@@ -784,6 +788,7 @@
     const ro = !hr ? 'disabled' : '';
     const m = HR.modal({
       title: ex ? `${t('violation')} . ${HR.empName(v.employee_id)}` : t('new_violation'),
+      key: 'vio:' + (id || 'new:' + JSON.stringify(preset || {})),
       size: 'wide',
       body: `<div class="grid g21" style="align-items:start">
         <form class="form" id="vf">
@@ -880,6 +885,7 @@
       try {
         if (id) await q(HR.sb().from('violations').update(row).eq('id', id));
         else await q(HR.sb().from('violations').insert({ ...row, status: newStatus || 'draft', history: [HR.histEntry(null, newStatus || 'draft')] }));
+        HR.keep.drop(`note:vio:${id}:${newStatus}`);
         HR.invalidate('violations');
         await HR.need('violations');
         m.close();
@@ -910,7 +916,7 @@
     $$('[data-act]', m.el).forEach((b) => (b.onclick = async () => {
       const a = acts[+b.dataset.act];
       let note = null;
-      if (a.needNote) { note = await HR.prompt(a.label, t('note_reason'), { textarea: true }); if (note === null) return; }
+      if (a.needNote) { note = await HR.prompt(a.label, t('note_reason'), { textarea: true, key: `note:vio:${id}:${a.to}` }); if (note === null) return; }
       if (a.to === 'review' && !read().investigation_on && v.status !== 'gm') {
         if (!(await HR.confirm(t('warn_no_investigation'), t('continue')))) return;
       }

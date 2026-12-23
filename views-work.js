@@ -30,15 +30,16 @@
       if (!(await HR.confirm(t(approve ? 'on_behalf_ok' : 'on_behalf_no', { who }), t(approve ? 'on_behalf_yes' : 'on_behalf_yes_rej')))) return false;
     }
     if (!approve) {
-      note = await HR.prompt(t('reject_title'), t('reject_reason_label'), { textarea: true, required: true });
+      note = await HR.prompt(t('reject_title'), t('reject_reason_label'), { textarea: true, required: true, key: `note:leave:${r.id}:no` });
       if (note === null) return false;
     } else {
-      note = await HR.prompt(t('approve_confirm', { name: HR.empName(r.employee_id) }), t('approve_comment_label'), { textarea: true });
+      note = await HR.prompt(t('approve_confirm', { name: HR.empName(r.employee_id) }), t('approve_comment_label'), { textarea: true, key: `note:leave:${r.id}:ok` });
       if (note === null) return false;
       note = note.trim() || null;
     }
     try {
       await q(HR.sb().rpc('leave_decide', { req: r.id, approve, reason: note }));
+      ['ok', 'no'].forEach((k) => HR.keep.drop(`note:leave:${r.id}:${k}`));
       HR.kickEmails();
       HR.invalidate('leaves');
       await HR.need('leaves');
@@ -59,6 +60,8 @@
     const res = r.status === 'approved' ? t('mail_approved') : r.status === 'rejected' ? t('mail_rejected', { stage: t('chain_' + (r.rejected_stage || 'pending_hr')) }) : t('mail_progress', { stage: t('chain_' + r.status) });
     const subject = `${kind} . ${dates} . ${t('ls_' + r.status)}`;
     const body = [ar ? `${e.full_name_ar || e.full_name_en}` : `Dear ${e.full_name_en},`, '', res, `${kind}: ${dates} (${r.days} ${t('days')})`, r.rejection_reason ? `${t('reason')}: ${r.rejection_reason}` : '', r.kind === 'annual' && r.status === 'approved' && r.balance_after != null ? `${t('balance_after_done')}: ${r.balance_after}` : '', '', `${t('track_here')}: ${HR.trackLink(r)}`, '', t('role_hr')].filter((x) => x !== null).join('\n');
+    HR.keep.leaving = true;   // opening the mail app does not leave this page
+    setTimeout(() => (HR.keep.leaving = false), 1000);
     location.href = `mailto:${encodeURIComponent(e.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
@@ -135,6 +138,7 @@
     const sel = empId || (hr ? '' : S.myEmp);
     const m = HR.modal({
       title: kind === 'business_trip' ? t('new_trip') : t('new_request'),
+      key: `leave:new:${kind}:${sel || ''}`,
       size: 'wide',
       body: `<form class="form" id="lf">
         <div class="field full"><label>${t('employee')} *</label>${hr ? `<select class="select input" name="employee_id" required>${HR.empOptions(sel, { blank: t('choose') })}</select>` : `<input class="input" value="${esc(HR.empName(S.myEmp))}" disabled><input type="hidden" name="employee_id" value="${S.myEmp}">`}</div>
@@ -327,6 +331,8 @@
   HR.editLeaveDetails = (r, after) => {
     const m = HR.modal({
       title: t('edit_details'),
+      key: 'leave:' + r.id,
+      name: `${t('edit_details')} . ${HR.empName(r.employee_id)}`,
       body: `<div class="alert info">${ic('info')}<div>${t('edit_details_hint')}</div></div><form class="form" id="ed">
         <div class="field full"><label>${t('type')}</label><select class="select input" name="kind">${HR.kindCodes().map((k) => `<option value="${k}" ${k === r.kind ? 'selected' : ''}>${HR.kindLabel(k)}</option>`).join('')}</select></div>
         <div class="field"><label>${t('start_date')}</label><input class="input" type="date" name="start_date" value="${r.start_date}" required></div>
@@ -467,6 +473,8 @@
     const empVios = (eid) => S.data.violations.filter((x) => x.employee_id === eid && x.status !== 'cancelled');
     const m = HR.modal({
       title: ex ? `${t('letter')} ${esc(ex.ref_no)}` : t('new_letter'),
+      key: 'letter:' + (id || 'new:' + JSON.stringify(preset || {})),
+      name: ex ? `${t('letter')} ${ex.ref_no}` : t('new_letter'),
       size: 'wide',
       body: `<div class="grid g21" style="align-items:start">
         <form class="form" id="ltf">
@@ -499,13 +507,19 @@
       for (const [k, val] of fd.entries()) o[k] = val === '' ? null : val;
       return o;
     };
-    const regen = () => {
+    let auto = { subject: f.subject.value, body: f.body.value };
+    const byHand = () => f.subject.value !== auto.subject || f.body.value !== auto.body;
+    const regen = async () => {
       const o = read();
       if (!o.employee_id) return;
+      // text written by hand is only replaced after a yes
+      if (byHand() && !HR.keep.restoring && !(await HR.keep.ask(HR.keep.tx('regen'), HR.keep.tx('regeny')))) return;
       const vio = o.violation_id ? S.data.violations.find((x) => x.id === o.violation_id) : null;
       const g = tpl(o.kind, o.lang, HR.emp(o.employee_id), vio);
       f.subject.value = g.subject;
       f.body.value = g.body;
+      auto = { subject: f.subject.value, body: f.body.value };
+      if (!HR.keep.restoring) f.dispatchEvent(new Event('input', { bubbles: true }));
     };
     if ($('#regen', m.el)) $('#regen', m.el).onclick = regen;
     if (!ex) {
@@ -525,6 +539,7 @@
       try {
         if (ex) await q(HR.sb().from('letters').update(row).eq('id', ex.id));
         else await q(HR.sb().from('letters').insert({ ...row, status: (patch && patch.status) || 'draft', history: [HR.histEntry(null, (patch && patch.status) || 'draft')] }));
+        if (patch && patch.status) HR.keep.drop(`note:letter:${id}:${patch.status}`);
         HR.invalidate('letters');
         await HR.need('letters');
         m.close();
@@ -534,7 +549,7 @@
     };
     const move = async (to, extra, needNote) => {
       let note = null;
-      if (needNote) { note = await HR.prompt(t('return'), t('note_reason'), { textarea: true }); if (note === null) return; }
+      if (needNote) { note = await HR.prompt(t('return'), t('note_reason'), { textarea: true, key: `note:letter:${id}:${to}` }); if (note === null) return; }
       save({ status: to, history: [...(l.history || []), HR.histEntry(l.status, to, note)], ...(extra || {}) });
     };
     $('[data-n]', m.el).onclick = m.close;
@@ -587,6 +602,8 @@
   const uploadDoc = (empId, file, done) => {
     const m = HR.modal({
       title: t('upload_document'),
+      key: `doc:${empId || ''}:${file.name}:${file.size}`,
+      name: `${t('upload_document')} . ${file.name}`,
       size: 'narrow',
       body: `<form class="form" id="upf" style="grid-template-columns:1fr">
         ${!empId ? `<div class="field"><label>${t('employee')}</label><select class="select input" name="employee_id" required>${HR.empOptions(null, { blank: t('choose') })}</select></div>` : ''}
@@ -637,8 +654,8 @@
     }));
     const setSt = async (id, status) => {
       let note = null;
-      if (status === 'rejected') { note = await HR.prompt(t('reject'), t('note_reason'), { required: true }); if (!note) return; }
-      try { await q(HR.sb().from('documents').update({ status, hr_note: note }).eq('id', id)); HR.invalidate('documents'); await HR.need('documents'); refresh(); } catch (e) { HR.fail(e); }
+      if (status === 'rejected') { note = await HR.prompt(t('reject'), t('note_reason'), { required: true, key: `note:doc:${id}` }); if (!note) return; }
+      try { await q(HR.sb().from('documents').update({ status, hr_note: note }).eq('id', id)); HR.keep.drop(`note:doc:${id}`); HR.invalidate('documents'); await HR.need('documents'); refresh(); } catch (e) { HR.fail(e); }
     };
     $$('[data-acc]', root).forEach((b) => (b.onclick = () => setSt(b.dataset.acc, 'accepted')));
     $$('[data-rej]', root).forEach((b) => (b.onclick = () => setSt(b.dataset.rej, 'rejected')));
@@ -941,7 +958,7 @@
 
   HR.views.settings = async (v) => {
     await HR.need('profiles');
-    let tab = 'modules';
+    let tab = (S.sameTab && S.setTab) || 'modules';
     v.innerHTML = `<p class="small muted" style="margin:0 0 14px">${t('set_hint')}</p><div class="ptabs" id="stabs">${['modules', 'leave_types', 'approvers', 'exec_access', 'email', 'users', 'backup', 'schedule', 'policy', 'holidays', 'faq', 'audit'].map((k) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${t('set_' + k)}</button>`).join('')}</div><div id="sbody"></div>`;
     const body = $('#sbody');
     const views = {
@@ -981,8 +998,9 @@
           </div></div>
           <div class="card"><div class="card-h"><h3>${t('email_log')}</h3><span class="note">${box.filter((x) => x.status === 'queued').length} ${t('queued')}</span></div>
             <div class="table-wrap"><table class="t" style="min-width:0"><tbody>${box.map((x) => `<tr><td><b style="font-weight:600">${esc(x.subject)}</b><div class="small muted">${esc(x.to_email)} . ${HR.fmtDT(x.created_at)}</div>${x.error ? `<div class="small" style="color:var(--red)">${esc(x.error.slice(0, 120))}</div>` : ''}</td><td>${HR.badge(t('em_' + x.status), x.status === 'sent' ? 'green' : x.status === 'failed' ? 'red' : 'amber')}</td></tr>`).join('') || `<tr><td>${HR.empty(t('no_emails'), 'mail')}</td></tr>`}</tbody></table></div></div></div>`;
+        HR.keep.panel(body, 'set:email', t('set_email'));
         $('#emsave', body).onclick = async () => {
-          try { await q(HR.sb().from('settings').upsert([{ key: 'app_url', value: $('#appurl', body).value.trim() || null }, { key: 'email_enabled', value: $('#emon', body).checked }, { key: 'reminder_enabled', value: $('#remon', body).checked }, { key: 'reminder_days', value: Math.max(1, Math.min(30, Number($('#remdays', body).value) || 1)) }])); await HR.loadCore(); HR.toast(t('saved'), 'ok'); } catch (e) { HR.fail(e); }
+          try { await q(HR.sb().from('settings').upsert([{ key: 'app_url', value: $('#appurl', body).value.trim() || null }, { key: 'email_enabled', value: $('#emon', body).checked }, { key: 'reminder_enabled', value: $('#remon', body).checked }, { key: 'reminder_days', value: Math.max(1, Math.min(30, Number($('#remdays', body).value) || 1)) }])); HR.keep.done('set:email'); await HR.loadCore(); HR.toast(t('saved'), 'ok'); } catch (e) { HR.fail(e); }
         };
         $('#emsend', body).onclick = async () => {
           try { const { data, error } = await HR.sb().functions.invoke('send-emails'); if (error) throw error; HR.toast(data && data.note ? data.note : t('emails_sent', { n: (data && data.sent) || 0 }), data && data.note ? 'err' : 'ok'); views.email(); } catch (e) { HR.fail(e); }
@@ -1007,6 +1025,11 @@
         const KEYS = ['approvers_hr', 'approvers_review', 'approvers_gm', 'approvers_acc'];
         const list = (k) => (Array.isArray(S.cfg[k]) ? S.cfg[k] : []).map((x) => ({ name: x.name || '', email: x.email || '', backup: !!x.backup, active: x.active !== false }));
         const st = {}; KEYS.forEach((k) => (st[k] = list(k)));
+        let gm = !!S.cfg.leave_gm_step;
+        const was = JSON.stringify([st, gm]);
+        const old = HR.keep.get('set:approvers');
+        if (old) { KEYS.forEach((k) => (st[k] = old.v[0][k] || [])); gm = old.v[1]; }
+        const keep = () => HR.keep.put('set:approvers', t('set_approvers'), JSON.stringify([st, gm]) === was ? null : [st, gm]);
         const rows = (k) => st[k].map((x, i) => `<div class="ap-row ${x.backup && !x.active ? 'off' : ''}">
             <input class="input" data-k="${k}" data-i="${i}" data-f="name" value="${esc(x.name)}" placeholder="${t('name')}">
             <input class="input" data-k="${k}" data-i="${i}" data-f="email" value="${esc(x.email)}" placeholder="${t('email')}" type="email" dir="ltr">
@@ -1018,7 +1041,7 @@
           body.innerHTML = `<div class="alert info">${ic('info')}<div>${t('ap_hint')}</div></div>
             ${card('approvers_hr', t('ap_hr'), t('ap_hr_hint'))}
             ${card('approvers_review', t('ap_review'), t('ap_review_hint'))}
-            ${card('approvers_gm', t('ap_gm'), t('ap_gm_hint'), `<label class="check"><input type="checkbox" id="gmstep" ${S.cfg.leave_gm_step ? 'checked' : ''}> ${t('ap_gm_on')}</label>`)}
+            ${card('approvers_gm', t('ap_gm'), t('ap_gm_hint'), `<label class="check"><input type="checkbox" id="gmstep" ${gm ? 'checked' : ''}> ${t('ap_gm_on')}</label>`)}
             ${card('approvers_acc', t('ap_acc'), t('ap_acc_hint'))}
             <div class="flex mt"><button class="btn primary" id="apsave">${t('save')}</button></div>`;
           $$('[data-k]', body).forEach((inp) => {
@@ -1027,12 +1050,14 @@
               if (f === 'backup') { o.backup = inp.value === '1'; o.active = !o.backup; draw(); }
               else if (f === 'active') { o.active = inp.checked; draw(); }
               else o[f] = inp.value;
+              keep();
             };
             inp.oninput = inp.dataset.f === 'name' || inp.dataset.f === 'email' ? upd : null;
             inp.onchange = upd;
           });
-          $$('[data-add]', body).forEach((b) => (b.onclick = () => { st[b.dataset.add].push({ name: '', email: '', backup: false, active: true }); draw(); }));
-          $$('[data-del]', body).forEach((b) => (b.onclick = () => { const [k, i] = b.dataset.del.split(':'); st[k].splice(+i, 1); draw(); }));
+          $$('[data-add]', body).forEach((b) => (b.onclick = () => { st[b.dataset.add].push({ name: '', email: '', backup: false, active: true }); keep(); draw(); }));
+          $('#gmstep', body).onchange = (e) => { gm = e.target.checked; keep(); };
+          $$('[data-del]', body).forEach((b) => (b.onclick = () => { const [k, i] = b.dataset.del.split(':'); if ((st[k][+i].name || st[k][+i].email) && !HR.keep.sure(b)) return; st[k].splice(+i, 1); keep(); draw(); }));
           $('#apsave', body).onclick = async () => {
             const all = KEYS.flatMap((k) => st[k]);
             if (all.some((x) => x.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email.trim()))) return HR.toast(t('ap_bad_email'), 'err');
@@ -1042,11 +1067,13 @@
             if (gmOn && !clean(st.approvers_gm).some((x) => x.active)) return HR.toast(t('ap_need_gm'), 'err');
             try {
               await q(HR.sb().from('settings').upsert([...KEYS.map((k) => ({ key: k, value: clean(st[k]) })), { key: 'leave_gm_step', value: gmOn }]));
+              HR.keep.drop('set:approvers');
               await HR.loadCore(); HR.toast(t('saved'), 'ok'); views.approvers();
             } catch (e) { HR.fail(e); }
           };
         };
         draw();
+        if (old) HR.keep.bar(body, () => { HR.keep.drop('set:approvers'); views.approvers(); });
       },
       leave_types: () => {
         const used = new Set((S.data.leaves || []).map((r) => r.kind));
@@ -1060,6 +1087,8 @@
           const x = (S.ltypes || []).find((y) => y.code === code) || { active: true, deducts_balance: false, sort: 60 };
           const m = HR.modal({
             title: code ? t('edit') : t('lt_add'),
+            key: 'lt:' + (code || 'new'),
+            name: code ? `${t('edit')} . ${x.name_en}` : t('lt_add'),
             body: `<form class="form" id="ltf">
               <div class="field full"><label>English *</label><input class="input" name="name_en" value="${esc(x.name_en || '')}" required></div>
               <div class="field full"><label>العربية</label><input class="input" name="name_ar" dir="rtl" value="${esc(x.name_ar || '')}"></div>
@@ -1108,6 +1137,7 @@
             <td class="right" style="white-space:nowrap"><button class="btn sm" data-save="${p.id}">${t('save')}</button>${HR.can.admin() && p.id !== S.user.id ? ` <button class="icon-btn" title="${t('au_reset')}" data-upw="${p.id}">${ic('lock')}</button> <button class="icon-btn" title="${t('au_delete')}" data-udel="${p.id}">${ic('trash')}</button>` : ''}</td></tr>`).join('')}
           </tbody></table></div></div>
           <div class="card mt"><div class="card-h"><h3>${t('roles_explained')}</h3></div><div class="card-b">${['admin', 'hr', 'reviewer', 'gm', 'manager', 'employee'].map((r) => `<div class="reg"><div class="no" style="min-width:110px">${t('role_' + r)}</div><div class="tx"><span>${t('roledesc_' + r)}</span></div></div>`).join('')}</div></div>`;
+        HR.keep.panel(body, 'set:users', t('set_users'));
         const genPw = () => {
           const A = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
           const r = crypto.getRandomValues(new Uint32Array(10));
@@ -1123,6 +1153,7 @@
         if ($('#uadd', body)) $('#uadd', body).onclick = () => {
           const m = HR.modal({
             title: t('au_add'),
+            key: 'user:new',
             body: `<form class="form" id="uaf">
               <div class="field"><label>${t('name')}</label><input class="input" name="full_name" required></div>
               <div class="field"><label>${t('email')}</label><input class="input" type="email" name="email" dir="ltr" required></div>
@@ -1182,7 +1213,7 @@
             if (aw) row.delegate_active = aw.checked;
           }
           if (HR.can.admin() && id !== S.user.id) row.role = $(`[data-role="${id}"]`, body).value;
-          try { await q(HR.sb().from('profiles').update(row).eq('id', id)); HR.invalidate('profiles'); await HR.need('profiles'); HR.toast(t('saved'), 'ok'); } catch (e) { HR.fail(e); }
+          try { await q(HR.sb().from('profiles').update(row).eq('id', id)); HR.keep.done('set:users', (x) => Object.values(x.dataset).includes(id)); HR.invalidate('profiles'); await HR.need('profiles'); HR.toast(t('saved'), 'ok'); } catch (e) { HR.fail(e); }
         }));
       },
       schedule: () => {
@@ -1195,6 +1226,7 @@
           const x = S.vtypes.find((y) => y.code === code) || { category: 'other', steps: [{ k: 'warning' }], active: true };
           const m = HR.modal({
             title: code ? `${t('item')} ${code}` : t('add_item'),
+            key: 'vt:' + (code || 'new'),
             body: `<form class="form" id="vtf">
               <div class="field"><label>${t('item')}</label><input class="input" type="number" name="code" value="${x.code || ''}" ${code ? 'disabled' : 'required'}></div>
               <div class="field"><label>${t('category')}</label><select class="select input" name="category">${['lateness', 'absence', 'conduct', 'other'].map((c) => `<option value="${c}" ${x.category === c ? 'selected' : ''}>${t('cat_' + c)}</option>`).join('')}</select></div>
@@ -1239,6 +1271,7 @@
           <div class="field full"><label class="check"><input type="checkbox" name="mgr_step" ${c.leave_manager_step === true ? 'checked' : ''}> ${t('mgr_step_label')}</label><span class="hint">${t('mgr_step_hint')}</span></div>
           <div class="field"><label>${t('repeat_window')}</label><input class="input" type="number" min="1" name="repeat_window_days" value="${esc(c.repeat_window_days || 180)}"><span class="hint">${t('repeat_window_hint')}</span></div>
         </form></div><div class="modal-f"><button class="btn primary" id="psave">${t('save')}</button></div></div>`;
+        HR.keep.panel(body, 'set:policy', t('set_policy'));
         $('#psave', body).onclick = async () => {
           const f = $('#pf', body);
           const rows = [
@@ -1251,17 +1284,18 @@
             { key: 'repeat_window_days', value: +f.repeat_window_days.value },
             { key: 'leave_manager_step', value: f.mgr_step.checked }
           ];
-          try { await q(HR.sb().from('settings').upsert(rows)); await HR.loadCore(); HR.toast(t('saved'), 'ok'); } catch (e) { HR.fail(e); }
+          try { await q(HR.sb().from('settings').upsert(rows)); HR.keep.done('set:policy'); await HR.loadCore(); HR.toast(t('saved'), 'ok'); } catch (e) { HR.fail(e); }
         };
       },
       holidays: () => {
         body.innerHTML = `<div class="alert info">${ic('info')}<div>${t('holidays_hint')}</div></div>
           <div class="card"><div class="card-b"><div class="flex"><input class="input" type="date" id="hd" style="width:auto"><input class="input" id="hn" placeholder="${t('name')}" style="flex:1;min-width:180px"><button class="btn primary" id="hadd">${ic('plus')}${t('add')}</button></div></div>
           <div class="table-wrap"><table class="t" style="min-width:0"><tbody>${S.holidays.map((h) => `<tr><td class="nowrap">${HR.fmtDate(h.day, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}</td><td>${esc(h.name)}</td><td class="right"><button class="icon-btn" data-hdel="${h.day}">${ic('trash')}</button></td></tr>`).join('') || `<tr><td>${HR.empty()}</td></tr>`}</tbody></table></div></div>`;
+        HR.keep.panel(body, 'set:holidays', t('set_holidays'));
         $('#hadd', body).onclick = async () => {
           const d = $('#hd', body).value, n = $('#hn', body).value.trim();
           if (!d || !n) return HR.toast(t('err_required'), 'err');
-          try { await q(HR.sb().from('holidays').upsert({ day: d, name: n })); await HR.loadCore(); views.holidays(); } catch (e) { HR.fail(e); }
+          try { await q(HR.sb().from('holidays').upsert({ day: d, name: n })); HR.keep.stop(); HR.keep.drop('set:holidays'); await HR.loadCore(); views.holidays(); } catch (e) { HR.fail(e); }
         };
         $$('[data-hdel]', body).forEach((b) => (b.onclick = async () => { try { await q(HR.sb().from('holidays').delete().eq('day', b.dataset.hdel)); await HR.loadCore(); views.holidays(); } catch (e) { HR.fail(e); } }));
       },
@@ -1276,6 +1310,8 @@
           x = x || { sort: (list.length + 1) * 10, active: true };
           const m = HR.modal({
             title: t('add_question'),
+            key: 'faq:' + (x.id || 'new'),
+            name: x.q_en || t('add_question'),
             size: 'wide',
             body: `<form class="form" id="ff">
               <div class="field"><label>${t('order')}</label><input class="input" type="number" name="sort" value="${x.sort}"></div>
@@ -1315,7 +1351,7 @@
           </tbody></table></div></div>`;
       }
     };
-    $$('#stabs button').forEach((b) => (b.onclick = () => { tab = b.dataset.t; $$('#stabs button').forEach((x) => x.classList.toggle('on', x === b)); body.innerHTML = HR.spinner(); views[tab](); }));
+    $$('#stabs button').forEach((b) => (b.onclick = () => { tab = S.setTab = b.dataset.t; HR.keep.stop(); $$('#stabs button').forEach((x) => x.classList.toggle('on', x === b)); body.innerHTML = HR.spinner(); views[tab](); }));
     views[tab]();
   };
 })();
