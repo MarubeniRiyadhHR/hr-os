@@ -21,7 +21,8 @@
       e_generic: 'Something went wrong. Please try again.', e_locked_edit: 'This trip can no longer be changed. Please contact HR.', not_set: 'This page is not set up yet.',
       e_session: 'Please sign in again.', help: 'Need help? Contact Khadijah-san.', h: 'h', m: 'm', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
       morning: 'Good morning', evening: 'Good evening',
-      other: 'Other', other_route_ph: 'Type where you went', other_pass_ph: 'Type the name(s)', guest: 'Guest', guest_ph: 'Guest name', add_guest: '+ Add another guest', need_other: 'Type the destination.'
+      other: 'Other', other_route_ph: 'Type where you went', other_pass_ph: 'Type the name(s)', guest: 'Guest', guest_ph: 'Guest name', add_guest: '+ Add another guest', need_other: 'Type the destination.',
+      kept: 'We kept what you typed before.', clear: 'Clear', e_notsaved: 'Not saved. What you typed is still here. Check the connection and try again.', out_unsent: 'You have trips that are not sent. Tap Sign out again to leave without them.'
     },
     ar: {
       title: 'سجل العمل الإضافي', who: 'مين أنت؟', who_sub: 'اضغط على اسمك عشان تدخل', pw: 'كلمة المرور', pw_ph: 'اكتب كلمة المرور', show: 'إظهار', hide: 'إخفاء',
@@ -42,7 +43,8 @@
       e_generic: 'صار خطأ، حاول مرة ثانية.', e_locked_edit: 'ما يمكن تعديل هذا المشوار الحين. تواصل مع الموارد البشرية.', not_set: 'هذه الصفحة غير مهيأة بعد.',
       e_session: 'سجل دخولك مرة ثانية.', help: 'تحتاج مساعدة؟ تواصل مع خديجة.', h: 'س', m: 'د', days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
       morning: 'صباح الخير', evening: 'مساء الخير',
-      other: 'أخرى', other_route_ph: 'اكتب وين رحت', other_pass_ph: 'اكتب الاسم', guest: 'ضيف', guest_ph: 'اسم الضيف', add_guest: '+ أضف ضيف ثاني', need_other: 'اكتب الوجهة.'
+      other: 'أخرى', other_route_ph: 'اكتب وين رحت', other_pass_ph: 'اكتب الاسم', guest: 'ضيف', guest_ph: 'اسم الضيف', add_guest: '+ أضف ضيف ثاني', need_other: 'اكتب الوجهة.',
+      kept: 'حفظنا لك اللي كتبته قبل.', clear: 'مسح', e_notsaved: 'ما انحفظ. اللي كتبته باقي هنا. تأكد من الاتصال وحاول مرة ثانية.', out_unsent: 'عندك مشاوير ما انرسلت. اضغط تسجيل خروج مرة ثانية إذا تبي تطلع بدونها.'
     },
     ja: {
       title: '残業記録', who: 'お名前を選んでください', who_sub: '名前をタップしてサインイン', pw: 'パスワード', pw_ph: 'パスワードを入力', show: '表示', hide: '非表示',
@@ -63,7 +65,8 @@
       e_generic: 'エラーが発生しました。もう一度お試しください。', e_locked_edit: 'この記録は変更できません。人事にご連絡ください。', not_set: 'このページはまだ設定されていません。',
       e_session: 'もう一度サインインしてください。', help: 'ご不明な点はカディージャーさんまで。', h: '時間', m: '分', days: ['日', '月', '火', '水', '木', '金', '土'],
       morning: 'おはようございます', evening: 'こんばんは',
-      other: 'その他', other_route_ph: '行き先を入力', other_pass_ph: '名前を入力', guest: 'ゲスト', guest_ph: 'ゲストの名前', add_guest: '+ ゲストを追加', need_other: '行き先を入力してください。'
+      other: 'その他', other_route_ph: '行き先を入力', other_pass_ph: '名前を入力', guest: 'ゲスト', guest_ph: 'ゲストの名前', add_guest: '+ ゲストを追加', need_other: '行き先を入力してください。',
+      kept: '入力途中の内容を復元しました。', clear: '消去', e_notsaved: '保存できませんでした。入力内容は残っています。接続を確認して、もう一度お試しください。', out_unsent: '未送信の運転があります。送信せずに終了する場合は、もう一度サインアウトを押してください。'
     }
   };
   let lang = localStorage.getItem('hr_lang') || C.DEFAULT_LANG || 'en';
@@ -127,8 +130,48 @@
     iv.forEach((x) => { const l = mg[mg.length - 1]; if (l && x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else mg.push([...x]); });
     return mg.reduce((s2, x) => s2 + x[1] - x[0], 0);
   };
+  // a request that never answers becomes an error, so the form is never stuck
+  const net = (p) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 20000))]);
+
+  // ---------------------------------------------------------------- drafts
+  // What a driver types stays on the phone, per driver, until it is sent or cleared. Passwords are never kept.
+  let dayPicked = false;   // the day was chosen by hand
+  let stash = null;        // new trips put aside while a saved trip is edited
+  let edits = {};          // unsaved changes per saved trip
+  let base = '';           // the saved trip as it was opened
+  let kept = false;        // show the "we kept what you typed" bar
+  let busy = false;
+  const dKey = () => 'ot_draft_' + sess.d;
+  const cur = () => ({ day, dayPicked, trips: trips.map(({ err, ...x }) => x) });
+  const sig = () => JSON.stringify([day, cur().trips]);
+  const filled = (tr) => !!(tr.start || tr.end || tr.route || tr.pass.length || tr.passOther.trim() || tr.guests.some((g) => g.trim()) || tr.comment.trim());
+  const dirty = () => screen === 'app' && !!sess && !done && (editing ? sig() !== base : dayPicked || trips.length > 1 || trips.some(filled));
+  const useDraft = (c) => { day = c.day; dayPicked = !!c.dayPicked; trips = c.trips.map((x) => ({ ...newTrip(), ...x, err: {} })); if (!trips.length) trips = [newTrip()]; };
+  function saveDraft() {
+    if (!sess || screen !== 'app' || busy) return;
+    const c = dirty() ? cur() : null, ed = { ...edits };
+    if (editing) { if (c) ed[editing] = c; else delete ed[editing]; }
+    const st = editing ? stash : c;
+    if (!st && !editing && !Object.keys(ed).length) { store.del(dKey()); return; }
+    store.set(dKey(), JSON.stringify({ editing, base, stash: st, edits: ed }));
+  }
+  function loadDraft() {
+    resetForm(); stash = null; edits = {}; base = '';
+    try {
+      const d = JSON.parse(store.get(dKey()) || 'null');
+      if (!d) return;
+      edits = d.edits || {}; stash = d.stash || null;
+      const c = d.editing && edits[d.editing];
+      if (c) { editing = d.editing; base = d.base; delete edits[editing]; useDraft(c); kept = true; } else restoreForm();
+    } catch (e) { /* a broken draft is ignored */ }
+  }
+  // back to the new trips that were being typed, or to an empty form
+  function restoreForm() { resetForm(); base = ''; if (stash) { useDraft(stash); stash = null; kept = true; } }
+  ['input', 'change', 'click'].forEach((ev) => document.addEventListener(ev, () => setTimeout(saveDraft, 0)));
+  window.addEventListener('beforeunload', (e) => { if (dirty()) { saveDraft(); e.preventDefault(); e.returnValue = ''; } });
+
   const rpc = async (fn, args) => {
-    const { data, error } = await sb.rpc(fn, args);
+    const { data, error } = await net(sb.rpc(fn, args));
     if (error && /session/.test(error.message || '')) { signOutLocal(); toast(t('e_session')); throw error; }
     if (error) throw error;
     return data;
@@ -195,7 +238,7 @@
       sess = { t: data.token, d: data.driver };
       store.set('ot_sess', JSON.stringify(sess));
       screen = data.must_change ? 'setpw' : 'app';
-      tab = 'new'; resetForm(); render();
+      tab = 'new'; loadDraft(); render();
     };
   }
   function renderSetPw() {
@@ -217,11 +260,17 @@
       try { await rpc('ot_set_password', { p_token: sess.t, p_new: a }); screen = 'app'; render(); } catch (x) { if (sess) er('e_generic'); }
     };
   }
-  function signOutLocal() { sess = null; store.del('ot_sess'); screen = 'who'; pick = ''; editing = null; done = null; hcyc = null; render(); }
-  async function logout() { try { await sb.rpc('ot_logout', { p_token: sess.t }); } catch (e) { /* ignore */ } signOutLocal(); }
+  function signOutLocal() { busy = false; saveDraft(); sess = null; store.del('ot_sess'); screen = 'who'; pick = ''; editing = null; done = null; hcyc = null; render(); }
+  async function logout() {
+    const b = $('#out');
+    if (dirty() || stash || Object.keys(edits).length) { if (!b.dataset.sure) { b.dataset.sure = '1'; toast(t('out_unsent')); return; } }
+    resetForm(); stash = null; edits = {}; store.del(dKey());
+    try { await net(sb.rpc('ot_logout', { p_token: sess.t })); } catch (e) { /* ignore */ }
+    signOutLocal();
+  }
 
   // ---------------------------------------------------------------- app
-  function resetForm() { editing = null; done = null; force = false; trips = [newTrip()]; day = ymd(new Date()); }
+  function resetForm() { editing = null; done = null; force = false; trips = [newTrip()]; day = ymd(new Date()); dayPicked = false; kept = false; }
   function renderApp() {
     const hr = new Date().getHours();
     shell(`<div class="ot-top">${avatar(sess.d, 48)}<div class="ot-top-t"><small>${hr < 12 ? t('morning') : t('evening')}</small><b>${esc(sess.d)}</b></div><button type="button" class="btn sm ot-out" id="out">${IC.out}<span>${t('logout')}</span></button></div>
@@ -239,6 +288,7 @@
     const td = ymd(new Date()), yd = ymd(new Date(Date.now() - 864e5));
     $('#pane').innerHTML = `
       ${editing ? `<div class="ot-editbar"><span>${t('editing')}</span><button type="button" class="btn sm" id="cancel">${t('cancel')}</button></div>` : ''}
+      ${kept ? `<div class="ot-editbar" id="keptBar"><span>${t('kept')}</span>${editing ? '' : `<button type="button" class="btn sm" id="clr">${t('clear')}</button>`}</div>` : ''}
       <h3 class="r-q">${t('which_day')}</h3>
       <div class="ot-day"><input class="input" type="date" id="day" value="${day}"><span class="badge ${wk ? 'b-amber' : 'b-grey'}">${t('days')[parseD(day).getDay()]} . ${wk ? t('weekend') : t('workday')}</span></div>
       <div class="ot-quick"><button type="button" data-q="${td}" class="${day === td ? 'on' : ''}">${t('today')}</button><button type="button" data-q="${yd}" class="${day === yd ? 'on' : ''}">${t('yesterday')}</button></div>
@@ -248,10 +298,11 @@
       <div class="ot-total" id="total"></div>
       <div id="rerr"></div>
       <button class="btn primary block ot-big" id="send">${editing ? t('save') : t('submit')}</button>`;
-    $('#day').onchange = (e) => { if (e.target.value) { day = e.target.value; force = false; renderForm(); } };
-    $$('[data-q]').forEach((b) => (b.onclick = () => { day = b.dataset.q; force = false; renderForm(); }));
+    $('#day').onchange = (e) => { if (e.target.value) { day = e.target.value; dayPicked = true; force = false; renderForm(); } };
+    $$('[data-q]').forEach((b) => (b.onclick = () => { day = b.dataset.q; dayPicked = true; force = false; renderForm(); }));
     if ($('#addTrip')) $('#addTrip').onclick = () => { trips.push(newTrip()); drawTrips(); setTimeout(() => { const c = $('#trips').lastElementChild; if (c) c.classList.add('ot-new'); c && c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); };
-    if ($('#cancel')) $('#cancel').onclick = () => { resetForm(); tab = 'rec'; renderApp(); };
+    if ($('#cancel')) $('#cancel').onclick = () => { restoreForm(); tab = 'rec'; renderApp(); };
+    if ($('#clr')) $('#clr').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = t('sure'); b.classList.add('primary'); return; } resetForm(); renderForm(); };
     $('#send').onclick = send;
     drawTrips();
   }
@@ -261,14 +312,14 @@
       const sp = span(tr.start, tr.end);
       const nd = sp && toMin(tr.end) <= toMin(tr.start);
       return `<div class="ot-trip${tr.err.dup ? ' ot-dup' : ''}" data-i="${i}">
-        <div class="ot-trip-h"><b><span class="ot-num">${i + 1}</span>${t('trip')}${sp ? ` <span class="muted small">${fmtH(sp[1] - sp[0])}</span>` : ''}</b>${trips.length > 1 ? `<button type="button" class="btn ghost sm" data-rm="${i}">${t('remove')}</button>` : ''}</div>
+        <div class="ot-trip-h"><b><span class="ot-num">${i + 1}</span>${t('trip')} <span class="muted small" data-dur>${sp ? fmtH(sp[1] - sp[0]) : ''}</span></b>${trips.length > 1 ? `<button type="button" class="btn ghost sm" data-rm="${i}">${t('remove')}</button>` : ''}</div>
         <div class="ot-times">
           <div class="field"><label>${t('start')}</label><input class="input ${tr.err.time && !tr.start ? 'ot-err' : ''}" type="time" data-f="start" value="${tr.start}"></div>
           <div class="field"><label>${t('end')}</label><input class="input ${tr.err.time && !tr.end ? 'ot-err' : ''}" type="time" data-f="end" value="${tr.end}"></div>
         </div>
-        ${nd ? `<div class="small" style="color:var(--amber);margin-top:6px">${t('next_day')}</div>` : ''}
-        ${tr.err.time ? `<div class="alert err" style="margin:8px 0 0">${t('need_times')}</div>` : ''}
-        ${tr.err.dup ? `<div class="alert err" style="margin:8px 0 0"><b>${t('dup_title')}</b></div>` : ''}
+        <div class="small${nd ? '' : ' hidden'}" data-nd style="color:var(--amber);margin-top:6px">${t('next_day')}</div>
+        ${tr.err.time ? `<div class="alert err" data-et style="margin:8px 0 0">${t('need_times')}</div>` : ''}
+        ${tr.err.dup ? `<div class="alert err" data-ed-dup style="margin:8px 0 0"><b>${t('dup_title')}</b></div>` : ''}
         <div class="ot-lbl">${t('route')}</div>
         <div class="ot-chips">${(S.routes || []).map((r) => `<button type="button" class="ot-chip ${tr.route === r.en ? 'on' : ''}" data-route="${esc(r.en)}">${esc(lang === 'ar' ? r.ar || r.en : r.en)}${lang !== 'ar' && r.ar ? `<small>${esc(r.ar)}</small>` : ''}</button>`).join('')}<button type="button" class="ot-chip ot-other ${tr.route === '__other' ? 'on' : ''}" data-route="__other">${t('other')}</button></div>
         ${tr.route === '__other' ? `<input class="input ot-slide ${tr.err.other ? 'ot-err' : ''}" data-f="routeOther" value="${esc(tr.routeOther)}" placeholder="${esc(t('other_route_ph'))}" style="margin-top:8px">` : ''}
@@ -284,7 +335,15 @@
       const tr = trips[+card.dataset.i];
       $$('[data-f]', card).forEach((inp) => {
         inp.oninput = () => { tr[inp.dataset.f] = inp.value; if (inp.dataset.f !== 'comment') force = false; total(); };
-        if (inp.dataset.f === 'start' || inp.dataset.f === 'end') inp.onchange = () => { tr.err.time = false; tr.err.dup = false; drawTrips(); };
+        if (inp.dataset.f === 'start' || inp.dataset.f === 'end') inp.onchange = () => {
+          // updated in place, so the time field being typed in keeps the cursor
+          const sp = span(tr.start, tr.end), drop = (q) => { const x = $(q, card); if (x) x.remove(); };
+          $('[data-dur]', card).textContent = sp ? fmtH(sp[1] - sp[0]) : '';
+          $('[data-nd]', card).classList.toggle('hidden', !(sp && toMin(tr.end) <= toMin(tr.start)));
+          if (inp.value) inp.classList.remove('ot-err');
+          if (sp) { tr.err.time = false; drop('[data-et]'); }
+          tr.err.dup = false; drop('[data-ed-dup]'); card.classList.remove('ot-dup');
+        };
       });
       $$('[data-route]', card).forEach((b) => (b.onclick = () => { tr.route = b.dataset.route; tr.err.route = false; tr.err.other = false; tr.err.dup = false; force = false; drawTrips(); if (tr.route === '__other') { const f = $(`.ot-trip[data-i="${card.dataset.i}"] [data-f=routeOther]`); f && f.focus(); } }));
       $$('[data-pass]', card).forEach((b) => (b.onclick = () => { const p = b.dataset.pass; tr.pass = tr.pass.includes(p) ? tr.pass.filter((x) => x !== p) : [...tr.pass, p]; b.classList.toggle('on'); }));
@@ -294,7 +353,7 @@
       const ga = $('[data-gadd]', card);
       if (ga) ga.onclick = () => { tr.guests.push(''); drawTrips(); const all = $$(`.ot-trip[data-i="${card.dataset.i}"] [data-g]`); all[all.length - 1].focus(); };
       const rm = $('[data-rm]', card);
-      if (rm) rm.onclick = () => { trips.splice(+rm.dataset.rm, 1); drawTrips(); };
+      if (rm) rm.onclick = () => { if (filled(tr) && !rm.dataset.sure) { rm.dataset.sure = '1'; rm.textContent = t('sure'); rm.style.color = 'var(--red)'; return; } trips.splice(+rm.dataset.rm, 1); drawTrips(); };
     });
     total();
   }
@@ -304,13 +363,17 @@
   }
 
   async function send() {
+    if (busy) return;
     let ok = true;
     trips.forEach((tr) => { const oth = tr.route === '__other' && !tr.routeOther.trim(); tr.err = { time: !tr.start || !tr.end, route: !tr.route || oth, other: oth }; if (tr.err.time || tr.err.route) ok = false; });
     drawTrips();
     if (!ok) { const e = $('.alert.err'); e && e.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     const btn = $('#send');
     btn.disabled = true; btn.textContent = t('sending');
-    const reset = () => { btn.disabled = false; btn.textContent = editing ? t('save') : t('submit'); };
+    saveDraft();
+    const wrap = $('.r-wrap');
+    busy = true; wrap.inert = true;   // nothing can be typed while sending, so nothing typed can be cleared by the answer
+    const reset = () => { busy = false; wrap.inert = false; btn.disabled = false; btn.textContent = editing ? t('save') : t('submit'); };
     const fail = (k) => { $('#rerr').innerHTML = `<div class="alert err">${esc(t(k))}</div>`; reset(); };
     const rows = trips.map((tr) => ({ work_date: day, start_time: tr.start, end_time: tr.end, route: routeOf(tr), passengers: paxOf(tr), comment: tr.comment.trim() || null, skip_id: editing || null }));
     try {
@@ -333,17 +396,18 @@
       if (editing) {
         const r = rows[0];
         await rpc('ot_update_entry', { p_token: sess.t, p_id: editing, p_work_date: r.work_date, p_start: r.start_time, p_end: r.end_time, p_route: r.route, p_passengers: r.passengers, p_comment: r.comment });
-        toast(t('saved'));
-        resetForm(); tab = 'rec'; renderApp();
+        busy = false; delete edits[editing];
+        restoreForm(); saveDraft(); tab = 'rec'; renderApp(); toast(t('saved'));
         return;
       }
       await rpc('ot_submit', { p_token: sess.t, p_rows: rows.map(({ skip_id, ...x }) => x) });
       done = { day, trips: trips.map((x) => ({ start: x.start, end: x.end, route: routeOf(x), pass: paxOf(x) })) };
+      busy = false; saveDraft();   // sent: the draft is no longer needed
       renderApp();
       window.scrollTo(0, 0);
     } catch (e) {
       if (!sess) return;
-      fail(/locked/.test(e.message || '') ? 'e_locked_edit' : 'e_generic');
+      fail(/locked/.test(e.message || '') ? 'e_locked_edit' : 'e_notsaved');
     }
   }
 
@@ -384,13 +448,18 @@
     $$('[data-cy]', pane).forEach((b) => (b.onclick = () => { const d = parseD(hcyc.start); hcyc = cycleOf(ymd(new Date(d.getFullYear(), d.getMonth() + +b.dataset.cy, d.getDate()))); renderRec(); }));
     $$('[data-ed]', pane).forEach((b) => (b.onclick = () => {
       const r = recRows.find((x) => x.id === b.dataset.ed);
-      editing = r.id; done = null; day = r.work_date; force = false;
-      trips = [tripFrom(r)];
+      if (editing !== r.id) {
+        // put aside what is open now, so nothing typed is lost
+        if (editing) { if (dirty()) edits[editing] = cur(); else delete edits[editing]; } else if (dirty()) stash = cur();
+        resetForm(); editing = r.id; day = r.work_date;
+        trips = [tripFrom(r)]; base = sig();
+        if (edits[r.id]) { useDraft(edits[r.id]); delete edits[r.id]; kept = true; }
+      }
       tab = 'new'; renderApp(); window.scrollTo(0, 0);
     }));
     $$('[data-dl]', pane).forEach((b) => (b.onclick = async () => {
       if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = t('sure'); b.classList.add('primary'); b.style.color = ''; return; }
-      try { await rpc('ot_delete_entry', { p_token: sess.t, p_id: b.dataset.dl }); toast(t('deleted')); renderRec(); } catch (e) { if (sess) toast(t(/locked/.test(e.message || '') ? 'e_locked_edit' : 'e_generic')); }
+      try { await rpc('ot_delete_entry', { p_token: sess.t, p_id: b.dataset.dl }); delete edits[b.dataset.dl]; if (editing === b.dataset.dl) restoreForm(); saveDraft(); toast(t('deleted')); renderRec(); } catch (e) { if (sess) toast(t(/locked/.test(e.message || '') ? 'e_locked_edit' : 'e_generic')); }
     }));
   }
 
@@ -415,9 +484,12 @@
       trips = [newTrip()];
       try { sess = JSON.parse(store.get('ot_sess') || 'null'); } catch (e) { sess = null; }
       if (sess && sess.t) {
-        const { data: s2 } = await sb.rpc('ot_session', { p_token: sess.t });
-        if (s2 && s2.driver) { sess.d = s2.driver; screen = s2.must_change ? 'setpw' : 'app'; }
+        // no answer from the server is not a sign out: only a clear "no" is
+        const { data: s2, error: e2 } = await net(sb.rpc('ot_session', { p_token: sess.t })).catch((x) => ({ error: x }));
+        if (e2) screen = 'app';
+        else if (s2 && s2.driver) { sess.d = s2.driver; screen = s2.must_change ? 'setpw' : 'app'; }
         else { sess = null; store.del('ot_sess'); }
+        if (sess && screen === 'app') loadDraft();
       }
       render();
     }
