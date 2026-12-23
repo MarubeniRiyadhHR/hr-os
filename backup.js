@@ -11,7 +11,7 @@
   add('en', {
     set_backup: 'Backup & export', bk_title: 'Backup & export',
     bk_intro: 'Free plans have no automatic database backup. Download a copy every week and keep it on the HR drive. Downloads do not use the plan storage.',
-    bk_last: 'Last backup', bk_side: 'Last backup', bk_open: 'Open backup', bk_log: 'Download history', bk_type: 'File', bk_when: 'Last downloaded', bk_who: 'By', bk_due_side: 'Backup due', bk_pick_t: 'Download a backup', bk_pick_d: 'Choose the formats you want. Everything in the system is included, with column names in English, Arabic and Japanese and employee names.', bk_dl: 'Download', bk_pick_none: 'Choose at least one format.', bk_never: 'Never', bk_days_ago: '{n} days ago', bk_today: 'Today',
+    bk_last: 'Last backup', bk_side: 'Last backup', bk_open: 'Open backup', bk_log: 'Download history', bk_type: 'File', bk_when: 'Last downloaded', bk_who: 'By', bk_due_side: 'Backup due', bk_pick_t: 'Download a backup', bk_pick_d: 'Choose the formats and the language. The Excel file is laid out for reading: colored headers, filters, real dates, a summary sheet and one sheet per section.', bk_dl: 'Download', bk_lang: 'File language', bk_pick_none: 'Choose at least one format.', bk_never: 'Never', bk_days_ago: '{n} days ago', bk_today: 'Today',
     bk_due: 'Weekly backup is due. Last backup: {when}.', bk_now: 'Back up now', bk_later: 'Later',
     bk_full: 'Full backup', bk_full_d: 'Every table, one sheet each, plus a summary sheet. Use this one for the weekly backup.',
     bk_excel: 'Excel (.xlsx)', bk_csv: 'CSV files (.zip)', bk_csv_d: 'One CSV per table, opens in any program.',
@@ -30,7 +30,7 @@
   add('ar', {
     set_backup: 'النسخ الاحتياطي والتصدير', bk_title: 'النسخ الاحتياطي والتصدير',
     bk_intro: 'الباقة المجانية ما فيها نسخ احتياطي تلقائي لقاعدة البيانات. نزّل نسخة كل أسبوع واحفظها في مجلد الموارد البشرية. التحميل ما ينقص من مساحة الباقة.',
-    bk_last: 'آخر نسخة', bk_side: 'آخر نسخة احتياطية', bk_open: 'افتح النسخ الاحتياطي', bk_log: 'سجل التحميل', bk_type: 'الملف', bk_when: 'آخر تحميل', bk_who: 'بواسطة', bk_due_side: 'حان وقت النسخة', bk_pick_t: 'تحميل نسخة احتياطية', bk_pick_d: 'اختاري الصيغ اللي تبينها. النسخة فيها كل بيانات النظام، وأسماء الأعمدة بالإنجليزي والعربي والياباني، مع أسماء الموظفين.', bk_dl: 'تحميل', bk_pick_none: 'اختاري صيغة وحدة على الأقل.', bk_never: 'ما فيه', bk_days_ago: 'قبل {n} يوم', bk_today: 'اليوم',
+    bk_last: 'آخر نسخة', bk_side: 'آخر نسخة احتياطية', bk_open: 'افتح النسخ الاحتياطي', bk_log: 'سجل التحميل', bk_type: 'الملف', bk_when: 'آخر تحميل', bk_who: 'بواسطة', bk_due_side: 'حان وقت النسخة', bk_pick_t: 'تحميل نسخة احتياطية', bk_pick_d: 'اختاري الصيغ واللغة. ملف الإكسل مرتب للقراءة: عناوين ملونة، فلاتر، تواريخ واضحة، ورقة ملخص، وورقة لكل قسم.', bk_dl: 'تحميل', bk_lang: 'لغة الملف', bk_pick_none: 'اختاري صيغة وحدة على الأقل.', bk_never: 'ما فيه', bk_days_ago: 'قبل {n} يوم', bk_today: 'اليوم',
     bk_due: 'حان وقت النسخة الأسبوعية. آخر نسخة: {when}.', bk_now: 'انسخ الحين', bk_later: 'لاحقاً',
     bk_full: 'نسخة كاملة', bk_full_d: 'كل الجداول، كل جدول في ورقة، مع ورقة ملخص. هذي اللي تستخدم للنسخة الأسبوعية.',
     bk_excel: 'إكسل (.xlsx)', bk_csv: 'ملفات CSV (مضغوطة)', bk_csv_d: 'ملف CSV لكل جدول، ينفتح في أي برنامج.',
@@ -49,7 +49,7 @@
   add('ja', {
     set_backup: 'バックアップと出力', bk_title: 'バックアップと出力',
     bk_intro: '無料プランにはデータベースの自動バックアップがありません。毎週コピーをダウンロードし、人事のフォルダに保管してください。ダウンロードはプランの容量を使いません。',
-    bk_last: '前回のバックアップ', bk_side: '前回のバックアップ', bk_open: 'バックアップを開く', bk_log: 'ダウンロード履歴', bk_type: 'ファイル', bk_when: '最終ダウンロード', bk_who: '実行者', bk_due_side: 'バックアップ時期です', bk_pick_t: 'バックアップをダウンロード', bk_pick_d: '必要な形式を選んでください。システムの全データを、英語・アラビア語・日本語の列名と社員名付きで保存します。', bk_dl: 'ダウンロード', bk_pick_none: '形式を1つ以上選んでください。', bk_never: 'なし', bk_days_ago: '{n}日前', bk_today: '今日',
+    bk_last: '前回のバックアップ', bk_side: '前回のバックアップ', bk_open: 'バックアップを開く', bk_log: 'ダウンロード履歴', bk_type: 'ファイル', bk_when: '最終ダウンロード', bk_who: '実行者', bk_due_side: 'バックアップ時期です', bk_pick_t: 'バックアップをダウンロード', bk_pick_d: '形式と言語を選んでください。Excelは読みやすい形式です：色付きの見出し、フィルター、日付、概要シート、項目ごとのシート。', bk_dl: 'ダウンロード', bk_lang: 'ファイルの言語', bk_pick_none: '形式を1つ以上選んでください。', bk_never: 'なし', bk_days_ago: '{n}日前', bk_today: '今日',
     bk_due: '週次バックアップの時期です。前回: {when}。', bk_now: '今すぐバックアップ', bk_later: '後で',
     bk_full: '完全バックアップ', bk_full_d: '全テーブルを1シートずつ、概要シート付きで出力します。週次バックアップはこちらを使います。',
     bk_excel: 'Excel（.xlsx）', bk_csv: 'CSVファイル（.zip）', bk_csv_d: 'テーブルごとにCSV1件。どのソフトでも開けます。',
@@ -137,7 +137,7 @@
     const hasEmp = cols.includes('employee_id');
     const out = [];
     const H = [];
-    const hd = (c) => { const x = COLS[c]; return x ? `${head(c)} | ${x[0]} | ${x[1]}` : head(c); };
+    const hd = (c) => { const x = COLS[c]; const lg = lang(); return x && lg === 'ar' ? x[0] : x && lg === 'ja' ? x[1] : head(c); };
     const en = (id) => { const e = emps.find((x) => x.id === id); return e ? e.full_name_en || '' : ''; };
     const ar = (id) => { const e = emps.find((x) => x.id === id); return e ? e.full_name_ar || '' : ''; };
     cols.forEach((c) => { H.push(hd(c)); if (c === 'employee_id' && hasEmp) { H.push(hd('employee_name')); H.push(hd('employee_name_ar')); } });
@@ -251,6 +251,199 @@
     download(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `HR-OS-Backup-${stamp()}.xlsx`);
   }
 
+  // ------------------------------------------------------------ Excel (styled, one language)
+  const EXCELJS_URL = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+  const XT = {
+    en: {
+      sum: 'Summary', emp: 'Employees', lv: 'Leave & Trips', ot: 'Overtime', ots: 'Overtime by Staff', lt: 'Leave Types', hol: 'Holidays', usr: 'Users', log: 'Change Log',
+      title: 'HR OS Backup', branch: 'Marubeni Corporation . Riyadh Branch', gen: 'Generated', by: 'Prepared by', recs: '{n} records',
+      k_head: 'Active employees', k_leave: 'Leave days taken this year', k_trips: 'Business trips this year', k_pend: 'Requests waiting for approval', k_ot: 'Overtime trips this year', k_oth: 'Overtime hours this year',
+      contents: 'What is in this file', sheet: 'Sheet', rows: 'Records', note: 'Tip: every sheet has filters on the header row. Click the arrow to sort or filter.',
+      empno: 'Emp. No.', name: 'Name', name_ar: 'Name (Arabic)', job: 'Job Title', dept: 'Department', nat: 'Nationality', email: 'Email', phone: 'Phone', hire: 'Hire Date', ctype: 'Contract Type', cend: 'Contract End', lpy: 'Annual Leave / Year', status: 'Status',
+      active: 'Active', removed: 'Removed', ref: 'Ref.', employee: 'Employee', type: 'Type', scope: 'Domestic / Overseas', from: 'From', to: 'To', days: 'Days', dest: 'Destination', purpose: 'Purpose', bb: 'Balance Before', ba: 'Balance After', adv: 'Advance (SAR)', via: 'Submitted By', reason: 'Rejection Reason', notes: 'Notes', created: 'Submitted On',
+      domestic: 'Domestic', overseas: 'Overseas', v_upload: 'Uploaded form', v_form: 'Filled online', v_hr: 'HR',
+      date: 'Date', day: 'Day', staff: 'Staff', start: 'Start', end: 'End', dur: 'Duration', shift: 'Shift', route: 'Where to', pax: 'Passengers', comment: 'Comment', source: 'Entered By', morning: 'Morning', evening: 'Evening', s_staff: 'Staff', s_hr: 'HR',
+      trips: 'Trips', total: 'Total Hours', first: 'First Trip', last: 'Last Trip', total_row: 'Total',
+      code: 'Code', name_en: 'Name (English)', name_ja: 'Name (Japanese)', deducts: 'Deducts Balance', shown: 'Shown in Lists', yes: 'Yes', no: 'No',
+      hname: 'Holiday', role: 'Role', backup: 'Backup', time: 'Time', user: 'User', action: 'Action', table: 'Section', record: 'Record'
+    },
+    ar: {
+      sum: 'الملخص', emp: 'الموظفين', lv: 'الإجازات والانتدابات', ot: 'العمل الإضافي', ots: 'العمل الإضافي لكل موظف', lt: 'أنواع الإجازات', hol: 'العطل الرسمية', usr: 'المستخدمين', log: 'سجل التغييرات',
+      title: 'نسخة احتياطية HR OS', branch: 'شركة ماروبيني . فرع الرياض', gen: 'تاريخ الإصدار', by: 'إعداد', recs: '{n} سجل',
+      k_head: 'الموظفين النشطين', k_leave: 'أيام الإجازات هذي السنة', k_trips: 'الانتدابات هذي السنة', k_pend: 'طلبات بانتظار الموافقة', k_ot: 'مشاوير العمل الإضافي هذي السنة', k_oth: 'ساعات العمل الإضافي هذي السنة',
+      contents: 'محتوى الملف', sheet: 'الورقة', rows: 'عدد السجلات', note: 'ملاحظة: كل ورقة فيها فلتر في صف العناوين. اضغطي السهم عشان ترتبين أو تفلترين.',
+      empno: 'الرقم الوظيفي', name: 'الاسم', name_ar: 'الاسم بالعربي', job: 'المسمى الوظيفي', dept: 'القسم', nat: 'الجنسية', email: 'الإيميل', phone: 'الجوال', hire: 'تاريخ التعيين', ctype: 'نوع العقد', cend: 'نهاية العقد', lpy: 'الإجازة السنوية', status: 'الحالة',
+      active: 'نشط', removed: 'محذوف من القائمة', ref: 'المرجع', employee: 'الموظف', type: 'النوع', scope: 'داخلي / خارجي', from: 'من', to: 'إلى', days: 'الأيام', dest: 'الوجهة', purpose: 'الغرض', bb: 'الرصيد قبل', ba: 'الرصيد بعد', adv: 'السلفة (ريال)', via: 'طريقة التقديم', reason: 'سبب الرفض', notes: 'ملاحظات', created: 'تاريخ التقديم',
+      domestic: 'داخلي', overseas: 'خارجي', v_upload: 'رفع نموذج', v_form: 'تعبئة من النظام', v_hr: 'الموارد البشرية',
+      date: 'التاريخ', day: 'اليوم', staff: 'الموظف', start: 'البداية', end: 'النهاية', dur: 'المدة', shift: 'الفترة', route: 'الوجهة', pax: 'الركاب', comment: 'ملاحظة', source: 'أدخله', morning: 'صباحي', evening: 'مسائي', s_staff: 'الموظف', s_hr: 'الموارد البشرية',
+      trips: 'المشاوير', total: 'مجموع الساعات', first: 'أول مشوار', last: 'آخر مشوار', total_row: 'المجموع',
+      code: 'الرمز', name_en: 'الاسم بالإنجليزي', name_ja: 'الاسم بالياباني', deducts: 'يخصم من الرصيد', shown: 'ظاهر في القوائم', yes: 'نعم', no: 'لا',
+      hname: 'العطلة', role: 'الدور', backup: 'بديل', time: 'الوقت', user: 'المستخدم', action: 'الإجراء', table: 'القسم', record: 'السجل'
+    },
+    ja: {
+      sum: '概要', emp: '社員', lv: '休暇・出張', ot: '残業', ots: 'スタッフ別残業', lt: '休暇の種類', hol: '祝日', usr: 'ユーザー', log: '変更履歴',
+      title: 'HR OS バックアップ', branch: '丸紅株式会社 . リヤド支店', gen: '作成日', by: '作成者', recs: '{n}件',
+      k_head: '在籍社員', k_leave: '今年の休暇取得日数', k_trips: '今年の出張', k_pend: '承認待ちの申請', k_ot: '今年の残業（運転回数）', k_oth: '今年の残業時間',
+      contents: 'このファイルの内容', sheet: 'シート', rows: '件数', note: 'ヒント：各シートの見出し行にフィルターがあります。矢印で並べ替え・絞り込みができます。',
+      empno: '社員番号', name: '氏名', name_ar: '氏名（アラビア語）', job: '役職', dept: '部署', nat: '国籍', email: 'メール', phone: '電話番号', hire: '入社日', ctype: '契約種別', cend: '契約終了日', lpy: '年間休暇日数', status: '状況',
+      active: '在籍', removed: 'リストから削除', ref: '参照番号', employee: '社員', type: '種類', scope: '国内 / 海外', from: '開始', to: '終了', days: '日数', dest: '行き先', purpose: '目的', bb: '残日数（前）', ba: '残日数（後）', adv: '前借（SAR）', via: '提出方法', reason: '却下理由', notes: '備考', created: '申請日',
+      domestic: '国内', overseas: '海外', v_upload: '申請書アップロード', v_form: 'オンライン入力', v_hr: '人事',
+      date: '日付', day: '曜日', staff: 'スタッフ', start: '開始', end: '終了', dur: '時間', shift: '時間帯', route: '行き先', pax: '同乗者', comment: 'コメント', source: '入力者', morning: '午前', evening: '午後・夜', s_staff: '本人', s_hr: '人事',
+      trips: '運転回数', total: '合計時間', first: '最初', last: '最後', total_row: '合計',
+      code: 'コード', name_en: '名前（英語）', name_ja: '名前（日本語）', deducts: '残日数から差引', shown: 'リストに表示', yes: 'はい', no: 'いいえ',
+      hname: '祝日名', role: '役割', backup: '代理', time: '日時', user: 'ユーザー', action: '操作', table: '区分', record: 'レコード'
+    }
+  };
+  const RED = 'FFC8102E', INK = 'FF1F2430', MUTED = 'FF6B7280', LINE = 'FFE6E8EE', ZEBRA = 'FFF8F9FB';
+  const TONE = { green: ['FFE7F6EC', 'FF166534'], amber: ['FFFFF4D6', 'FF92400E'], red: ['FFFDE7EA', 'FF9F1239'], blue: ['FFE6F0FB', 'FF1E4E8C'], grey: ['FFF1F2F5', 'FF4B5563'], yellow: ['FFFFF6D9', 'FF7A5B00'] };
+  const toDate = (s) => { if (!s) return null; const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/); if (!m) return null; if (m[4] != null) { const d = new Date(s); return isNaN(d) ? null : new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes())); } return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); };
+  const hm = (s) => (s ? String(s).slice(0, 5) : '');
+  const mins = (a, b) => { if (!a || !b) return 0; const [h1, m1] = a.split(':').map(Number), [h2, m2] = b.split(':').map(Number); let x = h2 * 60 + m2 - (h1 * 60 + m1); if (x < 0) x += 1440; return x; };
+
+  async function exportExcelStyled(d, lg) {
+    await loadLib('exceljs', EXCELJS_URL);
+    const X = XT[lg] || XT.en;
+    const rtl = lg === 'ar';
+    const font = lg === 'ja' ? 'Yu Gothic UI' : lg === 'ar' ? 'Segoe UI' : 'Calibri';
+    const wb = new window.ExcelJS.Workbook();
+    wb.creator = AUTHOR; wb.lastModifiedBy = AUTHOR; wb.company = COMPANY; wb.title = 'HR OS Backup ' + stamp(); wb.created = new Date(); wb.modified = new Date();
+    const emps = d.employees || [];
+    const ename = (id) => { const e = emps.find((x) => x.id === id); if (!e) return ''; return lg === 'ar' ? e.full_name_ar || e.full_name_en : e.full_name_en || e.full_name_ar || ''; };
+    const yn = (b) => (b ? X.yes : X.no);
+    const dayName = (dt) => (dt ? dt.toLocaleDateString(loc(), { weekday: 'long', timeZone: 'UTC' }) : '');
+    const genAt = new Date();
+    const sheetsMade = [];
+
+    // one styled data sheet
+    function sheet(title, cols, rows, opt) {
+      opt = opt || {};
+      const ws = wb.addWorksheet(title.slice(0, 31), { views: [{ rightToLeft: rtl, state: 'frozen', ySplit: 4, showGridLines: false }], properties: { tabColor: { argb: opt.tab || RED } } });
+      ws.columns = cols.map((c) => ({ key: c.k, width: c.w || 16 }));
+      const n = cols.length;
+      ws.mergeCells(1, 1, 1, Math.max(n, 2));
+      const t1 = ws.getCell(1, 1); t1.value = title; t1.font = { name: font, size: 18, bold: true, color: { argb: INK } }; t1.alignment = { vertical: 'middle', horizontal: rtl ? 'right' : 'left' };
+      ws.getRow(1).height = 32;
+      ws.mergeCells(2, 1, 2, Math.max(n, 2));
+      const t2 = ws.getCell(2, 1); t2.value = `${X.branch}   .   ${X.gen}: ${genAt.toLocaleDateString(loc(), { day: 'numeric', month: 'short', year: 'numeric' })}   .   ${X.recs.replace('{n}', rows.length)}`; t2.font = { name: font, size: 10, color: { argb: MUTED } }; t2.alignment = { horizontal: rtl ? 'right' : 'left' };
+      ws.getRow(3).height = 8;
+      const hr = ws.getRow(4);
+      cols.forEach((c, i) => { const cell = hr.getCell(i + 1); cell.value = c.h; cell.font = { name: font, size: 11, bold: true, color: { argb: 'FFFFFFFF' } }; cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: RED } }; cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true }; cell.border = { bottom: { style: 'thin', color: { argb: RED } } }; });
+      hr.height = 30;
+      rows.forEach((r, ri) => {
+        const row = ws.getRow(5 + ri);
+        cols.forEach((c, i) => {
+          const cell = row.getCell(i + 1);
+          let v = r[c.k];
+          cell.value = v == null || v === '' ? null : v;
+          cell.font = { name: font, size: 11, color: { argb: INK }, bold: !!c.bold };
+          cell.alignment = { vertical: 'middle', horizontal: c.al || (rtl ? 'right' : 'left'), wrapText: !!c.wrap };
+          if (c.fmt) cell.numFmt = c.fmt;
+          cell.border = { bottom: { style: 'hair', color: { argb: LINE } } };
+          if (ri % 2 === 1) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ZEBRA } };
+          if (c.tone && r['_' + c.k]) { const tn = TONE[r['_' + c.k]]; if (tn) { cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: tn[0] } }; cell.font = { name: font, size: 11, bold: true, color: { argb: tn[1] } }; cell.alignment = { vertical: 'middle', horizontal: 'center' }; } }
+        });
+        row.height = 22;
+      });
+      if (opt.total) {
+        const row = ws.getRow(5 + rows.length);
+        cols.forEach((c, i) => { const cell = row.getCell(i + 1); const v = opt.total[c.k]; cell.value = v == null ? null : v; cell.font = { name: font, size: 11, bold: true, color: { argb: INK } }; if (c.fmt) cell.numFmt = c.fmt; cell.alignment = { vertical: 'middle', horizontal: c.al || (rtl ? 'right' : 'left') }; cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFDECEF' } }; cell.border = { top: { style: 'thin', color: { argb: RED } } }; });
+        row.height = 24;
+      }
+      if (rows.length) ws.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4 + rows.length, column: n } };
+      ws.pageSetup = { orientation: n > 7 ? 'landscape' : 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9, printTitlesRow: '4:4', margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 } };
+      ws.headerFooter = { oddFooter: `&L${X.branch}&R&P / &N` };
+      sheetsMade.push([title, rows.length]);
+      return ws;
+    }
+    const D = 'dd mmm yyyy', DT = 'dd mmm yyyy  hh:mm';
+
+    // employees
+    const empRows = emps.slice().sort((a, b) => String(a.full_name_en || '').localeCompare(String(b.full_name_en || ''))).map((e) => ({
+      empno: e.emp_no || '', name: e.full_name_en || '', name_ar: e.full_name_ar || '', job: e.job_title || '', dept: e.department || '', nat: e.nationality || '', email: e.email || '', phone: e.phone || '',
+      hire: toDate(e.hire_date), ctype: e.contract_type ? (t('ct_' + e.contract_type) !== 'ct_' + e.contract_type ? t('ct_' + e.contract_type) : e.contract_type) : '', cend: toDate(e.contract_end), lpy: e.leave_per_year == null ? null : Number(e.leave_per_year),
+      status: e.status === 'terminated' ? X.removed : X.active, _status: e.status === 'terminated' ? 'grey' : 'green'
+    }));
+    // leave & trips
+    const toneOf = (s) => (s === 'approved' ? 'green' : s === 'rejected' ? 'red' : s === 'cancelled' ? 'grey' : /^pending/.test(s || '') ? 'amber' : '');
+    const viaOf = (v) => (v === 'upload' ? X.v_upload : v === 'form' || v === 'online' ? X.v_form : v === 'hr' ? X.v_hr : v || '');
+    const lvRows = (d.leave_requests || []).slice().sort((a, b) => String(b.start_date || '').localeCompare(String(a.start_date || ''))).map((l) => ({
+      ref: l.tracking_code || '', employee: ename(l.employee_id), type: kindLabel(l.kind), scope: l.kind === 'business_trip' ? (l.trip_scope === 'international' || l.trip_scope === 'overseas' ? X.overseas : l.trip_scope ? X.domestic : '') : '',
+      from: toDate(l.start_date), to: toDate(l.end_date), days: l.days == null ? null : Number(l.days), status: stageLabel(l.status), _status: toneOf(l.status), dest: l.destination || '', purpose: l.purpose || '',
+      bb: l.balance_before == null ? null : Number(l.balance_before), ba: l.balance_after == null ? null : Number(l.balance_after), adv: l.advance_amount == null ? null : Number(l.advance_amount),
+      via: viaOf(l.submitted_via), reason: l.rejection_reason || '', notes: l.notes || '', created: toDate(l.created_at)
+    }));
+    // overtime
+    const ot = (d.ot_entries || []).slice().sort((a, b) => String(b.work_date).localeCompare(String(a.work_date)) || String(a.driver).localeCompare(String(b.driver)) || String(a.start_time).localeCompare(String(b.start_time)));
+    const otRows = ot.map((o) => { const dt = toDate(o.work_date); const m = mins(hm(o.start_time), hm(o.end_time)); const am = parseInt(String(o.start_time || '0'), 10) < 12; return {
+      date: dt, day: dayName(dt), staff: o.driver || '', start: hm(o.start_time), end: hm(o.end_time), dur: m / 1440, shift: am ? X.morning : X.evening, _shift: am ? 'yellow' : 'blue',
+      route: o.route || '', pax: Array.isArray(o.passengers) ? o.passengers.join(', ') : o.passengers || '', comment: o.comment || '', source: o.source === 'hr' ? X.s_hr : X.s_staff
+    }; });
+    const totalMin = ot.reduce((a, o) => a + mins(hm(o.start_time), hm(o.end_time)), 0);
+    const byStaff = {};
+    ot.forEach((o) => { const k = o.driver || '-'; const b = (byStaff[k] = byStaff[k] || { staff: k, trips: 0, m: 0, first: null, last: null }); b.trips++; b.m += mins(hm(o.start_time), hm(o.end_time)); if (!b.first || o.work_date < b.first) b.first = o.work_date; if (!b.last || o.work_date > b.last) b.last = o.work_date; });
+    const otsRows = Object.values(byStaff).sort((a, b) => b.m - a.m).map((b) => ({ staff: b.staff, trips: b.trips, total: b.m / 1440, first: toDate(b.first), last: toDate(b.last) }));
+
+    // summary
+    const s = summarize(d);
+    const y = String(new Date().getFullYear());
+    const otY = ot.filter((o) => String(o.work_date || '').slice(0, 4) === y);
+    const otYm = otY.reduce((a, o) => a + mins(hm(o.start_time), hm(o.end_time)), 0);
+    {
+      const ws = wb.addWorksheet(X.sum.slice(0, 31), { views: [{ rightToLeft: rtl, showGridLines: false }], properties: { tabColor: { argb: INK } } });
+      ws.columns = [{ width: 4 }, { width: 44 }, { width: 22 }, { width: 4 }, { width: 44 }, { width: 22 }];
+      ws.pageSetup = { orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 1, paperSize: 9 };
+      ws.mergeCells('B2:F2'); const a = ws.getCell('B2'); a.value = X.title; a.font = { name: font, size: 22, bold: true, color: { argb: RED } }; ws.getRow(2).height = 36;
+      ws.mergeCells('B3:F3'); const b = ws.getCell('B3'); b.value = X.branch; b.font = { name: font, size: 12, color: { argb: MUTED } };
+      ws.mergeCells('B4:F4'); const c = ws.getCell('B4'); c.value = `${X.gen}: ${genAt.toLocaleString(loc(), { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}   .   ${X.by}: ${AUTHOR}`; c.font = { name: font, size: 10, color: { argb: MUTED } };
+      const kpis = [[X.k_head, s.headcount, '0'], [X.k_pend, s.pending.length, '0'], [X.k_leave, s.leaveDays, '0.##'], [X.k_trips, s.trips, '0'], [X.k_ot, otY.length, '0'], [X.k_oth, otYm / 1440, '[h]:mm']];
+      kpis.forEach((k, i) => {
+        const r = 6 + Math.floor(i / 2) * 3, col = i % 2 === 0 ? 2 : 5;
+        ws.mergeCells(r, col, r, col + 1); ws.mergeCells(r + 1, col, r + 1, col + 1);
+        const l = ws.getCell(r, col), v = ws.getCell(r + 1, col);
+        l.value = k[0]; l.font = { name: font, size: 10, color: { argb: MUTED } };
+        v.value = k[1]; v.numFmt = k[2]; v.font = { name: font, size: 24, bold: true, color: { argb: INK } }; v.alignment = { horizontal: rtl ? 'right' : 'left' };
+        [l, v].forEach((x) => (x.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF5F6' } }));
+        l.border = { top: { style: 'medium', color: { argb: RED } } };
+        ws.getRow(r).height = 22; ws.getRow(r + 1).height = 36;
+      });
+      const r0 = 16;
+      ws.getCell(r0, 2).value = X.contents; ws.getCell(r0, 2).font = { name: font, size: 14, bold: true, color: { argb: INK } };
+      ws.getCell(r0 + 1, 2).value = X.sheet; ws.getCell(r0 + 1, 3).value = X.rows;
+      [2, 3].forEach((cc) => { const x = ws.getCell(r0 + 1, cc); x.font = { name: font, bold: true, color: { argb: 'FFFFFFFF' } }; x.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: RED } }; x.alignment = { horizontal: 'center' }; });
+      ws.__contentsRow = r0 + 2;
+      ws.__note = X.note;
+      wb.__sum = ws;
+    }
+
+    sheet(X.emp, [{ k: 'empno', h: X.empno, w: 11, al: 'center' }, { k: 'name', h: X.name, w: 28, bold: true }, { k: 'name_ar', h: X.name_ar, w: 24 }, { k: 'job', h: X.job, w: 24 }, { k: 'dept', h: X.dept, w: 18 }, { k: 'nat', h: X.nat, w: 14 }, { k: 'email', h: X.email, w: 30 }, { k: 'phone', h: X.phone, w: 16 }, { k: 'hire', h: X.hire, w: 14, fmt: D, al: 'center' }, { k: 'ctype', h: X.ctype, w: 14 }, { k: 'cend', h: X.cend, w: 14, fmt: D, al: 'center' }, { k: 'lpy', h: X.lpy, w: 12, al: 'center' }, { k: 'status', h: X.status, w: 16, tone: 1 }], empRows);
+    sheet(X.lv, [{ k: 'ref', h: X.ref, w: 12, al: 'center' }, { k: 'employee', h: X.employee, w: 26, bold: true }, { k: 'type', h: X.type, w: 20 }, { k: 'scope', h: X.scope, w: 14, al: 'center' }, { k: 'from', h: X.from, w: 14, fmt: D, al: 'center' }, { k: 'to', h: X.to, w: 14, fmt: D, al: 'center' }, { k: 'days', h: X.days, w: 8, al: 'center', fmt: '0.##' }, { k: 'status', h: X.status, w: 16, tone: 1 }, { k: 'dest', h: X.dest, w: 18 }, { k: 'purpose', h: X.purpose, w: 26, wrap: true }, { k: 'bb', h: X.bb, w: 12, al: 'center', fmt: '0.##' }, { k: 'ba', h: X.ba, w: 12, al: 'center', fmt: '0.##' }, { k: 'adv', h: X.adv, w: 13, fmt: '#,##0.00', al: 'center' }, { k: 'via', h: X.via, w: 16 }, { k: 'reason', h: X.reason, w: 24, wrap: true }, { k: 'notes', h: X.notes, w: 24, wrap: true }, { k: 'created', h: X.created, w: 18, fmt: DT, al: 'center' }], lvRows);
+    sheet(X.ot, [{ k: 'date', h: X.date, w: 14, fmt: D, al: 'center' }, { k: 'day', h: X.day, w: 12 }, { k: 'staff', h: X.staff, w: 16, bold: true }, { k: 'start', h: X.start, w: 9, al: 'center' }, { k: 'end', h: X.end, w: 9, al: 'center' }, { k: 'dur', h: X.dur, w: 10, fmt: '[h]:mm', al: 'center' }, { k: 'shift', h: X.shift, w: 11, tone: 1 }, { k: 'route', h: X.route, w: 16 }, { k: 'pax', h: X.pax, w: 24, wrap: true }, { k: 'comment', h: X.comment, w: 26, wrap: true }, { k: 'source', h: X.source, w: 14 }], otRows, { tab: 'FF1E4E8C', total: { date: X.total_row, dur: totalMin / 1440 } });
+    sheet(X.ots, [{ k: 'staff', h: X.staff, w: 20, bold: true }, { k: 'trips', h: X.trips, w: 10, al: 'center' }, { k: 'total', h: X.total, w: 14, fmt: '[h]:mm', al: 'center' }, { k: 'first', h: X.first, w: 14, fmt: D, al: 'center' }, { k: 'last', h: X.last, w: 14, fmt: D, al: 'center' }], otsRows, { tab: 'FF1E4E8C', total: { staff: X.total_row, trips: ot.length, total: totalMin / 1440 } });
+    const lname = (r) => (lg === 'ar' ? r.name_ar || r.name_en : lg === 'ja' ? r.name_ja || r.name_en : r.name_en);
+    sheet(X.lt, [{ k: 'code', h: X.code, w: 18 }, { k: 'name', h: X.name, w: 24, bold: true }, { k: 'name_en', h: X.name_en, w: 24 }, { k: 'name_ar', h: X.name_ar, w: 22 }, { k: 'name_ja', h: X.name_ja, w: 18 }, { k: 'deducts', h: X.deducts, w: 14, al: 'center' }, { k: 'shown', h: X.shown, w: 14, al: 'center' }],
+      (d.leave_types || []).map((r) => ({ code: r.code, name: lname(r), name_en: r.name_en || '', name_ar: r.name_ar || '', name_ja: r.name_ja || '', deducts: yn(r.deducts_balance), shown: yn(r.active !== false) })), { tab: 'FF6B7280' });
+    sheet(X.hol, [{ k: 'date', h: X.date, w: 16, fmt: D, al: 'center' }, { k: 'day', h: X.day, w: 14 }, { k: 'hname', h: X.hname, w: 34, bold: true }], (d.holidays || []).map((h) => { const dt = toDate(h.day); return { date: dt, day: dayName(dt), hname: h.name || '' }; }), { tab: 'FF6B7280' });
+    sheet(X.usr, [{ k: 'name', h: X.name, w: 28, bold: true }, { k: 'email', h: X.email, w: 32 }, { k: 'role', h: X.role, w: 20 }, { k: 'backup', h: X.backup, w: 10, al: 'center' }],
+      (d.profiles || []).map((p) => ({ name: p.full_name || '', email: p.email || '', role: t('role_' + p.role) !== 'role_' + p.role ? t('role_' + p.role) : p.role || '', backup: yn(p.is_backup) })), { tab: 'FF6B7280' });
+    sheet(X.log, [{ k: 'time', h: X.time, w: 20, fmt: DT, al: 'center' }, { k: 'user', h: X.user, w: 30 }, { k: 'action', h: X.action, w: 14 }, { k: 'table', h: X.table, w: 20 }, { k: 'record', h: X.record, w: 38 }],
+      (d.audit_log || []).slice().sort((a, b) => String(b.at).localeCompare(String(a.at))).map((r) => ({ time: toDate(r.at), user: r.actor_email || '', action: r.action || '', table: r.table_name || '', record: r.record_id || '' })), { tab: 'FF6B7280' });
+
+    // contents table on the summary
+    const ws = wb.__sum;
+    let rr = ws.__contentsRow;
+    sheetsMade.forEach(([n, c], i) => {
+      const a = ws.getCell(rr, 2), b = ws.getCell(rr, 3);
+      a.value = { text: n, hyperlink: `#'${n.slice(0, 31).replace(/'/g, "''")}'!A1` }; a.font = { name: font, size: 11, color: { argb: 'FF1E4E8C' }, underline: true };
+      b.value = c; b.font = { name: font, size: 11, bold: true, color: { argb: INK } }; b.alignment = { horizontal: 'center' };
+      if (i % 2 === 1) [a, b].forEach((x) => (x.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ZEBRA } }));
+      rr++;
+    });
+    ws.mergeCells(rr + 1, 2, rr + 1, 6); const nt = ws.getCell(rr + 1, 2); nt.value = ws.__note; nt.font = { name: font, size: 10, italic: true, color: { argb: MUTED } };
+    delete wb.__sum;
+    const buf = await wb.xlsx.writeBuffer();
+    download(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `HR-OS-Backup-${stamp()}-${lg.toUpperCase()}.xlsx`);
+  }
+
   async function exportCSV(d) {
     await loadLib('zip', ZIP_URL);
     const zip = new window.JSZip();
@@ -261,7 +454,7 @@
     }
     zip.file('README.txt', `HR OS | Marubeni Riyadh Branch | 丸紅 リヤド支店\r\nBackup date | تاريخ النسخة | バックアップ日: ${today()}\r\nPrepared by | إعداد | 作成者: ${AUTHOR}\r\nColumn names are in English, Arabic and Japanese.\r\nأسماء الأعمدة بالإنجليزي والعربي والياباني.\r\n列名は英語・アラビア語・日本語で表示しています。\r\n`);
     const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
-    download(blob, `HR-OS-Backup-CSV-${stamp()}.zip`);
+    download(blob, `HR-OS-Backup-CSV-${stamp()}-${lang().toUpperCase()}.zip`);
   }
 
   function exportPDF(d) {
@@ -380,20 +573,26 @@
   }
   const C_BRANCH = () => 'Marubeni Riyadh Branch';
 
-  async function run(kind, btn) {
+  async function run(kind, btn, lg) {
     const old = btn ? btn.innerHTML : '';
+    const keepLang = HR.S.lang;
+    lg = lg || 'en';
     if (btn) { btn.disabled = true; btn.innerHTML = esc(t('bk_working')); }
     try {
       const d = await gather();
-      if (kind === 'xlsx') await exportExcel(d);
+      HR.S.lang = lg;
+      if (kind === 'xlsx') await exportExcelStyled(d, lg);
       if (kind === 'csv') await exportCSV(d);
       if (kind === 'pdf') exportPDF(d);
       if (kind === 'pptx') await exportPPTX(d);
+      HR.S.lang = keepLang;
       await markDone(kind);
       HR.toast(t('bk_done'), 'ok');
     } catch (e) {
+      HR.S.lang = keepLang;
       HR.fail(e);
     } finally {
+      HR.S.lang = keepLang;
       if (btn) { btn.disabled = false; btn.innerHTML = old; }
     }
   }
@@ -436,14 +635,16 @@
         ${[['xlsx', t('bk_excel')], ['csv', t('bk_csv')], ['pdf', t('bk_pdf')], ['pptx', t('bk_pptx')]].map(([k, l]) => { const r = ((HR.S && HR.S.cfg && HR.S.cfg.last_backup_log) || {})[k] || (k === 'xlsx' && HR.S && HR.S.cfg && HR.S.cfg.last_backup_at ? { at: HR.S.cfg.last_backup_at } : null); return `<tr><td data-label="${esc(t('bk_type'))}"><b>${esc(l)}</b></td><td data-label="${esc(t('bk_when'))}">${esc(r ? fmtAt(r.at) : t('bk_never'))}</td><td data-label="${esc(t('bk_who'))}">${esc((r && r.by) || '-')}</td></tr>`; }).join('')}
         </tbody></table></div></div>`;
       body.querySelector('[data-pick]').onclick = () => HR.backup.pick();
-      body.querySelectorAll('[data-bk]').forEach((b) => (b.onclick = async () => { await run(b.dataset.bk, b); HR.backup.render(body); }));
+      body.querySelectorAll('[data-bk]').forEach((b) => (b.onclick = () => HR.backup.pick(b.dataset.bk)));
     },
-    pick() {
-      const opts = [['xlsx', t('bk_excel'), true], ['csv', t('bk_csv'), false], ['pdf', t('bk_pdf'), false], ['pptx', t('bk_pptx'), false]];
+    pick(only) {
+      const opts = [['xlsx', t('bk_excel'), !only || only === 'xlsx'], ['csv', t('bk_csv'), only === 'csv'], ['pdf', t('bk_pdf'), only === 'pdf'], ['pptx', t('bk_pptx'), only === 'pptx']];
+      const langs = [['en', 'English'], ['ar', 'عربي'], ['ja', '日本語']];
       const m = HR.modal({
         title: esc(t('bk_pick_t')),
         size: 'narrow',
-        body: `<p class="muted" style="margin:0 0 12px">${esc(t('bk_pick_d'))}</p><div style="display:grid;gap:10px">${opts.map(([k, l, on]) => `<label class="check" style="padding:10px 12px;border:1px solid #E5E7EB;border-radius:10px"><input type="checkbox" data-pk="${k}" ${on ? 'checked' : ''}> <b>${esc(l)}</b></label>`).join('')}</div>`,
+        body: `<p class="muted" style="margin:0 0 12px">${esc(t('bk_pick_d'))}</p><div style="display:grid;gap:10px">${opts.map(([k, l, on]) => `<label class="check" style="padding:10px 12px;border:1px solid #E5E7EB;border-radius:10px"><input type="checkbox" data-pk="${k}" ${on ? 'checked' : ''}> <b>${esc(l)}</b></label>`).join('')}</div>
+          <p style="margin:18px 0 8px;font-weight:700">${esc(t('bk_lang'))}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${langs.map(([k, l]) => `<label class="check" style="padding:9px 14px;border:1px solid #E5E7EB;border-radius:10px"><input type="radio" name="bklang" value="${k}" ${k === 'en' ? 'checked' : ''}> <b>${l}</b></label>`).join('')}</div>`,
         foot: `<button class="btn" data-n>${esc(t('bk_later'))}</button><button class="btn primary" data-y>${HR.ic('download')}${esc(t('bk_dl'))}</button>`
       });
       m.el.querySelector('[data-n]').onclick = () => m.close();
@@ -451,9 +652,10 @@
         const ks = [...m.el.querySelectorAll('[data-pk]:checked')].map((x) => x.dataset.pk);
         if (!ks.length) return HR.toast(t('bk_pick_none'), 'warn');
         const b = e.currentTarget;
-        for (const k of ks) await run(k, b);
+        const lg = (m.el.querySelector('[name="bklang"]:checked') || {}).value || 'en';
+        for (const k of ks) await run(k, b, lg);
         m.close();
-        const v = document.querySelector('#stabs button[data-t="backup"].on');
+        const v = document.querySelector('#stabs button[data-t="backup"]');
         if (v) v.click();
       };
     },
