@@ -74,6 +74,13 @@
   const token = new URLSearchParams(location.search).get('t') || '';
   let sb = null, d = null, fileUrl = null, result = null;
 
+  // the comment stays while this tab is open: after a language change, a failed send or a reload
+  let noteText = null;
+  const note = {
+    key: () => 'hr_note_' + token,
+    get: () => { if (noteText == null) { try { noteText = sessionStorage.getItem(note.key()) || ''; } catch (e) { noteText = ''; } } return noteText; },
+    set: (v) => { noteText = v; try { if (v) sessionStorage.setItem(note.key(), v); else sessionStorage.removeItem(note.key()); } catch (e) { /* ignore */ } }
+  };
   const setLang = (l) => { lang = l; try { localStorage.setItem('hr_lang', l); } catch (e) { /* ignore */ } document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; document.title = `${t('title')} | Marubeni`; };
   const name = (x) => (lang === 'ar' && x.name_ar ? x.name_ar : x.name_en);
   const kind = (x) => (lang === 'ar' ? x.kind_ar : lang === 'ja' ? x.kind_ja : x.kind_en);
@@ -111,7 +118,7 @@
       ${b ? `<h3 class="r-q" style="margin-top:16px">${t('bal')}</h3><div class="r-bal"><div><small>${t('bal_before')}</small><b>${avail}</b></div><div><small>${t('bal_this')}</small><b>-${d.days}</b></div><div><small>${t('bal_after')}</small><b style="color:${avail - d.days < 0 ? 'var(--red)' : 'var(--green)'}">${avail - d.days}</b></div></div>` : ''}
       <div style="margin:14px 0">${d.attachment ? `<a class="btn" id="dform" href="#" target="_blank" rel="noopener">${I.file}<span>${t('open_form')}</span></a>` : `<span class="muted small">${t('no_form')}</span>`}</div>
       ${hist ? `<h3 class="r-q">${t('history')}</h3><div class="r-steps">${hist}</div>` : ''}
-      <div class="field" style="margin-top:16px"><label>${t('comment')}</label><textarea class="input" id="dc" rows="3"></textarea><span class="hint">${t('comment_hint')}</span></div>
+      <div class="field" style="margin-top:16px"><label>${t('comment')}</label><textarea class="input" id="dc" rows="3">${esc(note.get())}</textarea><span class="hint">${t('comment_hint')}</span></div>
       <div class="r-actions" style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
         <button class="btn green" id="dok" style="flex:1;min-height:48px;justify-content:center">${I.check}<span>${t('approve')}</span></button>
         <button class="btn" id="dno" style="flex:1;min-height:48px;justify-content:center;color:var(--red);border-color:#F3C2CB">${I.x}<span>${t('reject')}</span></button>
@@ -124,6 +131,7 @@
         if (w) w.location = fileUrl; else location.href = fileUrl;
       } catch (err) { if (w) w.close(); alert(t('err')); }
     };
+    $('#dc').oninput = () => note.set($('#dc').value);
     const act = async (approve) => {
       const c = $('#dc').value.trim();
       if (!approve && !c) { $('#dc').focus(); return alert(t('need_reason')); }
@@ -133,6 +141,7 @@
         const { data: r, error } = await sb.rpc('decide_submit', { t: token, approve, comment: c || null });
         if (error) throw error;
         if (r && r.error) { await load(); return; }
+        note.set('');
         result = approve && r.status !== 'rejected' ? 'approved' : 'rejected';
         try { sb.functions.invoke('send-emails').catch(() => {}); } catch (e) { /* ignore */ }
         render();

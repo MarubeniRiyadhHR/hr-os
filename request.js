@@ -3,6 +3,7 @@
   const C = window.HR_CONFIG || {};
   const T = {
     en: {
+      d_have: 'You have a request you did not finish. Your answers are saved on this device.', d_go: 'Continue', d_new: 'Delete it and start new', d_sure: 'Sure?', d_again: 'If you had chosen a file or signed, please do it again.', e_noconf: 'Not confirmed. Everything you filled in is still here. Check the connection and try again.',
       choose: 'Choose', e_need_scope: 'Please choose the trip type (domestic or international).', e_need_inout: 'Please choose inside or outside KSA.',
       choose_type: 'Choose the leave type', e_need_type: 'Please choose the leave type.',
       q1: 'What is the trip for?', q2: 'How will you travel?', q3: 'Going', q4: 'Coming back', q5: 'Do you need a hotel?', q6: 'Who pays for the trip?', q7: 'Do you need advance money for the trip?', q8: 'Trip expenses (settlement)', adv_note: 'Submit the advance at least 2 working days before you travel.', a_air: 'Transportation (air / train / bus)', a_otr: 'Other transportation', a_hotel: 'Hotel allowance', a_daily: 'Daily allowance', a_other: 'Others (say what)', a_rem: 'Remarks', a_total: 'Advance total', st_now: 'Fill expenses now', st_later: 'After the trip', st_later_note: 'No problem. After the trip send your receipts to HR and the expenses will be added to the same request.', s_air: 'Air ticket (paid by agent / company)', s_tb: 'Train / bus', s_petrol: 'Causeway / parking / petrol', s_tel: 'Phone & internet', s_post: 'Postage', s_days: 'Travel days', s_allow: 'Daily allowance', s_rate_d: 'Domestic 160 SAR a day', s_rate_o: 'Overseas 65 USD a day', s_hotel: 'Hotel (paid by you)', s_other: 'Others', s_onote: 'What are the others?', s_total: 'Total expenses', s_adv: 'Advance from company', s_topay: 'To be paid to you', s_agent: 'Paid to travel agent', s_others3: 'Others', sar: 'SAR', tp_from: 'From', tp_to: 'To', tp_dtime: 'Leaves at', tp_atime: 'Arrives at', tp_back_same: 'I come back the same way', tp_one_way: 'One way only', yes: 'Yes', no: 'No', tp_extra: '+ Add another stop', tp_stop: 'Stop', tp_ph_purpose: 'Example: visit to Jubail plant', tp_riyadh: 'Riyadh', tp_optional: 'optional',
@@ -21,6 +22,7 @@
       waiting_at: 'Waiting at: {stage}', approved_msg: 'Your request has been approved. Enjoy your time.', rejected_msg: 'Not approved at the {stage} step.', reason: 'Reason', days: 'days', hello: 'Hello {name}', bal_before: 'Balance before', this_req: 'This request', bal_after: 'Balance after approval', bal_now: 'Remaining balance', not_set: 'This page is not set up yet.'
     },
     ar: {
+      d_have: 'عندك طلب ما كملته. إجاباتك محفوظة على هذا الجهاز.', d_go: 'أكمل', d_new: 'احذفه وابدأ جديد', d_sure: 'متأكد؟', d_again: 'إذا كنت اخترت ملف أو وقعت، سوّها مرة ثانية لو سمحت.', e_noconf: 'ما وصلنا تأكيد. كل اللي عبيته باقي هنا. تأكد من الاتصال وحاول مرة ثانية.',
       choose: 'اختر', e_need_scope: 'اختر نوع الانتداب (داخلي أو خارجي).', e_need_inout: 'اختر داخل المملكة أو خارجها.',
       choose_type: 'اختر نوع الإجازة', e_need_type: 'اختر نوع الإجازة.',
       q1: 'وش الغرض من الانتداب؟', q2: 'كيف بتسافر؟', q3: 'الذهاب', q4: 'العودة', q5: 'تحتاج فندق؟', q6: 'مين يتحمل التكلفة؟', q7: 'تحتاج سلفة للانتداب؟', q8: 'مصاريف الانتداب (التسوية)', adv_note: 'قدّم طلب السلفة قبل السفر بيومين عمل على الأقل.', a_air: 'المواصلات (طيران / قطار / باص)', a_otr: 'مواصلات أخرى', a_hotel: 'بدل السكن', a_daily: 'البدل اليومي', a_other: 'أخرى (اذكرها)', a_rem: 'ملاحظات', a_total: 'إجمالي السلفة', st_now: 'أعبي المصاريف الحين', st_later: 'بعد الرحلة', st_later_note: 'ولا يهمك. بعد الرحلة سلّم الفواتير للموارد البشرية وتنضاف المصاريف على نفس الطلب.', s_air: 'تذكرة الطيران (تدفعها الوكالة / الشركة)', s_tb: 'قطار / باص', s_petrol: 'الجسر / المواقف / البنزين', s_tel: 'الجوال والإنترنت', s_post: 'البريد', s_days: 'أيام الانتداب', s_allow: 'البدل اليومي', s_rate_d: 'داخلي 160 ريال باليوم', s_rate_o: 'خارجي 65 دولار باليوم', s_hotel: 'الفندق (دفعته أنت)', s_other: 'أخرى', s_onote: 'وش هي الأخرى؟', s_total: 'إجمالي المصاريف', s_adv: 'السلفة من الشركة', s_topay: 'المستحق لك', s_agent: 'مدفوع لوكالة السفر', s_others3: 'أخرى', sar: 'ريال', tp_from: 'من', tp_to: 'إلى', tp_dtime: 'وقت المغادرة', tp_atime: 'وقت الوصول', tp_back_same: 'برجع بنفس الطريقة', tp_one_way: 'ذهاب بس', yes: 'نعم', no: 'لا', tp_extra: '+ أضف محطة ثانية', tp_stop: 'محطة', tp_ph_purpose: 'مثال: زيارة مصنع الجبيل', tp_riyadh: 'Riyadh', tp_optional: 'اختياري',
@@ -39,6 +41,7 @@
       waiting_at: 'الطلب الآن عند: {stage}', approved_msg: 'تم اعتماد طلبك. نتمنى لك وقتا طيبا.', rejected_msg: 'لم يعتمد الطلب في مرحلة {stage}.', reason: 'السبب', days: 'يوم', hello: 'أهلا {name}', bal_before: 'الرصيد قبل الطلب', this_req: 'هذا الطلب', bal_after: 'الرصيد بعد الاعتماد', bal_now: 'الرصيد المتبقي', not_set: 'هذه الصفحة غير مهيأة بعد.'
     },
     ja: {
+      d_have: '入力途中の申請があります。入力内容はこの端末に保存されています。', d_go: '続ける', d_new: '削除して新しく始める', d_sure: 'よろしいですか？', d_again: 'ファイルの選択や署名をしていた場合は、もう一度お願いします。', e_noconf: '確認できませんでした。入力内容は残っています。接続を確認して、もう一度お試しください。',
       choose: '選択', e_need_scope: '出張区分（国内・海外）を選んでください。', e_need_inout: 'サウジ国内か国外かを選んでください。',
       choose_type: '休暇の種類を選択', e_need_type: '休暇の種類を選んでください。',
       q1: '出張の目的は？', q2: '移動手段は？', q3: '往路', q4: '復路', q5: 'ホテルは必要ですか？', q6: '費用負担', q7: '出張費の前借りは必要ですか？', q8: '出張費用（精算）', adv_note: '前借申請は出発の2営業日前までに提出してください。', a_air: '交通費（航空・電車・バス）', a_otr: 'その他の交通費', a_hotel: '宿泊費', a_daily: '日当', a_other: 'その他（内容）', a_rem: '備考', a_total: '前借合計', st_now: '今入力する', st_later: '出張後', st_later_note: '出張後に領収書を人事に提出すれば、同じ申請に費用が追加されます。', s_air: '航空券（代理店・会社払い）', s_tb: '電車・バス', s_petrol: 'コーズウェイ・駐車・ガソリン', s_tel: '電話・インターネット', s_post: '郵送', s_days: '出張日数', s_allow: '日当', s_rate_d: '国内 1日160 SAR', s_rate_o: '海外 1日65 USD', s_hotel: '宿泊費（本人払い）', s_other: 'その他', s_onote: 'その他の内容', s_total: '費用総額', s_adv: '会社からの前金', s_topay: '本人への支払額', s_agent: '代理店への支払', s_others3: 'その他', sar: 'SAR', tp_from: '出発地', tp_to: '到着地', tp_dtime: '出発時刻', tp_atime: '到着時刻', tp_back_same: '同じ手段で戻る', tp_one_way: '片道のみ', yes: 'はい', no: 'いいえ', tp_extra: '+ 経由地を追加', tp_stop: '区間', tp_ph_purpose: '例：ジュベイル工場訪問', tp_riyadh: 'Riyadh', tp_optional: '任意',
@@ -104,15 +107,40 @@
   }
 
   let emps = null, pickKind = null, pickEmp = '', ltypes = null;
+
+  // ---------------------------------------------------------------- drafts
+  // What is filled in is kept per request type, so changing the language, the name or the type does not clear it.
+  // Text and choices also stay on this device until the request is sent. The file and the signature are kept only while the page is open.
+  const DK = 'lv_draft';
+  let F = {}, offer = null, again = false;
+  const unsent = () => Object.keys(F).some((k) => F[k].touched);
+  function saveDraft() {
+    if (offer) return;
+    try {
+      if (!unsent()) { localStorage.removeItem(DK); return; }
+      const forms = {};
+      Object.keys(F).forEach((k) => { if (F[k].touched) forms[k] = { v: F[k].v, auto: F[k].auto, mode: F[k].mode, TR: F[k].TR, touched: true }; });
+      localStorage.setItem(DK, JSON.stringify({ kind: forms[pickKind] ? pickKind : Object.keys(forms)[0], emp: pickEmp, forms }));
+    } catch (e) { /* the page still keeps it while open */ }
+  }
+  function readDraft() { try { const d = JSON.parse(localStorage.getItem(DK) || 'null'); return d && d.forms && Object.keys(d.forms).length ? d : null; } catch (e) { return null; } }
+  window.addEventListener('beforeunload', (e) => { if (unsent()) { saveDraft(); e.preventDefault(); e.returnValue = ''; } });
+  const net = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]).catch((error) => ({ error }));
+  function renderOffer() {
+    shell(`<div class="alert info" style="display:block">${t('d_have')}</div><div class="flex mt" style="flex-wrap:wrap"><button type="button" class="btn primary" id="dgo">${t('d_go')}</button><button type="button" class="btn" id="dnew">${t('d_new')}</button></div>`);
+    $('#dgo').onclick = () => { F = offer.forms; pickKind = offer.kind; pickEmp = offer.emp || ''; offer = null; again = true; render(); };
+    $('#dnew').onclick = (e) => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = t('d_sure'); b.style.color = 'var(--red)'; return; } offer = null; saveDraft(); render(); };
+  }
   const kindName = (k) => { const x = (ltypes || []).find((y) => y.code === k); return x ? x[lang] || x.en : t(k); };
   function render() {
     if (tab === 'track') return renderTrack();
+    if (offer) return renderOffer();
     const kindCard = (k, icon, label, sub) => `<button type="button" class="r-kind ${pickKind === k ? 'on' : ''}" data-k="${k}"><span class="r-kic">${icon}</span><b>${label}</b><small>${sub}</small></button>`;
     shell(`<div class="r-stepper"><span class="${pickKind ? 'done' : 'now'}">1</span><i></i><span class="${pickEmp ? 'done' : pickKind ? 'now' : ''}">2</span><i></i><span class="${pickEmp ? 'now' : ''}">3</span></div>
       <h3 class="r-q">${t('q_kind')}</h3>
       <div class="r-kinds">${kindCard('leave', ic.cal, t('leave'), t('leave_sub'))}${kindCard('business_trip', ic.plane, t('business_trip'), t('trip_sub'))}${kindCard('carry_over', ic.cal, t('carry'), t('carry_sub'))}</div>
       <div id="r2"></div>`);
-    $$('[data-k]').forEach((b) => (b.onclick = () => { pickKind = b.dataset.k; render(); }));
+    $$('[data-k]').forEach((b) => (b.onclick = () => { pickKind = b.dataset.k; saveDraft(); render(); }));
     if (!pickKind) return;
     const nm = (x) => (lang === 'ar' && x.name_ar ? x.name_ar : x.name_en);
     const step2 = () => `<h3 class="r-q">${t('q_name')}</h3>
@@ -122,8 +150,8 @@
     const draw2 = () => {
       box.innerHTML = step2();
       const sel = $('#nsel');
-      sel.onchange = () => { if (!sel.value) return; pickEmp = sel.value; $$('.r-stepper span')[1].className = 'done'; $$('.r-stepper span')[2].className = 'now'; draw3(); };
-      if (pickEmp) draw3();
+      sel.onchange = () => { if (!sel.value) return; pickEmp = sel.value; saveDraft(); $$('.r-stepper span')[1].className = 'done'; $$('.r-stepper span')[2].className = 'now'; draw3(); };
+      if (pickEmp && (emps || []).some((x) => x.id === pickEmp)) draw3();
     };
     const draw3 = () => {
       const who = (emps || []).find((x) => x.id === pickEmp);
@@ -151,8 +179,19 @@
           <div class="full"><button class="btn primary block" type="submit">${t('submit')}</button></div>
         </form>`;
       const f = $('#rf');
-      let mode = 'fill';
-      const TR = { purpose: '', mode: '', go: { d: '', t: '', at: '', from: 'Riyadh', to: '', fno: '' }, back: true, ret: { d: '', t: '', at: '', fno: '' }, extra: [], hotel: null, h: { cin: '', cout: '', name: '', tel: '' }, acc: 'own', sec: '', adv: null, a: { air: '', otr: '', hotel: '', daily: '', other: '', rem: '' }, st: null, s: { air: '', tb: '', petrol: '', tel: '', post: '', hotel: '', other: '', onote: '', days: '', rem: '' } };
+      const kind0 = pickKind, M = (F[kind0] = F[kind0] || {});
+      let mode = M.mode || 'fill';
+      const named = () => [...f.elements].filter((x) => x.name && x.type !== 'file' && x.type !== 'hidden');
+      const keep = () => { M.touched = true; M.v = {}; named().forEach((x) => { M.v[x.name] = x.type === 'checkbox' ? x.checked : x.value; }); saveDraft(); };
+      // put back what was filled in; the printed name follows the chosen employee unless it was typed by hand
+      const auto = f.signed_name.value;
+      if (M.v) named().forEach((x) => { if (!(x.name in M.v) || (x.name === 'signed_name' && M.v.signed_name === M.auto)) return; if (x.type === 'checkbox') x.checked = M.v[x.name]; else x.value = M.v[x.name]; });
+      M.auto = auto;
+      if (M.v) keep();
+      f.addEventListener('input', keep);
+      f.addEventListener('change', keep);
+      f.addEventListener('click', (e) => { if (e.target.closest('button') && !e.target.closest('[type=submit]')) setTimeout(() => { if (f.isConnected && F[kind0] === M) keep(); }, 0); });
+      const TR = M.TR = M.TR || { purpose: '', mode: '', go: { d: '', t: '', at: '', from: 'Riyadh', to: '', fno: '' }, back: true, ret: { d: '', t: '', at: '', fno: '' }, extra: [], hotel: null, h: { cin: '', cout: '', name: '', tel: '' }, acc: 'own', sec: '', adv: null, a: { air: '', otr: '', hotel: '', daily: '', other: '', rem: '' }, st: null, s: { air: '', tb: '', petrol: '', tel: '', post: '', hotel: '', other: '', onote: '', days: '', rem: '' } };
       const tripDays = () => { const a = f.start && f.start.value, b = f.end && f.end.value; if (!a || !b) return 0; return Math.max(1, Math.round((new Date(b) - new Date(a)) / 864e5) + 1); };
       const money = () => window.tripMoney(TR.adv ? TR.a : null, TR.st === 'now' ? TR.s : null, (f.scope && f.scope.value) || 'domestic', tripDays());
       const fmt = (v) => (Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -213,7 +252,7 @@
         $$('[data-am]', tb).forEach((x) => (x.oninput = () => { TR.a[x.dataset.am] = x.value; sums(); }));
         $$('[data-sm]', tb).forEach((x) => (x.oninput = () => { TR.s[x.dataset.sm] = x.value; sums(); }));
         sums();
-        $$('[data-xrm]', tb).forEach((b) => (b.onclick = () => { TR.extra.splice(+b.dataset.xrm, 1); drawTrip(); }));
+        $$('[data-xrm]', tb).forEach((b) => (b.onclick = () => { const x = TR.extra[+b.dataset.xrm]; if ((x.to || x.t || x.at || x.fno) && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = t('d_sure'); b.style.color = 'var(--red)'; return; } TR.extra.splice(+b.dataset.xrm, 1); drawTrip(); }));
         const xa = $('[data-xadd]', tb);
         if (xa) xa.onclick = () => { const p = TR.extra.length ? TR.extra[TR.extra.length - 1] : TR.go; TR.extra.push({ d: p.d, t: '', at: '', from: p.to, to: '', fno: '' }); drawTrip(); };
         reveal();
@@ -236,25 +275,31 @@
         if (f.scope) f.scope.addEventListener('change', () => { if (TR.st === 'now') drawTrip(); else sums(); });
         if (f.destination) f.destination.addEventListener('input', () => { if (!TR.go.to || TR.go.to === TR._lastDest) { TR.go.to = f.destination.value; TR._lastDest = f.destination.value; const el = $('[data-o="go"][data-k="to"]'); if (el) el.value = TR.go.to; reveal(); } });
       }
-      $$('[data-mode]', f).forEach((b) => (b.onclick = () => { mode = b.dataset.mode; $$('[data-mode]', f).forEach((x) => x.classList.toggle('on', x === b)); $('#upbox').classList.toggle('hidden', mode !== 'upload'); $('#fillbox').classList.toggle('hidden', mode !== 'fill'); }));
+      const setMode = (m) => { mode = M.mode = m; $$('[data-mode]', f).forEach((x) => x.classList.toggle('on', x.dataset.mode === m)); $('#upbox').classList.toggle('hidden', mode !== 'upload'); $('#fillbox').classList.toggle('hidden', mode !== 'fill'); };
+      $$('[data-mode]', f).forEach((b) => (b.onclick = () => setMode(b.dataset.mode)));
+      setMode(mode);
       const cv = $('#sig'); const cx = cv.getContext('2d'); let drawing = false, signed = false;
       cx.lineWidth = 2.6; cx.lineCap = 'round'; cx.strokeStyle = '#1F2937';
       const pos = (e) => { const r = cv.getBoundingClientRect(); const p = e.touches ? e.touches[0] : e; return [(p.clientX - r.left) * (cv.width / r.width), (p.clientY - r.top) * (cv.height / r.height)]; };
       const down = (e) => { e.preventDefault(); drawing = true; const [x, y] = pos(e); cx.beginPath(); cx.moveTo(x, y); };
       const move = (e) => { if (!drawing) return; e.preventDefault(); const [x, y] = pos(e); cx.lineTo(x, y); cx.stroke(); signed = true; };
-      const up2 = () => { drawing = false; };
+      const up2 = () => { if (drawing && signed) { M.sig = cv.toDataURL('image/png'); M.touched = true; saveDraft(); } drawing = false; };
+      if (M.sig) { const im = new Image(); im.onload = () => cx.drawImage(im, 0, 0); im.src = M.sig; signed = true; }
       cv.addEventListener('mousedown', down); cv.addEventListener('mousemove', move); window.addEventListener('mouseup', up2);
       cv.addEventListener('touchstart', down, { passive: false }); cv.addEventListener('touchmove', move, { passive: false }); cv.addEventListener('touchend', up2);
-      $('#sigclr').onclick = () => { cx.clearRect(0, 0, cv.width, cv.height); signed = false; };
+      $('#sigclr').onclick = () => { cx.clearRect(0, 0, cv.width, cv.height); signed = false; M.sig = null; };
       const dz = $('#dz');
-      const showFile = () => { const x = f.file.files[0]; $('#fn').textContent = x ? x.name : t('upload_hint'); $('#fs').textContent = x ? Math.round(x.size / 1024) + ' KB' : t('attach_hint'); dz.classList.toggle('over', !!x); };
-      f.file.onchange = showFile;
+      const showFile = () => { const x = f.file.files[0]; M.file = x || null; $('#fn').textContent = x ? x.name : t('upload_hint'); $('#fs').textContent = x ? Math.round(x.size / 1024) + ' KB' : t('attach_hint'); dz.classList.toggle('over', !!x); };
+      const putFile = () => { const dt = new DataTransfer(); dt.items.add(M.file); f.file.files = dt.files; };
+      if (M.file) { putFile(); showFile(); }
+      f.file.onchange = () => { if (!f.file.files[0] && M.file) putFile(); showFile(); };   // cancelling the file window keeps the chosen file
+      if (again) { again = false; $('#rerr').innerHTML = `<div class="alert info">${t('d_again')}</div>`; }
       dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('over'); };
-      dz.ondrop = (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) { const dt = new DataTransfer(); dt.items.add(e.dataTransfer.files[0]); f.file.files = dt.files; showFile(); } };
+      dz.ondrop = (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) { const dt = new DataTransfer(); dt.items.add(e.dataTransfer.files[0]); f.file.files = dt.files; showFile(); keep(); } };
       f.onsubmit = async (e) => {
         e.preventDefault();
         const btn = $('button[type=submit]', f);
-        const err = (k) => { $('#rerr').innerHTML = `<div class="alert err">${esc(t(k))}</div>`; btn.disabled = false; btn.textContent = t('submit'); };
+        const err = (k) => { $('#rerr').innerHTML = `<div class="alert err">${esc(t(k))}</div>`; btn.disabled = false; btn.textContent = t('submit'); $('.r-wrap').inert = false; };
         let path = null, form = null;
         if (!f.kind.value) return err('e_need_type');
         if (f.scope && !f.scope.value) return err('e_need_scope');
@@ -277,22 +322,26 @@
         }
         btn.disabled = true;
         btn.textContent = t('sending');
+        $('.r-wrap').inert = true;   // nothing can change while sending
         if (mode === 'upload') {
           const file = f.file.files[0];
           const safe = file.name.replace(/[^A-Za-z0-9._-]+/g, '_').slice(-60);
           const rnd = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2);
           path = `incoming/${rnd}_${safe}`;
-          const up = await sb.storage.from('leave-forms').upload(path, file, { upsert: false, contentType: file.type || undefined });
+          const up = await net(sb.storage.from('leave-forms').upload(path, file, { upsert: false, contentType: file.type || undefined }), 120000);
           if (up.error) return err('e_upload');
         }
         const td = new Date().toISOString().slice(0, 10);
-        const { data, error } = await sb.rpc('submit_leave_public', {
+        const { data, error } = await net(sb.rpc('submit_leave_public', {
           p_employee: pickEmp, p_kind: f.kind.value, p_start: carry ? td : f.start.value, p_end: carry ? td : f.end.value, p_attachment: path,
           p_destination: f.destination ? f.destination.value : null, p_trip_scope: f.scope ? f.scope.value : null, p_notes: f.notes.value || null,
           p_form: form, p_carry_days: carry ? Number(f.cdays.value) : null
-        });
-        if (error) return err('e_generic');
+        }), 30000);
+        if (error) return err('e_noconf');
         if (data && data.error) return err('e_' + data.error);
+        delete F[kind0];
+        saveDraft();   // sent: the draft is no longer needed
+        $('.r-wrap').inert = false;
         try { sb.functions.invoke('send-emails'); } catch (e2) { /* ignore */ }
         $('#rb').innerHTML = `<div class="r-done"><div class="r-ok">${ic.ok}</div><h2>${t('ok_title')}</h2><p>${esc(t(carry ? 'ok_carry' : 'ok_body', { name: nm(who).split(' ')[0], days: data.days }))}</p>${data.has_email ? `<p class="small muted">${t('ok_email')}</p>` : ''}
           <button class="btn ghost mt" id="again">${t('another')}</button></div>`;
@@ -302,7 +351,7 @@
     if (emps) draw2();
     else {
       box.innerHTML = '<div class="spinner" style="margin:20px auto"></div>';
-      Promise.all([sb.rpc('public_employee_list'), sb.rpc('public_leave_types')]).then(([a, b]) => { emps = a.data || []; ltypes = b.data || []; draw2(); });
+      Promise.all([sb.rpc('public_employee_list'), sb.rpc('public_leave_types')]).then(([a, b]) => { emps = a.data || (a.error ? null : []); ltypes = b.data || []; draw2(); });
     }
   }
 
@@ -348,6 +397,7 @@
         return;
       }
       sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+      offer = readDraft();
       render();
     }
   };
